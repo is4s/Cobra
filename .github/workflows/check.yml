@@ -294,10 +294,10 @@ jobs:
                                             git fetch --depth 1 origin $FIREHOSE_OUTPUTS_VERSION &&
                                             git checkout $FIREHOSE_OUTPUTS_VERSION"
             docker exec cobra bash -c ". firehose-outputs/ros_devel/jazzy/setup.bash &&
-                                            pytest pntos-cobra-apps -k test_advanced_pos_ins_ros_app -s"
+                                            pytest pntos-cobra-apps -k test_extras_pos_ins_ros_app -s"
 
-    Advanced-UI-App:
-        name: Advanced UI App
+    Extras-UI-App:
+        name: Extras UI App
         runs-on: ubuntu-24.04
         steps:
         - uses: actions/checkout@v4

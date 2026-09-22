@@ -1,7 +1,7 @@
-diff --git a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/advanced/pos_ins_ros.py
-index 2a7a2beb..1ce14a57 100755
+diff --git a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/extras/pos_ins_ros.py
+index 2a7a2bebd..95c2f0a5d 100755
 --- a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
-+++ b/pntos-cobra-apps/src/pntos/apps/advanced/pos_ins_ros.py
++++ b/pntos-cobra-apps/src/pntos/apps/extras/pos_ins_ros.py
 @@ -1,7 +1,5 @@
  #!/usr/bin/env python3
  
@@ -10,17 +10,15 @@ index 2a7a2beb..1ce14a57 100755
  import numpy as np
  
  # API imports
-@@ -14,8 +12,8 @@ from pntos.api import (
- 
+@@ -15,7 +13,6 @@ from pntos.api import (
  # Import Cobra plugins and config structs
  from pntos.cobra import (
-+    Aspn23RosTransportPlugin,  # ty: ignore[possibly-missing-import]
      EkfFusionStrategyPlugin,
 -    LcmLogTransportPlugin,
      ManualHeadingAlignInitializationPlugin,
      StandardControllerPlugin,
      StandardFusionPlugin,
-@@ -35,7 +33,6 @@ from pntos.cobra.config import (
+@@ -35,7 +32,6 @@ from pntos.cobra.config import (
      ImuConfig,
      ImuRotatorConfig,
      InertialConfig,
@@ -28,11 +26,14 @@ index 2a7a2beb..1ce14a57 100755
      ManualHeadingAlignmentConfig,
      PinsonStateBlockConfig,
      PinsonWithNedFogmPositionMPConfig,
-@@ -43,17 +40,14 @@ from pntos.cobra.config import (
+@@ -43,17 +39,17 @@ from pntos.cobra.config import (
      TimeAdjusterConfig,
      TimeBiasConfig,
  )
 -from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
++from pntos.cobra.extras import (
++    Aspn23RosTransportPlugin,  # ty: ignore[possibly-missing-import]
++)
  
  EXPECTED_DT: float = 0.01
  """The expected delta-time between inertial messages, in seconds."""
@@ -47,7 +48,7 @@ index 2a7a2beb..1ce14a57 100755
      # Config setup
      C_imu_to_platform = (
          (0.99802515, 0.01772605, 0.06026269),
-@@ -72,20 +66,12 @@ def main() -> None:
+@@ -72,20 +68,12 @@ def main() -> None:
          gyro_bias_initial_sigma=(0.003, 0.003, 0.003),
      )
      my_config: list[BaseConfig] = [
@@ -69,7 +70,7 @@ index 2a7a2beb..1ce14a57 100755
              pinson_sb_config=PinsonStateBlockConfig(
                  group='config/pinson_block',
                  label='pinson15',
-@@ -111,7 +97,7 @@ def main() -> None:
+@@ -111,7 +99,7 @@ def main() -> None:
                  PinsonWithNedFogmPositionMPConfig(
                      group='config/pos_measurement_processor',
                      label='pos',
@@ -78,7 +79,7 @@ index 2a7a2beb..1ce14a57 100755
                      state_block_labels=('pinson15', 'pos_sensor_error'),
                      lever_arm=LEVER_ARM,
                  ),
-@@ -119,7 +105,7 @@ def main() -> None:
+@@ -119,7 +107,7 @@ def main() -> None:
              inertial_config=InertialConfig(
                  group='config/inertial',
                  expected_dt=EXPECTED_DT,
@@ -87,7 +88,7 @@ index 2a7a2beb..1ce14a57 100755
                  C_imu_to_platform=C_imu_to_platform,
                  inertial_buffer_length=10.0,
              ),
-@@ -134,17 +120,17 @@ def main() -> None:
+@@ -134,17 +122,17 @@ def main() -> None:
              preprocessor_configs=(
                  ImuRotatorConfig(
                      group='config/imu_rotator',
@@ -108,7 +109,7 @@ index 2a7a2beb..1ce14a57 100755
                      time_bias=int(0.15 * 1e9),
                  ),
              ),
-@@ -155,7 +141,7 @@ def main() -> None:
+@@ -155,7 +143,7 @@ def main() -> None:
      # Instantiate all of our plugins
      controller = StandardControllerPlugin('Cobra Standard Controller Plugin')
      plugins: list[CommonPlugin] = [

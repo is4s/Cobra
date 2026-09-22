@@ -11,7 +11,8 @@ from pntos.api import (
     TransportPlugin,
     UiPlugin,
 )
-from pntos.cobra.config import BuscatConfig, config_from_registry
+from pntos.cobra.config import config_from_registry
+from pntos.cobra.extras.config import BuscatConfig
 from pntos.cobra.standard_plugins.controller.StandardMediator import ExitCode
 from pntos.cobra.utils import (
     SortedPlugins,
@@ -32,11 +33,11 @@ class BuscatControllerPlugin(ControllerPlugin):
     The purpose of this plugin is to route one or more data streams from
     :class:`TransportPlugins <pntos.api.TransportPlugin>` back out through one or more
     :class:`TransportPlugins <pntos.api.TransportPlugin>`, as specified in the supplied
-    :attr:`BuscatConfig.output_transports <pntos.cobra.config.BuscatConfig.output_transports>`.
+    :attr:`BuscatConfig.output_transports <pntos.cobra.extras.config.BuscatConfig.output_transports>`.
     This has the effect of combining multiple data streams and converting all input to the formats
     supported by the output :class:`TransportPlugins <pntos.api.TransportPlugin>`. Note that this
     controller does not do any buffering or sorting of the input data before publishing. It (or more
-    specifically, the :class:`BuscatMediator <pntos.cobra.internal.BuscatMediator>`) also does not
+    specifically, the :class:`BuscatMediator <pntos.cobra.extras.internal.BuscatMediator>`) also does not
     explicitly pass input data to plugins other than :class:`TransportPlugins <pntos.api.TransportPlugin>`,
     and thus will not support sensor fusion without some modification.
 

@@ -12,10 +12,7 @@ from pntos.api import (
 
 # Import Cobra plugins and config structs
 from pntos.cobra import (
-    CobraUiLogPlayerPlugin,
     EkfFusionStrategyPlugin,
-    ExperimentalCobraUiPlugin,
-    LcmTransportPlugin,
     ManualHeadingAlignInitializationPlugin,
     StandardControllerPlugin,
     StandardFusionPlugin,
@@ -29,14 +26,12 @@ from pntos.cobra import (
 from pntos.cobra.config import (
     BaseConfig,
     ControllerConfig,
-    ExperimentalCobraUiConfig,
     FogmConfig,
     FogmStateBlockConfig,
     FusionEngineConfig,
     ImuConfig,
     ImuRotatorConfig,
     InertialConfig,
-    LcmTransportConfig,
     ManualHeadingAlignmentConfig,
     PinsonStateBlockConfig,
     PinsonWithNedFogmPositionMPConfig,
@@ -44,13 +39,16 @@ from pntos.cobra.config import (
     TimeAdjusterConfig,
     TimeBiasConfig,
 )
+from pntos.cobra.extras import (
+    Aspn23RosTransportPlugin,  # ty: ignore[possibly-missing-import]
+)
 
 EXPECTED_DT: float = 0.01
 """The expected delta-time between inertial messages, in seconds."""
 
 
 def main() -> None:
-    """Run the ui app."""
+    """Run the pos_ins_ros app."""
     LEVER_ARM = (-0.50, 0.38, -0.05)
     # Config setup
     C_imu_to_platform = (
@@ -70,13 +68,12 @@ def main() -> None:
         gyro_bias_initial_sigma=(0.003, 0.003, 0.003),
     )
     my_config: list[BaseConfig] = [
-        LcmTransportConfig(),
         ControllerConfig(),
         FusionEngineConfig(),
         StandardOrchestrationConfig(
             best_sol_channel='/solution/pntos/pva',
             imu_sol_channel='/solution/pntos-imu/pva',
-            alignment_channels=('/sensor/ublox-ZED-F9T/position', '/sensor/vn-100/imu'),
+            alignment_channels=('/sensor/ublox_ZED_F9T/position', '/sensor/vn_100/imu'),
             pinson_sb_config=PinsonStateBlockConfig(
                 group='config/pinson_block',
                 label='pinson15',
@@ -102,7 +99,7 @@ def main() -> None:
                 PinsonWithNedFogmPositionMPConfig(
                     group='config/pos_measurement_processor',
                     label='pos',
-                    channel='/sensor/ublox-ZED-F9T/position',
+                    channel='/sensor/ublox_ZED_F9T/position',
                     state_block_labels=('pinson15', 'pos_sensor_error'),
                     lever_arm=LEVER_ARM,
                 ),
@@ -110,7 +107,7 @@ def main() -> None:
             inertial_config=InertialConfig(
                 group='config/inertial',
                 expected_dt=EXPECTED_DT,
-                channels=('/sensor/vn-100/imu',),
+                channels=('/sensor/vn_100/imu',),
                 C_imu_to_platform=C_imu_to_platform,
                 inertial_buffer_length=10.0,
             ),
@@ -125,23 +122,20 @@ def main() -> None:
             preprocessor_configs=(
                 ImuRotatorConfig(
                     group='config/imu_rotator',
-                    channels=('/sensor/vn-100/imu',),
+                    channels=('/sensor/vn_100/imu',),
                     C_imu_to_platform=C_imu_to_platform,
                 ),
                 TimeAdjusterConfig(
                     group='config/time_adjuster',
-                    channels=('/sensor/vn-100/imu',),
+                    channels=('/sensor/vn_100/imu',),
                     expected_dt_nsec=int(EXPECTED_DT * 1e9),
                 ),
                 TimeBiasConfig(
                     group='config/time_bias',
-                    channels=('/sensor/ublox-ZED-F9T/position',),
+                    channels=('/sensor/ublox_ZED_F9T/position',),
                     time_bias=int(0.15 * 1e9),
                 ),
             ),
-        ),
-        ExperimentalCobraUiConfig(
-            group='config/cobra_ui',
         ),
     ]
     # End Config
@@ -149,7 +143,7 @@ def main() -> None:
     # Instantiate all of our plugins
     controller = StandardControllerPlugin('Cobra Standard Controller Plugin')
     plugins: list[CommonPlugin] = [
-        LcmTransportPlugin('Cobra LCM Transport Plugin'),
+        Aspn23RosTransportPlugin('Cobra ASPN23-ROS Transport Plugin'),
         EkfFusionStrategyPlugin('Cobra EKF Fusion Strategy Plugin'),
         StandardFusionPlugin('Cobra Standard Fusion Plugin'),
         StandardStateModelingPlugin('Cobra Standard State Modeling Plugin'),
@@ -164,8 +158,6 @@ def main() -> None:
         StandardRegistryPlugin('Cobra Standard Registry Plugin', config=my_config),
         StandardPreprocessorPlugin('Cobra Standard Preprocessor Plugin'),
         StandardOrchestrationPlugin('Cobra Standard Orchestration Plugin'),
-        ExperimentalCobraUiPlugin('Experimental Cobra UI Plugin'),
-        CobraUiLogPlayerPlugin('Cobra UI Log Player Plugin'),
     ]
 
     # Start the controller, and pass it all of the other plugins to use

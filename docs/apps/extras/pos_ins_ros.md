@@ -64,7 +64,7 @@ Or create a `.python-version` file, and `uv` will use it.
 
 ### ROS App
 
-See `pntos-cobra-apps/src/pntos/apps/advanced/pos_ins_ros.py` for an example of using Cobra with ROS. This
+See `pntos-cobra-apps/src/pntos/apps/extras/pos_ins_ros.py` for an example of using Cobra with ROS. This
 app is very similar to `pntos-cobra-apps/src/pntos/apps/tutorial/pos_ins.py`, but the
 `AspnLcmTransportPlugin` has been swapped for an `Aspn23RosTransportPlugin`.
 Also, the channel names have been changed to use underscores instead of dashes

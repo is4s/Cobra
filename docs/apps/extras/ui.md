@@ -1,7 +1,7 @@
 # Experimental UI App
 
 This app demonstrates the in-progress
-{py:obj}`ExperimentalCobraUiPlugin<pntos.cobra.ExperimentalCobraUiPlugin>` which
+{py:obj}`ExperimentalCobraUiPlugin<pntos.cobra.extras.ExperimentalCobraUiPlugin>` which
 provides an experimental web GUI for the Cobra ecosystem.
 
 ## Run the App
@@ -14,17 +14,17 @@ java -classpath $VIRTUAL_ENV/lib/python3.*/site-packages/share/java/lcm.jar lcm.
 Then, in a separate terminal (with the with the Python virtual environment activated), run the experimental UI app script with:
 
 ```sh
-cobra_advanced_ui_app
+cobra_extras_ui_app
 ```
 
 The terminal output should look something like this:
 
 ```
-$ cobra_advanced_ui_app
+$ cobra_extras_ui_app
 [29/05/2026 13:53:25] [LoggingPlugin] [INFO] using hard-coded global logging level INFO
 [29/05/2026 13:53:25] [UiPlugin] [INFO] Web server starting on http://localhost:5001
 LCM tcpq: connecting...
- * Serving Flask app 'pntos.cobra.advanced_plugins.ui.ExperimentalCobraUiPlugin'
+ * Serving Flask app 'pntos.cobra.extras.plugins.ui.ExperimentalCobraUiPlugin'
  * Debug mode: off
 LCM tcpq: connecting...
 [29/05/2026 13:53:25] [TransportPlugin] [INFO] LCM message handler is running.
@@ -64,7 +64,7 @@ To see a trace of various channels and solutions on a map, click the "Map View" 
 
 ## Current Limitations
 
-The {py:obj}`ExperimentalCobraUiPlugin<pntos.cobra.ExperimentalCobraUiPlugin>` is still
+The {py:obj}`ExperimentalCobraUiPlugin<pntos.cobra.extras.ExperimentalCobraUiPlugin>` is still
 under development. This has the following implications:
 1. The current widget set and features are quite minimal. More widgets and features will
    come soon in a future release.

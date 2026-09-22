@@ -308,7 +308,7 @@ bus.
 :sync: all-other-apps
 
 pntOS includes several other off-the-shelf apps that are not mentioned on this page.
-Each app is categorized as a `dummy`, `tutorial`, `standard`, or `advanced` app where each
+Each app is categorized as a `dummy`, `tutorial`, `standard`, or `extras` app where each
 type showcases certain capabilities and features of pntOS from low to high complexity.
 
 Any other apps not mentioned here may be run with the following command:

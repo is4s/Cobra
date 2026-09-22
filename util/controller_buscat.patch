@@ -1,8 +1,8 @@
-diff --git a/pntos-cobra/src/pntos/cobra/standard_plugins//controller/StandardControllerPlugin.py b/pntos-cobra/src/pntos/cobra/advanced_plugins//buscat/BuscatControllerPlugin.py
-index 69088177..8ef34222 100644
+diff --git a/pntos-cobra/src/pntos/cobra/standard_plugins//controller/StandardControllerPlugin.py b/pntos-cobra/src/pntos/cobra/extras/plugins//buscat/BuscatControllerPlugin.py
+index 69088177f..fc2f58581 100644
 --- a/pntos-cobra/src/pntos/cobra/standard_plugins//controller/StandardControllerPlugin.py
-+++ b/pntos-cobra/src/pntos/cobra/advanced_plugins//buscat/BuscatControllerPlugin.py
-@@ -7,15 +7,14 @@ from pntos.api import (
++++ b/pntos-cobra/src/pntos/cobra/extras/plugins//buscat/BuscatControllerPlugin.py
+@@ -7,15 +7,15 @@ from pntos.api import (
      LoggingLevel,
      LoggingPlugin,
      Mediator,
@@ -12,7 +12,8 @@ index 69088177..8ef34222 100644
      UiPlugin,
  )
 -from pntos.cobra.config import ControllerConfig, config_from_registry
-+from pntos.cobra.config import BuscatConfig, config_from_registry
++from pntos.cobra.config import config_from_registry
++from pntos.cobra.extras.config import BuscatConfig
 +from pntos.cobra.standard_plugins.controller.StandardMediator import ExitCode
  from pntos.cobra.utils import (
      SortedPlugins,
@@ -20,7 +21,7 @@ index 69088177..8ef34222 100644
      find_base_plugin_type,
      print_message,
      sort_plugins_dataclass,
-@@ -23,44 +22,46 @@ from pntos.cobra.utils import (
+@@ -23,44 +23,46 @@ from pntos.cobra.utils import (
  )
  from typing_extensions import override
  
@@ -38,11 +39,11 @@ index 69088177..8ef34222 100644
 +    The purpose of this plugin is to route one or more data streams from
 +    :class:`TransportPlugins <pntos.api.TransportPlugin>` back out through one or more
 +    :class:`TransportPlugins <pntos.api.TransportPlugin>`, as specified in the supplied
-+    :attr:`BuscatConfig.output_transports <pntos.cobra.config.BuscatConfig.output_transports>`.
++    :attr:`BuscatConfig.output_transports <pntos.cobra.extras.config.BuscatConfig.output_transports>`.
 +    This has the effect of combining multiple data streams and converting all input to the formats
 +    supported by the output :class:`TransportPlugins <pntos.api.TransportPlugin>`. Note that this
 +    controller does not do any buffering or sorting of the input data before publishing. It (or more
-+    specifically, the :class:`BuscatMediator <pntos.cobra.internal.BuscatMediator>`) also does not
++    specifically, the :class:`BuscatMediator <pntos.cobra.extras.internal.BuscatMediator>`) also does not
 +    explicitly pass input data to plugins other than :class:`TransportPlugins <pntos.api.TransportPlugin>`,
 +    and thus will not support sensor fusion without some modification.
  
@@ -82,7 +83,7 @@ index 69088177..8ef34222 100644
  
          Args:
              identifier (str): The plugin identifier passed to the
-@@ -118,18 +119,12 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -118,18 +120,12 @@ class StandardControllerPlugin(ControllerPlugin):
              self._registry_plugin,
              self._logging_plugin,
              self._transport_plugins,
@@ -102,7 +103,7 @@ index 69088177..8ef34222 100644
  
          # Create separate mediators to pass to each plugin
          mediators = self._create_mediators()
-@@ -157,8 +152,7 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -157,8 +153,7 @@ class StandardControllerPlugin(ControllerPlugin):
          )
  
          # Give mediators a registry
@@ -112,7 +113,7 @@ index 69088177..8ef34222 100644
  
          # Initialize logger second
          assert self._logging_plugin is not None
-@@ -171,7 +165,7 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -171,7 +166,7 @@ class StandardControllerPlugin(ControllerPlugin):
          )
  
          # Give mediators a logging plugin
@@ -121,7 +122,7 @@ index 69088177..8ef34222 100644
  
          # call init_plugin() on all the other plugins
          for i, plugin in enumerate(self._plugins):
-@@ -185,13 +179,7 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -185,13 +180,7 @@ class StandardControllerPlugin(ControllerPlugin):
              )
  
          # Give the mediators other needed plugins
@@ -136,7 +137,7 @@ index 69088177..8ef34222 100644
  
          self._extract_config()
  
-@@ -204,19 +192,12 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -204,19 +193,12 @@ class StandardControllerPlugin(ControllerPlugin):
              self._log(LoggingLevel.INFO, 'Keyboard Interrupt Detected.')
          finally:
              self.shutdown_plugin()
@@ -158,7 +159,7 @@ index 69088177..8ef34222 100644
          """
          Utility function to ensure ``plugins`` contains enough plugins to run
          Cobra. Then assigns and dispatches them to the relevant fields on the
-@@ -224,61 +205,45 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -224,61 +206,45 @@ class StandardControllerPlugin(ControllerPlugin):
          not as expected.
          """
          sorted_plugins: SortedPlugins = sort_plugins_dataclass(plugins)
@@ -227,7 +228,7 @@ index 69088177..8ef34222 100644
          self._auto_shutdown = config.auto_shutdown
  
      def _ready_to_shutdown_callback(
-@@ -286,7 +251,7 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -286,7 +252,7 @@ class StandardControllerPlugin(ControllerPlugin):
      ) -> None:
          if 'ready_to_shutdown' in modified_keys and kvs['ready_to_shutdown']:
              if self._auto_shutdown:
@@ -236,7 +237,7 @@ index 69088177..8ef34222 100644
              else:
                  self._log(
                      LoggingLevel.INFO,
-@@ -323,4 +288,4 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -323,4 +289,4 @@ class StandardControllerPlugin(ControllerPlugin):
              ui_needing_main_thrd[0].run_main_thread()
  
          else:  # wait for ctrl + c or exit event to exit

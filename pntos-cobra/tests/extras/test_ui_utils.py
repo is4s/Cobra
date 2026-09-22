@@ -4,19 +4,19 @@ from uuid import uuid4
 
 import pytest
 from pntos.api import Registry, RegistryValueTypeUnion
-from pntos.cobra.advanced_plugins.ui.models import (
+from pntos.cobra.dummy_plugins.DummyMediator import DummyMediator
+from pntos.cobra.extras.plugins.ui.models import (
     Snapshot,
     Subscription,
     Write,
 )
-from pntos.cobra.advanced_plugins.ui.utils import (
+from pntos.cobra.extras.plugins.ui.utils import (
     CallbackRegistrar,
     KeyInfo,
     LockedSequenceGenerator,
     RegistryManager,
     SequenceBuffer,
 )
-from pntos.cobra.dummy_plugins.DummyMediator import DummyMediator
 from pntos.cobra.standard_plugins.StandardRegistryPlugin import StandardRegistryPlugin
 
 

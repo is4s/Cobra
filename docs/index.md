@@ -47,11 +47,11 @@ apps/outage_sim
 ```
 
 ```{toctree}
-:caption: Advanced Apps
+:caption: Extras Apps
 :maxdepth: 1
-:name: advanced-apps
-apps/advanced/pos_ins_ros
-apps/advanced/ui
+:name: extras-apps
+apps/extras/pos_ins_ros
+apps/extras/ui
 ```
 
 ```{toctree}

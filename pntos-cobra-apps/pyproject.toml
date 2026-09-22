@@ -24,14 +24,14 @@ dependencies = [
     "pntos-cobra-api>=2.0.0,<3.0.0",
     "pntos-cobra-datasets-lcm>=1.0.0",
 ]
-scripts.cobra_advanced_buscat_app = "pntos.apps.advanced.buscat:main"
-scripts.cobra_advanced_pos_ins_ros_app = "pntos.apps.advanced.pos_ins_ros:main"
-scripts.cobra_advanced_ui_app = "pntos.apps.advanced.ui:main"
 scripts.cobra_dummy_minimal_app = "pntos.apps.dummy.minimal:main"
+scripts.cobra_extras_buscat_app = "pntos.apps.extras.buscat:main"
 scripts.cobra_extras_controller_app = "pntos.apps.extras.pos_ins_advanced_controller:main"
 scripts.cobra_extras_pos_ins_python_inertial_app = "pntos.apps.extras.pos_ins_python_inertial:main"
+scripts.cobra_extras_pos_ins_ros_app = "pntos.apps.extras.pos_ins_ros:main"
 scripts.cobra_extras_pos_ins_zerovel2d_app = "pntos.apps.extras.pos_ins_zerovel2d:main"
 scripts.cobra_extras_timing_app = "pntos.apps.extras.timing:main"
+scripts.cobra_extras_ui_app = "pntos.apps.extras.ui:main"
 scripts.cobra_standard_direction_to_points_app = "pntos.apps.standard.direction_to_points:main"
 scripts.cobra_standard_lcm_relay_app = "pntos.apps.standard.lcm_relay:main"
 scripts.cobra_standard_outage_sim_app = "pntos.apps.standard.outage_sim:main"

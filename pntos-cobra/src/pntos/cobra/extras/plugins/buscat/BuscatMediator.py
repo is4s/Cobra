@@ -19,7 +19,7 @@ from typing_extensions import override
 class BuscatMediator(Mediator):
     """
     This is a simple Buscat mediator implementation. It was designed to be used in conjunction with the
-    :class:`pntos.cobra.BuscatControllerPlugin` which is why this controller directly access private members.
+    :class:`pntos.cobra.extras.BuscatControllerPlugin` which is why this controller directly access private members.
     It has one public member ``registry`` that other plugins are allowed to access.
     """
 

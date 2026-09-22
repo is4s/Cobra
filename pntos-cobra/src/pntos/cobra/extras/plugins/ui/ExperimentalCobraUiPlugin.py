@@ -16,7 +16,8 @@ from engineio.payload import Payload
 from flask import Flask, Response, jsonify, request, send_from_directory
 from flask_socketio import SocketIO, emit
 from pntos.api import LoggingLevel, Mediator, UiPlugin
-from pntos.cobra.config import ExperimentalCobraUiConfig, config_from_registry
+from pntos.cobra.config import config_from_registry
+from pntos.cobra.extras.config import ExperimentalCobraUiConfig
 from pntos.cobra.utils import UiMetadataInterface
 from pntos_cobra_frontend import get_dist_path
 from typing_extensions import Unpack, override

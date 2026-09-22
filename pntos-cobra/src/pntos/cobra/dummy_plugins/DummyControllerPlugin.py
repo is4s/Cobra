@@ -7,7 +7,9 @@ from pntos.api import (
     OrchestrationPlugin,
     TransportPlugin,
 )
-from pntos.cobra.internal import DummyMediator, DummyMessageStreamConfig
+
+from .DummyMediator import DummyMediator
+from .DummyMessageStreamConfig import DummyMessageStreamConfig
 
 
 class DummyControllerPlugin(ControllerPlugin):

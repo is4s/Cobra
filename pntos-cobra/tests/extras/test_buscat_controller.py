@@ -10,12 +10,14 @@ from pntos.api import (
     UtilityPlugin,
 )
 from pntos.cobra import (
-    BuscatControllerPlugin,
     StandardLoggingPlugin,
     StandardRegistryPlugin,
 )
-from pntos.cobra.config import BaseConfig, BuscatConfig
-from pntos.cobra.internal import BuscatMediator, DummyMediator
+from pntos.cobra.config import BaseConfig
+from pntos.cobra.extras import BuscatControllerPlugin
+from pntos.cobra.extras.config import BuscatConfig
+from pntos.cobra.extras.internal import BuscatMediator
+from pntos.cobra.internal import DummyMediator
 from typing_extensions import override
 
 FOUND_ERROR = False

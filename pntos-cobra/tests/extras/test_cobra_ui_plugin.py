@@ -9,12 +9,12 @@ from uuid import uuid4
 import pytest
 from flask_socketio import SocketIOTestClient
 from pntos.api import Registry
-from pntos.cobra.advanced_plugins.ui.ExperimentalCobraUiPlugin import (
+from pntos.cobra.dummy_plugins.DummyMediator import DummyMediator
+from pntos.cobra.extras import (
     ExperimentalCobraUiPlugin,
 )
-from pntos.cobra.advanced_plugins.ui.models import Subscription
-from pntos.cobra.config import ExperimentalCobraUiConfig
-from pntos.cobra.dummy_plugins.DummyMediator import DummyMediator
+from pntos.cobra.extras.config import ExperimentalCobraUiConfig
+from pntos.cobra.extras.plugins.ui.models import Subscription
 from pntos.cobra.standard_plugins.StandardRegistryPlugin import StandardRegistryPlugin
 
 
@@ -88,7 +88,7 @@ class TestCobraUiPluginAPI:
         plugin = ExperimentalCobraUiPlugin('test-plugin')
 
         with patch(
-            'pntos.cobra.advanced_plugins.ui.ExperimentalCobraUiPlugin.config_from_registry',
+            'pntos.cobra.extras.plugins.ui.ExperimentalCobraUiPlugin.config_from_registry',
             return_value=mock_config,
         ):
             plugin.init_plugin(mediator=mediator)
@@ -105,7 +105,7 @@ class TestCobraUiPluginAPI:
         plugin = ExperimentalCobraUiPlugin('test-plugin')
 
         with patch(
-            'pntos.cobra.advanced_plugins.ui.ExperimentalCobraUiPlugin.config_from_registry',
+            'pntos.cobra.extras.plugins.ui.ExperimentalCobraUiPlugin.config_from_registry',
             return_value=None,
         ):
             plugin.init_plugin(mediator=mediator)
@@ -118,7 +118,7 @@ class TestCobraUiPluginAPI:
         plugin = ExperimentalCobraUiPlugin('test-plugin')
 
         with patch(
-            'pntos.cobra.advanced_plugins.ui.ExperimentalCobraUiPlugin.config_from_registry',
+            'pntos.cobra.extras.plugins.ui.ExperimentalCobraUiPlugin.config_from_registry',
             return_value=mock_config,
         ):
             plugin.init_plugin(mediator=mediator)
@@ -145,7 +145,7 @@ class TestCobraUiPluginFlaskRoutes:
     ) -> Generator[ExperimentalCobraUiPlugin, None, None]:
         plugin = ExperimentalCobraUiPlugin('test-plugin')
         with patch(
-            'pntos.cobra.advanced_plugins.ui.ExperimentalCobraUiPlugin.config_from_registry',
+            'pntos.cobra.extras.plugins.ui.ExperimentalCobraUiPlugin.config_from_registry',
             return_value=mock_config,
         ):
             plugin.init_plugin(mediator=mediator)
@@ -243,7 +243,7 @@ class TestCobraUiPluginSocketRoutes:
     ) -> Generator[ExperimentalCobraUiPlugin, None, None]:
         plugin = ExperimentalCobraUiPlugin('test-plugin')
         with patch(
-            'pntos.cobra.advanced_plugins.ui.ExperimentalCobraUiPlugin.config_from_registry',
+            'pntos.cobra.extras.plugins.ui.ExperimentalCobraUiPlugin.config_from_registry',
             return_value=mock_config,
         ):
             plugin.init_plugin(mediator=mediator)

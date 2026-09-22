@@ -1,26 +1,16 @@
-diff --git a/pntos-cobra-apps/src/pntos/apps/standard/lcm_relay.py b/pntos-cobra-apps/src/pntos/apps/advanced/ui.py
-index c7456686..759ace58 100755
+diff --git a/pntos-cobra-apps/src/pntos/apps/standard/lcm_relay.py b/pntos-cobra-apps/src/pntos/apps/extras/ui.py
+index c74566864..3a7e712cd 100755
 --- a/pntos-cobra-apps/src/pntos/apps/standard/lcm_relay.py
-+++ b/pntos-cobra-apps/src/pntos/apps/advanced/ui.py
-@@ -12,7 +12,9 @@ from pntos.api import (
++++ b/pntos-cobra-apps/src/pntos/apps/extras/ui.py
+@@ -41,13 +41,15 @@ from pntos.cobra.config import (
+     TimeAdjusterConfig,
+     TimeBiasConfig,
+ )
++from pntos.cobra.extras import CobraUiLogPlayerPlugin, ExperimentalCobraUiPlugin
++from pntos.cobra.extras.config import ExperimentalCobraUiConfig
  
- # Import Cobra plugins and config structs
- from pntos.cobra import (
-+    CobraUiLogPlayerPlugin,
-     EkfFusionStrategyPlugin,
-+    ExperimentalCobraUiPlugin,
-     LcmTransportPlugin,
-     ManualHeadingAlignInitializationPlugin,
-     StandardControllerPlugin,
-@@ -27,6 +29,7 @@ from pntos.cobra import (
- from pntos.cobra.config import (
-     BaseConfig,
-     ControllerConfig,
-+    ExperimentalCobraUiConfig,
-     FogmConfig,
-     FogmStateBlockConfig,
-     FusionEngineConfig,
-@@ -47,7 +50,7 @@ EXPECTED_DT: float = 0.01
+ EXPECTED_DT: float = 0.01
+ """The expected delta-time between inertial messages, in seconds."""
  
  
  def main() -> None:
@@ -29,7 +19,7 @@ index c7456686..759ace58 100755
      LEVER_ARM = (-0.50, 0.38, -0.05)
      # Config setup
      C_imu_to_platform = (
-@@ -137,6 +140,9 @@ def main() -> None:
+@@ -137,6 +139,9 @@ def main() -> None:
                  ),
              ),
          ),
@@ -39,7 +29,7 @@ index c7456686..759ace58 100755
      ]
      # End Config
  
-@@ -158,6 +164,8 @@ def main() -> None:
+@@ -158,6 +163,8 @@ def main() -> None:
          StandardRegistryPlugin('Cobra Standard Registry Plugin', config=my_config),
          StandardPreprocessorPlugin('Cobra Standard Preprocessor Plugin'),
          StandardOrchestrationPlugin('Cobra Standard Orchestration Plugin'),

@@ -453,7 +453,7 @@ def test_standard_pos_ins_vsb_app() -> None:
     )
 
 
-def test_advanced_pos_ins_ros_app() -> None:
+def test_extras_pos_ins_ros_app() -> None:
     import pytest  # noqa: PLC0415
 
     # Only run this test if ros is installed
@@ -462,7 +462,7 @@ def test_advanced_pos_ins_ros_app() -> None:
     # Just run the app and ensure it doesn't crash. Don't validate the results, as the
     # ROS transport is not consistent enough.
     run_pntos_with_ros_transport(
-        Path('pntos-cobra-apps/src/pntos/apps/advanced/pos_ins_ros.py'),
+        Path('pntos-cobra-apps/src/pntos/apps/extras/pos_ins_ros.py'),
         Path(EXAMPLE_ROS_LOG),
         OUTPUT_BAG,
         validate=LoggingLevel.WARN,
@@ -471,7 +471,7 @@ def test_advanced_pos_ins_ros_app() -> None:
 
 def test_ui_app() -> None:
     run_pntos_with_network_transport(
-        Path('pntos-cobra-apps/src/pntos/apps/advanced/ui.py'),
+        Path('pntos-cobra-apps/src/pntos/apps/extras/ui.py'),
         Path(EXAMPLE_LCM_LOG),
         OUTPUT_LOG,
         validate=LoggingLevel.WARN,

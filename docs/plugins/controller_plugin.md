@@ -123,7 +123,7 @@ In fact, the entirety of a {term}`App` is simply setting up the arguments for th
 ## ControllerPlugin Implementations
 As of this writing, {term}`Cobra` has two {py:obj}`ControllerPlugin<pntos.api.ControllerPlugin>` implementations,
 the {py:obj}`StandardControllerPlugin<pntos.cobra.StandardControllerPlugin>` and the 
-{py:obj}`BuscatControllerPlugin<pntos.cobra.BuscatControllerPlugin>`.
+{py:obj}`BuscatControllerPlugin<pntos.cobra.extras.BuscatControllerPlugin>`.
 
 ### StandardControllerPlugin
 As the base-level example, it uses a single-threaded concurrency model and leans very hard on the
@@ -139,7 +139,7 @@ and it assumes that each {py:obj}`TransportPlugin<pntos.api.TransportPlugin>` it
 {py:meth}`start_listening<pntos.api.TransportPlugin.start_listening>` function (i.e. they manage their own thread).
 
 ### BuscatControllerPlugin
-The {py:obj}`BuscatControllerPlugin<pntos.cobra.BuscatControllerPlugin>` is a specialized controller
+The {py:obj}`BuscatControllerPlugin<pntos.cobra.extras.BuscatControllerPlugin>` is a specialized controller
 that does not support full sensor fusion as the {py:obj}`StandardControllerPlugin<pntos.cobra.StandardControllerPlugin>` does.
 Rather, it works with a subset of plugins to enable the combination of data streams and/or conversion
 of any transport-supported data format to any other.
@@ -147,7 +147,7 @@ of any transport-supported data format to any other.
 ### Comparison
 Below is a table illustrating the plugins supported by each of the above {py:obj}`ControllerPlugins<pntos.api.ControllerPlugin>`:
 
-| Plugin     | {py:obj}`Standard<pntos.cobra.StandardControllerPlugin>` supports | {py:obj}`Buscat<pntos.cobra.BuscatControllerPlugin>` supports |
+| Plugin     | {py:obj}`Standard<pntos.cobra.StandardControllerPlugin>` supports | {py:obj}`Buscat<pntos.cobra.extras.BuscatControllerPlugin>` supports |
 | ---------- | ----------------------------------------------------------------- | ------------------------------------------------------------- |
 | {py:obj}`pntos.api.ControllerPlugin`          | 0  |0  |
 | {py:obj}`pntos.api.FusionPlugin`              | 1+ |0  |
