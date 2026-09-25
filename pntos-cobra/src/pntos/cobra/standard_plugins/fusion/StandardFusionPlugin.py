@@ -160,10 +160,10 @@ class StandardFusionEngine(api.StandardFusionEngine):
         if initial_estimate_covariance.type != EstimateWithCovarianceType.EWC_GENERIC:
             self._mediator.log_message(
                 LoggingLevel.ERROR,
-                f'Current implementation of add_state_block only supports \
-                    EstimateWithCovarianceType.EWC_GENERIC.  Attempted to \
-                    insert an estimate with covariance of type \
-                        {initial_estimate_covariance.type}.',
+                'Current implementation of add_state_block only supports'
+                ' EstimateWithCovarianceType.EWC_GENERIC. Attempted to insert'
+                ' an estimate with covariance of type'
+                f' {initial_estimate_covariance.type}.',
             )
             return  # Abort adding
 
@@ -214,8 +214,8 @@ class StandardFusionEngine(api.StandardFusionEngine):
                 else:
                     self._mediator.log_message(
                         LoggingLevel.WARN,
-                        f'Cross covariance label ({cc_sb_label}) requested in \
-                        add_state_block does not exist.  No action taken.',
+                        f'Cross covariance label ({cc_sb_label}) requested in'
+                        ' add_state_block does not exist.  No action taken.',
                     )
 
         #############################################################################################
@@ -400,8 +400,8 @@ class StandardFusionEngine(api.StandardFusionEngine):
         if block_label not in self._sb:
             self._mediator.log_message(
                 LoggingLevel.WARN,
-                f'block label ({block_label}) requested in \
-                    set_state_block_estimate does not exist. No action taken.',
+                f'block label ({block_label}) requested in'
+                ' set_state_block_estimate does not exist. No action taken.',
             )
             return
 
@@ -411,9 +411,10 @@ class StandardFusionEngine(api.StandardFusionEngine):
         if this_sb.num_states != len(estimate):
             self._mediator.log_message(
                 LoggingLevel.WARN,
-                f'Size mismatch: The number of states in the stateblock with label \
-                    ({block_label}) is {this_sb.num_states}, but the provided new \
-                    estimate is of length {this_sb.num_states}. No action taken.',
+                'Size mismatch: The number of states in the stateblock with'
+                f' label ({block_label}) is {this_sb.num_states}, but the'
+                f' provided new estimate is of length {this_sb.num_states}. No'
+                ' action taken.',
             )
             return
 
@@ -428,8 +429,8 @@ class StandardFusionEngine(api.StandardFusionEngine):
         if block_label not in self._sb:
             self._mediator.log_message(
                 LoggingLevel.WARN,
-                f'block label ({block_label}) requested in \
-                set_state_block_covariance does not exist. No action taken.',
+                f'block label ({block_label}) requested in'
+                ' set_state_block_covariance does not exist. No action taken.',
             )
             return
         # Get the desired stateblock descriptor
@@ -458,8 +459,9 @@ class StandardFusionEngine(api.StandardFusionEngine):
         if block_label1 not in self._sb:
             self._mediator.log_message(
                 LoggingLevel.WARN,
-                f'block_label1 ({block_label1}) requested in \
-                set_state_block_cross_covariance does not exist. No action taken.',
+                f'block_label1 ({block_label1}) requested in'
+                ' set_state_block_cross_covariance does not exist. No action'
+                ' taken.',
             )
             return
         # Get the desired stateblock descriptor
@@ -468,8 +470,9 @@ class StandardFusionEngine(api.StandardFusionEngine):
         if block_label2 not in self._sb:
             self._mediator.log_message(
                 LoggingLevel.WARN,
-                f'block_label2 ({block_label2}) requested in \
-                set_state_block_cross_covariance does not exist. No action taken.',
+                f'block_label2 ({block_label2}) requested in'
+                ' set_state_block_cross_covariance does not exist. No action'
+                ' taken.',
             )
             return
         # Get the desired stateblock descriptor
@@ -565,8 +568,8 @@ class StandardFusionEngine(api.StandardFusionEngine):
         if processor_label not in self._mp:
             self._mediator.log_message(
                 LoggingLevel.WARN,
-                f'Measurement processor to be removed ({processor_label}) \
-                does not exist.  No action taken.',
+                f'Measurement processor to be removed ({processor_label}) does'
+                ' not exist.  No action taken.',
             )
             return
 
@@ -578,8 +581,9 @@ class StandardFusionEngine(api.StandardFusionEngine):
         if time.elapsed_nsec < self.time.elapsed_nsec:
             self._mediator.log_message(
                 LoggingLevel.WARN,
-                f'Attempted to propagate backwards in time.  propagate_time = {time.elapsed_nsec / 1e9:.9f}, \
-                    filter_time = {self.time.elapsed_nsec / 1e9:.9f}s.  No action taken.',
+                'Attempted to propagate backwards in time.  propagate_time ='
+                f' {time.elapsed_nsec / 1e9:.9f}, filter_time ='
+                f' {self.time.elapsed_nsec / 1e9:.9f}s.  No action taken.',
             )
             return
 
@@ -655,8 +659,8 @@ class StandardFusionEngine(api.StandardFusionEngine):
         if processor_label not in self._mp:
             self._mediator.log_message(
                 LoggingLevel.ERROR,
-                f'Attempted process measurement, but measurement processor \
-                      ({processor_label}) does not exist. No action taken.',
+                'Attempted process measurement, but measurement processor'
+                f' ({processor_label}) does not exist. No action taken.',
             )
             return
 
@@ -774,8 +778,8 @@ class StandardFusionEngine(api.StandardFusionEngine):
         if time.elapsed_nsec < self.time.elapsed_nsec:
             self._mediator.log_message(
                 LoggingLevel.WARN,
-                f'Peek ahead time ({time.elapsed_nsec / 1e9:.9f}s) is before filter time\
-                      ({self.time.elapsed_nsec / 1e9:.9f}s).',
+                f'Peek ahead time ({time.elapsed_nsec / 1e9:.9f}s) is before'
+                f' filter time ({self.time.elapsed_nsec / 1e9:.9f}s).',
             )
             return None
 
@@ -795,8 +799,8 @@ class StandardFusionEngine(api.StandardFusionEngine):
             if label not in self._sb:
                 self._mediator.log_message(
                     LoggingLevel.WARN,
-                    f'In peek_ahead(), the state block label "{label}" does not match any \
-                      stateblock loaded into the fusion engine.',
+                    f'In peek_ahead(), the state block label "{label}" does'
+                    ' not match any stateblock loaded into the fusion engine.',
                 )
                 return None
 
@@ -832,8 +836,9 @@ class StandardFusionEngine(api.StandardFusionEngine):
             if label not in self._sb and label not in vsb_labels:
                 self._mediator.log_message(
                     LoggingLevel.WARN,
-                    f'In generate_x_and_p(), the state block label "{label}" does not match any \
-                      stateblock loaded into the fusion engine.',
+                    f'In generate_x_and_p(), the state block label "{label}"'
+                    ' does not match any stateblock loaded into the fusion'
+                    ' engine.',
                 )
                 return None
 
@@ -908,8 +913,8 @@ class StandardFusionEngine(api.StandardFusionEngine):
         if block_label not in self._sb:
             self._mediator.log_message(
                 LoggingLevel.WARN,
-                f'State block ({block_label}) identified in give_state_block_aux_data() \
-                    does not exist .',
+                f'State block ({block_label}) identified in'
+                ' give_state_block_aux_data() does not exist.',
             )
             return
 
@@ -922,8 +927,8 @@ class StandardFusionEngine(api.StandardFusionEngine):
         if processor_label not in self._mp:
             self._mediator.log_message(
                 LoggingLevel.WARN,
-                f'State block ({processor_label}) identified in \
-                    give_measurement_processor_aux_data() does not exist .',
+                f'State block ({processor_label}) identified in'
+                ' give_measurement_processor_aux_data() does not exist.',
             )
             return
 
@@ -988,8 +993,9 @@ class StandardFusionPlugin(FusionPlugin):
 
         self._mediator.log_message(
             LoggingLevel.ERROR,
-            f'Fusion strategy type {fusion_type.__name__} not currently supported. '
-            + 'Make sure to call FusionPlugin.is_fusion_type_supported before '
-            + 'requesting a new fusion strategy.',
+            f'Fusion strategy type {fusion_type.__name__} not currently'
+            ' supported. Make sure to call'
+            ' FusionPlugin.is_fusion_type_supported before requesting a new'
+            ' fusion strategy.',
         )
         return None

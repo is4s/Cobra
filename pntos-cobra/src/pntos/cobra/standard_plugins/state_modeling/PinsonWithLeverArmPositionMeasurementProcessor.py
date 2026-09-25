@@ -92,25 +92,27 @@ class PinsonWithLeverArmPositionMeasurementProcessor(StandardMeasurementProcesso
         if not aux or aux[0] is None:
             self._mediator.log_message(
                 LoggingLevel.ERROR,
-                'PinsonWithLeverArmPositionMeasurementProcessor expected aux data of type \
-                MeasurementPositionVelocityAttitude, but received empty list.',
+                'PinsonWithLeverArmPositionMeasurementProcessor expected aux'
+                ' data of type MeasurementPositionVelocityAttitude, but'
+                ' received empty list.',
             )
             return
 
         if len(aux) > 1:
             self._mediator.log_message(
                 LoggingLevel.WARN,
-                f'PinsonWithLeverArmPositionMeasurementProcessor expected a single \
-                MeasurementPositionVelocityAttitude aux message, but received\
-                {len(aux)} aux messages. Ignoring all except the first message.',
+                'PinsonWithLeverArmPositionMeasurementProcessor expected a'
+                ' single MeasurementPositionVelocityAttitude aux message, but'
+                f' received {len(aux)} aux messages. Ignoring all except the'
+                ' first message.',
             )
 
         if not isinstance(aux[0].wrapped_message, MeasurementPVA):
             self._mediator.log_message(
                 LoggingLevel.ERROR,
-                f'PinsonWithLeverArmPositionMeasurementProcessor expected aux data of type\
-                MeasurementPositionVelocityAttitude, but got message of\
-                type {type(aux[0].wrapped_message)}.',
+                'PinsonWithLeverArmPositionMeasurementProcessor expected aux'
+                ' data of type MeasurementPositionVelocityAttitude, but got'
+                f' message of type {type(aux[0].wrapped_message)}.',
             )
             return
 
@@ -119,8 +121,9 @@ class PinsonWithLeverArmPositionMeasurementProcessor(StandardMeasurementProcesso
         if pva.quaternion is None:
             self._mediator.log_message(
                 LoggingLevel.ERROR,
-                f'PinsonWithLeverArmPositionMeasurementProcessor received PVA aux data with no \
-                    quaternion at time {pva.time_of_validity.elapsed_nsec / 1e9:.9f}s.',
+                'PinsonWithLeverArmPositionMeasurementProcessor received PVA'
+                ' aux data with no quaternion at time'
+                f' {pva.time_of_validity.elapsed_nsec / 1e9:.9f}s.',
             )
             return
 
@@ -196,17 +199,17 @@ class PinsonWithLeverArmPositionMeasurementProcessor(StandardMeasurementProcesso
         if len(self.state_block_labels) != self._num_required_blocks:
             self._mediator.log_message(
                 LoggingLevel.ERROR,
-                'PinsonWithLeverArmPositionMeasurementProcessor has wrong number of state blocks \
-                 Cannot generate model.',
+                'PinsonWithLeverArmPositionMeasurementProcessor has wrong'
+                ' number of state blocks. Cannot generate model.',
             )
             return None
 
         if not isinstance(message.wrapped_message, MeasurementPosition):
             self._mediator.log_message(
                 LoggingLevel.ERROR,
-                f'PinsonWithLeverArmPositionMeasurementProcessor expected message of type \
-                MeasurementPosition, but got message of type \
-                {type(message.wrapped_message)}. Cannot process message.',
+                'PinsonWithLeverArmPositionMeasurementProcessor expected'
+                ' message of type MeasurementPosition, but got message of type'
+                f' {type(message.wrapped_message)}. Cannot process message.',
             )
             return None
 
@@ -215,8 +218,9 @@ class PinsonWithLeverArmPositionMeasurementProcessor(StandardMeasurementProcesso
         if self._inertial_pva is None:
             self._mediator.log_message(
                 LoggingLevel.ERROR,
-                f'PinsonWithLeverArmPositionMeasurementProcessor cannot process message at time \
-                {time.elapsed_nsec / 1e9:.9f}s as it has not received inertial PVA aux data.',
+                'PinsonWithLeverArmPositionMeasurementProcessor cannot'
+                f' process message at time {time.elapsed_nsec / 1e9:.9f}s as'
+                ' it has not received inertial PVA aux data.',
             )
             return None
 
@@ -224,19 +228,21 @@ class PinsonWithLeverArmPositionMeasurementProcessor(StandardMeasurementProcesso
         if pva_aux_time.elapsed_nsec != time.elapsed_nsec:
             self._mediator.log_message(
                 LoggingLevel.ERROR,
-                f'PinsonWithLeverArmPositionMeasurementProcessor cannot process message at time \
-                {time.elapsed_nsec / 1e9:.9f}s as inertial PVA aux data is at a\
-                different time (t={pva_aux_time.elapsed_nsec / 1e9:.9f}s).',
+                'PinsonWithLeverArmPositionMeasurementProcessor cannot process'
+                f' message at time {time.elapsed_nsec / 1e9:.9f}s as inertial'
+                ' PVA aux data is at a different time'
+                f' (t={pva_aux_time.elapsed_nsec / 1e9:.9f}s).',
             )
             return None
 
         if pos.reference_frame is not MeasurementPositionReferenceFrame.GEODETIC:
             self._mediator.log_message(
                 LoggingLevel.ERROR,
-                f'PinsonWithLeverArmPositionMeasurementProcessor expected MeasurementPosition \
-                with a reference frame of GEODETIC, but got measurement at \
-                time {time.elapsed_nsec / 1e9:.9f}s with a reference frame of \
-                {pos.reference_frame}. Cannot process message.',
+                'PinsonWithLeverArmPositionMeasurementProcessor expected'
+                ' MeasurementPosition with a reference frame of GEODETIC, but'
+                f' got measurement at time {time.elapsed_nsec / 1e9:.9f}s with'
+                f' a reference frame of {pos.reference_frame}. Cannot process'
+                ' message.',
             )
             return None
 

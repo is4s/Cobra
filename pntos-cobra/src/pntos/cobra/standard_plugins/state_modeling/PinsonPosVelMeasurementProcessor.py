@@ -99,9 +99,11 @@ class PinsonPosVelMeasurementProcessor(StandardMeasurementProcessor):
         if pva.reference_frame is not MeasurementPVAReferenceFrame.GEODETIC:
             self._mediator.log_message(
                 LoggingLevel.ERROR,
-                f'PinsonPosVelMeasurementProcessor expected MeasurementPositionVelocityAttitude with a\
-                reference frame of f{MeasurementPVAReferenceFrame.GEODETIC}, but got measurement with a\
-                reference frame of {pva.reference_frame}. Cannot process message.',
+                'PinsonPosVelMeasurementProcessor expected'
+                ' MeasurementPositionVelocityAttitude with a reference frame'
+                f' of {MeasurementPVAReferenceFrame.GEODETIC}, but got'
+                ' measurement with a reference frame of'
+                f' {pva.reference_frame}. Cannot process message.',
             )
             return
 

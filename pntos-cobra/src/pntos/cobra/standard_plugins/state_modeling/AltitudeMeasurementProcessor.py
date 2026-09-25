@@ -164,9 +164,11 @@ class AltitudeMeasurementProcessor(StandardMeasurementProcessor):
         else:
             self._mediator.log_message(
                 LoggingLevel.ERROR,
-                f'AltitudeMeasurementProcessor expected message of type MeasurementAltitude, or a MeasurementPosition/ \
-                MeasurementPositionVelocityAttitude with a GEODETIC reference frame. Message of type \
-                {type(meas)} does not qualify. Cannot process message.',
+                'AltitudeMeasurementProcessor expected message of type'
+                ' MeasurementAltitude, or a MeasurementPosition/'
+                'MeasurementPositionVelocityAttitude with a GEODETIC reference'
+                f' frame. Message of type {type(meas)} does not qualify.'
+                ' Cannot process message.',
             )
             return None
 

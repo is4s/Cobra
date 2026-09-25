@@ -75,25 +75,27 @@ class PinsonWithNedFogmPositionMeasurementProcessor(StandardMeasurementProcessor
         if not aux or aux[0] is None:
             self._mediator.log_message(
                 LoggingLevel.ERROR,
-                'PinsonWithNedFogmPositionMeasurementProcessor expected aux data of type\
-                MeasurementPositionVelocityAttitude, but received empty list.',
+                'PinsonWithNedFogmPositionMeasurementProcessor expected aux'
+                ' data of type MeasurementPositionVelocityAttitude, but'
+                ' received empty list.',
             )
             return
 
         if len(aux) > 1:
             self._mediator.log_message(
                 LoggingLevel.WARN,
-                f'PinsonWithNedFogmPositionMeasurementProcessor expected a single \
-                MeasurementPositionVelocityAttitude aux message, but received\
-                {len(aux)} aux messages. Ignoring all except the first message.',
+                'PinsonWithNedFogmPositionMeasurementProcessor expected a'
+                ' single MeasurementPositionVelocityAttitude aux message, but'
+                f' received {len(aux)} aux messages. Ignoring all except the'
+                ' first message.',
             )
 
         if not isinstance(aux[0].wrapped_message, MeasurementPVA):
             self._mediator.log_message(
                 LoggingLevel.ERROR,
-                f'PinsonWithNedFogmPositionMeasurementProcessor expected aux data of type\
-                MeasurementPositionVelocityAttitude, but got message of\
-                type {type(aux[0].wrapped_message)}.',
+                'PinsonWithNedFogmPositionMeasurementProcessor expected aux'
+                ' data of type MeasurementPositionVelocityAttitude, but got'
+                f' message of type {type(aux[0].wrapped_message)}.',
             )
             return
 
@@ -102,8 +104,9 @@ class PinsonWithNedFogmPositionMeasurementProcessor(StandardMeasurementProcessor
         if pva.quaternion is None:
             self._mediator.log_message(
                 LoggingLevel.ERROR,
-                f'PinsonWithNedFogmPositionMeasurementProcessor received PVA aux data with no quaternion\
-                at time {pva.time_of_validity.elapsed_nsec / 1e9:.9f}s.',
+                'PinsonWithNedFogmPositionMeasurementProcessor received PVA'
+                ' aux data with no quaternion at time'
+                f' {pva.time_of_validity.elapsed_nsec / 1e9:.9f}s.',
             )
             return
 
@@ -165,9 +168,9 @@ class PinsonWithNedFogmPositionMeasurementProcessor(StandardMeasurementProcessor
         if not isinstance(message.wrapped_message, MeasurementPosition):
             self._mediator.log_message(
                 LoggingLevel.ERROR,
-                f'PinsonWithNedFogmPositionMeasurementProcessor expected message of type\
-                MeasurementPosition, but got message of type \
-                {type(message.wrapped_message)}. Cannot process message.',
+                'PinsonWithNedFogmPositionMeasurementProcessor expected'
+                ' message of type MeasurementPosition, but got message of type'
+                f' {type(message.wrapped_message)}. Cannot process message.',
             )
             return None
 
@@ -176,8 +179,9 @@ class PinsonWithNedFogmPositionMeasurementProcessor(StandardMeasurementProcessor
         if self._inertial_pva is None:
             self._mediator.log_message(
                 LoggingLevel.ERROR,
-                f'PinsonWithNedFogmPositionMeasurementProcessor cannot process message at time\
-                {time.elapsed_nsec / 1e9:.9f}s as it has not received inertial PVA aux data.',
+                'PinsonWithNedFogmPositionMeasurementProcessor cannot process'
+                f' message at time {time.elapsed_nsec / 1e9:.9f}s as it has'
+                ' not received inertial PVA aux data.',
             )
             return None
 
@@ -185,19 +189,22 @@ class PinsonWithNedFogmPositionMeasurementProcessor(StandardMeasurementProcessor
         if pva_aux_time.elapsed_nsec != time.elapsed_nsec:
             self._mediator.log_message(
                 LoggingLevel.ERROR,
-                f'PinsonWithNedFogmPositionMeasurementProcessor cannot process message at time\
-                {time.elapsed_nsec / 1e9:.9f}s as inertial PVA aux data is at a\
-                different time (t={pva_aux_time.elapsed_nsec / 1e9:.9f}s).',
+                'PinsonWithNedFogmPositionMeasurementProcessor cannot process'
+                f' message at time {time.elapsed_nsec / 1e9:.9f}s as inertial'
+                ' PVA aux data is at a different time'
+                f' (t={pva_aux_time.elapsed_nsec / 1e9:.9f}s).',
             )
             return None
 
         if pos.reference_frame is not MeasurementPositionReferenceFrame.GEODETIC:
             self._mediator.log_message(
                 LoggingLevel.ERROR,
-                f'PinsonWithNedFogmPositionMeasurementProcessor expected MeasurementPosition\
-                with a reference frame of {MeasurementPositionReferenceFrame.GEODETIC}, but got measurement at\
-                time {time.elapsed_nsec / 1e9:.9f}s with a reference frame of\
-                {pos.reference_frame}. Cannot process message.',
+                'PinsonWithNedFogmPositionMeasurementProcessor expected'
+                ' MeasurementPosition with a reference frame of'
+                f' {MeasurementPositionReferenceFrame.GEODETIC}, but got'
+                f' measurement at time {time.elapsed_nsec / 1e9:.9f}s with a'
+                f' reference frame of {pos.reference_frame}. Cannot process'
+                ' message.',
             )
             return None
 
