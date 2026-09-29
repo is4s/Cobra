@@ -599,11 +599,11 @@ class StandardOrchestrationPlugin(OrchestrationPlugin):
         """Propagate up to target time in max steps of self.max_prop_dt_ns"""
         filter_time = self.fusion_engine.time
         while filter_time.elapsed_nsec < target_time.elapsed_nsec:
-            self._send_inertial_aux_to_pinson()
             prop_time = TypeTimestamp(filter_time.elapsed_nsec + self.max_prop_dt_ns)
             if target_time.elapsed_nsec < prop_time.elapsed_nsec:
                 prop_time = target_time
 
+            self._send_inertial_aux_to_pinson(filter_time, prop_time)
             self.fusion_engine.propagate(prop_time)
             filter_time = prop_time
 
@@ -673,12 +673,14 @@ class StandardOrchestrationPlugin(OrchestrationPlugin):
 
         self.fusion_engine.give_measurement_processor_aux_data(mp_label, aux)
 
-    def _send_inertial_aux_to_pinson(self) -> None:
+    def _send_inertial_aux_to_pinson(
+        self, t1: TypeTimestamp | None = None, t2: TypeTimestamp | None = None
+    ) -> None:
         """
         Send the current inertial solution, forces, and rates to the pinson state block.
         """
         pva = self.cache.get('inertial solution')
-        forces = self._get_inertial_forces()
+        forces = self._get_inertial_forces(t1, t2)
         aux: list[Message | None] = [pva, forces]
         self.fusion_engine.give_state_block_aux_data(self.pinson_sb_config.label, aux)
 
