@@ -35,7 +35,7 @@ from pntos.cobra import (
 from pntos.cobra.config import BaseConfig, FogmConfig, ImuConfig, MountingConfig
 from pntos.cobra.internal import StandardMediator, StandardStateModelProvider
 from pntos.cobra.utils import decode_aspn_lcm_msg, marshal_from_lcm
-from pntos_python_datasets_lcm import EXAMPLE_LCM_LOG
+from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
 
 
 def gen_msg(

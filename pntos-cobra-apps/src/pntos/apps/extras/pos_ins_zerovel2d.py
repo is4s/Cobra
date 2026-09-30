@@ -54,7 +54,7 @@ from pntos.cobra.config import (
 )
 from pntos.cobra.extras import AdvancedPreprocessorPlugin
 from pntos.cobra.extras.config import ZeroVelocity2dGeneratorConfig
-from pntos_python_datasets_lcm import EXAMPLE_LCM_LOG
+from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
 
 
 def main() -> None:

@@ -44,7 +44,7 @@ from pntos.cobra.config import (
     TimeAdjusterConfig,
     TimeBiasConfig,
 )
-from pntos_python_datasets_lcm import EXAMPLE_LCM_LOG
+from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
 
 
 def main() -> None:

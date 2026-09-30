@@ -221,7 +221,7 @@ java -classpath $VIRTUAL_ENV/lib/python3.*/site-packages/share/java/lcm.jar lcm.
 
 ### Play LCM Log File
 
-The `pntos-python-datasets-lcm` package installs a script to find the installed data and start playing
+The `pntos-cobra-datasets-lcm` package installs a script to find the installed data and start playing
 it back:
 
 ```shell

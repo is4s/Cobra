@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.10, <3.15"
 resolution-markers = [
     "python_full_version >= '3.12' and sys_platform == 'win32'",
@@ -234,8 +234,8 @@ dependencies = [
     { name = "pntos-cobra" },
     { name = "pntos-cobra-api" },
     { name = "pntos-cobra-apps" },
-    { name = "pntos-python-datasets-lcm" },
-    { name = "pntos-python-datasets-ros" },
+    { name = "pntos-cobra-datasets-lcm" },
+    { name = "pntos-cobra-datasets-ros" },
     { name = "typing-extensions" },
 ]
 
@@ -269,8 +269,8 @@ requires-dist = [
     { name = "pntos-cobra", editable = "pntos-cobra" },
     { name = "pntos-cobra-api", editable = "pntos-cobra-api" },
     { name = "pntos-cobra-apps", editable = "pntos-cobra-apps" },
-    { name = "pntos-python-datasets-lcm", specifier = "==0.1.0" },
-    { name = "pntos-python-datasets-ros", specifier = "==0.1.0" },
+    { name = "pntos-cobra-datasets-lcm", specifier = "==0.1.0" },
+    { name = "pntos-cobra-datasets-ros", specifier = "==0.1.0" },
     { name = "typing-extensions", specifier = ">=4.14.1" },
 ]
 
@@ -810,7 +810,7 @@ dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' and sys_platform == 'win32'" },
     { name = "scipy", version = "1.14.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' and sys_platform == 'darwin'" },
     { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' and sys_platform != 'darwin'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.11' and sys_platform != 'win32') or (python_full_version == '3.11.*' and sys_platform == 'win32')" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*' or (python_full_version >= '3.12' and sys_platform != 'win32')" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' and sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/63/24/8d16b4919858a18188b7fa01099e4cf0849bc6c26c63667341d1857a4f29/inu-1.1.0.tar.gz", hash = "sha256:3cb15dd5e19a2aea70a2bcfd6140f6ce26e70ecb29f257105463a66301a95ea5", size = 21520, upload-time = "2024-05-31T18:20:21.814Z" }
@@ -1312,7 +1312,7 @@ dependencies = [
     { name = "pyyaml" },
     { name = "scipy", version = "1.14.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' and sys_platform == 'darwin'" },
     { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' and sys_platform != 'darwin'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.11' and sys_platform != 'win32') or (python_full_version == '3.11.*' and sys_platform == 'win32')" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*' or (python_full_version >= '3.12' and sys_platform != 'win32')" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' and sys_platform == 'win32'" },
     { name = "tabulate" },
     { name = "tomlkit" },
@@ -1645,7 +1645,7 @@ dependencies = [
     { name = "pydantic" },
     { name = "scipy", version = "1.14.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' and sys_platform == 'darwin'" },
     { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' and sys_platform != 'darwin'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.11' and sys_platform != 'win32') or (python_full_version == '3.11.*' and sys_platform == 'win32')" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*' or (python_full_version >= '3.12' and sys_platform != 'win32')" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' and sys_platform == 'win32'" },
     { name = "textual" },
     { name = "tqdm" },
@@ -1702,14 +1702,30 @@ source = { editable = "pntos-cobra-apps" }
 dependencies = [
     { name = "pntos-cobra" },
     { name = "pntos-cobra-api" },
-    { name = "pntos-python-datasets-lcm" },
+    { name = "pntos-cobra-datasets-lcm" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "pntos-cobra", editable = "pntos-cobra" },
     { name = "pntos-cobra-api", editable = "pntos-cobra-api" },
-    { name = "pntos-python-datasets-lcm", specifier = ">=0.1.0" },
+    { name = "pntos-cobra-datasets-lcm", specifier = ">=0.1.0" },
+]
+
+[[package]]
+name = "pntos-cobra-datasets-lcm"
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/31/df/27406e2ab5a7caa1b975bd5eb2eb91c4e191562518403b7a6257a2052e5d/pntos_cobra_datasets_lcm-0.1.0-py2.py3-none-any.whl", hash = "sha256:3961860300dd6f34db164a11f3e9935fc6c4ac8ef97f84136b7f3d31ee564530", size = 51514593, upload-time = "2026-09-28T20:55:40.623Z" },
+]
+
+[[package]]
+name = "pntos-cobra-datasets-ros"
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/46/9d/b0d2aeb3943b90ef7f85696ed0e8495963a46246001cdd17f3c8f12c9c55/pntos_cobra_datasets_ros-0.1.0-py2.py3-none-any.whl", hash = "sha256:d1728b4cca65739f8a33703b439f393174ee5fb7dfded4f62062aca64e6ece26", size = 62131966, upload-time = "2026-09-28T20:55:45.301Z" },
 ]
 
 [[package]]
@@ -1726,22 +1742,6 @@ version = "0.1.0"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/89/e0/95d21277cdc32ae3e97621a1bc5b3ed6edbbe53164ea5afe1e60bbe89358/pntos_cobra_frontend-0.1.0-py3-none-any.whl", hash = "sha256:78ff417f3825a4d626deac3852e7841bb98159c88b3b6a8e55a30fc823310b05", size = 1483173, upload-time = "2026-08-10T17:11:23.585Z" },
-]
-
-[[package]]
-name = "pntos-python-datasets-lcm"
-version = "0.1.0"
-source = { registry = "https://pypi.org/simple" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/17/b4/bf143c938f5548eb0fd3a4342eab6b4199e9dd407b4c7a81e32e7a495c7a/pntos_python_datasets_lcm-0.1.0-py2.py3-none-any.whl", hash = "sha256:9baa0c241d518d4d376d1a1077684c072771a04c15b4c6188920749f417fd296", size = 51514624, upload-time = "2026-04-30T20:57:19.467Z" },
-]
-
-[[package]]
-name = "pntos-python-datasets-ros"
-version = "0.1.0"
-source = { registry = "https://pypi.org/simple" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/c4/5f/39b3d7a85cd7ffc8e32e1d4d5c8d8263d4fd56e33f3407823f6787efc087/pntos_python_datasets_ros-0.1.0-py2.py3-none-any.whl", hash = "sha256:173b505b838c27dc22c56d456a891bb3e469d673953e41d9c9539232ed55d970", size = 62131994, upload-time = "2026-04-30T20:57:43.474Z" },
 ]
 
 [[package]]

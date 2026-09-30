@@ -1,7 +1,7 @@
 # Example Data
 
 Some of the dependencies installed as part of the [Installation Guide](installation.md) are various
-`pntos-python-datasets-*` packages. These Python modules each provide one dataset, a script to play
+`pntos-cobra-datasets-*` packages. These Python modules each provide one dataset, a script to play
 the data, and a variable in the Python module which provides the path on the disk to the file.
 
 ```{list-table} Example Data Package Info
@@ -12,12 +12,12 @@ the data, and a variable in the Python module which provides the path on the dis
   - Script
   - Variable
 
-* - `pntos-python-datasets-lcm`
+* - `pntos-cobra-datasets-lcm`
   - `cobra_gps_ins_example_data.log`
   - `play-lcm-dataset`
   - `EXAMPLE_LCM_LOG`
 
-* - `pntos-python-datasets-ros`
+* - `pntos-cobra-datasets-ros`
   - `cobra_gps_ins_example_data_0.db3`
   - `play-ros-dataset`
   - `EXAMPLE_ROS_LOG`

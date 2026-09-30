@@ -150,14 +150,14 @@ pillow==11.3.0
     # via matplotlib
 platformdirs==4.11.2
     # via textual
-pntos-cobra-frontend==0.1.0
-    # via pntos-cobra
-pntos-python-datasets-lcm==0.1.0
+pntos-cobra-datasets-lcm==0.1.0
     # via
     #   cobra
     #   pntos-cobra-apps
-pntos-python-datasets-ros==0.1.0
+pntos-cobra-datasets-ros==0.1.0
     # via cobra
+pntos-cobra-frontend==0.1.0
+    # via pntos-cobra
 pydantic==2.13.4
     # via pntos-cobra
 pydantic-core==2.46.4

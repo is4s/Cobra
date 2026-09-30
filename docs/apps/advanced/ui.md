@@ -40,7 +40,7 @@ upload a log file, then click the play button on the left hand side of the widge
 location of the example dataset can be found via the following command:
 
 ```sh
-python -c "from pntos_python_datasets_lcm import EXAMPLE_LCM_LOG as e; print(e)"
+python -c "from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG as e; print(e)"
 ```
 
 The terminal output when the log is playing should look something like this:

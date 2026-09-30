@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/standard/outage_sim.py
-index 9903fdf3..0a2ac03a 100755
+index a7855c76..71148259 100755
 --- a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
 +++ b/pntos-cobra-apps/src/pntos/apps/standard/outage_sim.py
 @@ -27,6 +27,8 @@ from pntos.cobra import (
@@ -21,7 +21,7 @@ index 9903fdf3..0a2ac03a 100755
      PinsonWithNedFogmPositionMPConfig,
      StandardOrchestrationConfig,
      TimeAdjusterConfig,
-@@ -47,7 +51,7 @@ from pntos_python_datasets_lcm import EXAMPLE_LCM_LOG
+@@ -47,7 +51,7 @@ from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
  
  
  def main() -> None:
