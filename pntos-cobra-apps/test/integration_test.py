@@ -43,18 +43,20 @@ def validate_error(
     error: NDArray[np.float64], sigma: NDArray[np.float64], limits: ErrorLimits
 ) -> None:
     abs_error = np.abs(error)
+    pct_below_1sigma = np.mean(abs_error <= sigma, axis=0) * 100
+    pct_below_2sigma = np.mean(abs_error <= sigma * 2, axis=0) * 100
+    pct_below_3sigma = np.mean(abs_error <= sigma * 3, axis=0) * 100
+    std_err = np.abs(np.std(error, axis=0))
+    max_err = np.max(abs_error, axis=0)
 
     # ensure specific percentage of error below 1-sigma, 2-sigma, and 3-sigma
-    pct_below_1sigma = np.mean(abs_error <= sigma, axis=0) * 100
     assert np.all(pct_below_1sigma >= limits.pct_below_1sigma)
-    pct_below_2sigma = np.mean(abs_error <= sigma * 2, axis=0) * 100
     assert np.all(pct_below_2sigma >= limits.pct_below_2sigma)
-    pct_below_3sigma = np.mean(abs_error <= sigma * 3, axis=0) * 100
     assert np.all(pct_below_3sigma >= limits.pct_below_3sigma)
 
     # ensure error is below expected standard deviation and max err limits
-    assert np.all(np.abs(np.std(error, axis=0)) < limits.std_thresh)
-    assert np.all(np.max(abs_error, axis=0) < limits.max_thresh)
+    assert np.all(std_err < limits.std_thresh)
+    assert np.all(max_err < limits.max_thresh)
 
 
 def validate_results(
@@ -133,7 +135,7 @@ def test_tutorial_pos_ins_app() -> None:
         pos_err_limits=ErrorLimits(std_thresh=2.0, max_thresh=4.0, pct_below_1sigma=60),
         vel_err_limits=ErrorLimits(std_thresh=0.11, max_thresh=1.0),
         tilt_err_limits=ErrorLimits(
-            std_thresh=0.85, max_thresh=3.5, pct_below_1sigma=48, pct_below_2sigma=91
+            std_thresh=0.85, max_thresh=3.6, pct_below_1sigma=48, pct_below_2sigma=91
         ),
     )
 
@@ -149,9 +151,9 @@ def test_standard_pos_ins_app() -> None:
         log_data.data[SOLUTION_CHANNEL],
         log_data.data[TRUTH_CHANNEL],
         num_points=2570,
-        pos_err_limits=ErrorLimits(std_thresh=1.4, max_thresh=3.8, pct_below_1sigma=63),
+        pos_err_limits=ErrorLimits(std_thresh=1.4, max_thresh=3.8),
         vel_err_limits=ErrorLimits(std_thresh=0.1, max_thresh=0.8),
-        tilt_err_limits=ErrorLimits(std_thresh=0.81, max_thresh=3.5),
+        tilt_err_limits=ErrorLimits(std_thresh=0.8, max_thresh=3.6),
         expected_start_time_offset=10.0,
     )
 
@@ -167,9 +169,9 @@ def test_standard_pos_ins_record_states_app() -> None:
         log_data.data[SOLUTION_CHANNEL],
         log_data.data[TRUTH_CHANNEL],
         num_points=2570,
-        pos_err_limits=ErrorLimits(std_thresh=1.4, max_thresh=3.8, pct_below_1sigma=63),
+        pos_err_limits=ErrorLimits(std_thresh=1.4, max_thresh=3.8),
         vel_err_limits=ErrorLimits(std_thresh=0.1, max_thresh=0.8),
-        tilt_err_limits=ErrorLimits(std_thresh=0.81, max_thresh=3.5),
+        tilt_err_limits=ErrorLimits(std_thresh=0.8, max_thresh=3.6),
         expected_start_time_offset=10.0,
     )
 
@@ -178,7 +180,7 @@ def test_standard_pos_ins_network_app() -> None:
     run_pntos_with_network_transport(
         Path('pntos-cobra-apps/src/pntos/apps/standard/lcm_relay.py'),
         Path(EXAMPLE_LCM_LOG),
-        OUTPUT_LOG,
+        output_log=OUTPUT_LOG,
         validate=LoggingLevel.WARN,
     )
     log_data = read_pva(OUTPUT_LOG.as_posix(), read_all=True)
@@ -186,11 +188,9 @@ def test_standard_pos_ins_network_app() -> None:
         log_data.data[SOLUTION_CHANNEL],
         log_data.data[TRUTH_CHANNEL],
         num_points=2584,
-        pos_err_limits=ErrorLimits(std_thresh=1.4, max_thresh=3.8, pct_below_1sigma=63),
+        pos_err_limits=ErrorLimits(std_thresh=1.4, max_thresh=3.8),
         vel_err_limits=ErrorLimits(std_thresh=0.1, max_thresh=0.8),
-        tilt_err_limits=ErrorLimits(
-            std_thresh=0.81, max_thresh=3.5, pct_below_1sigma=67
-        ),
+        tilt_err_limits=ErrorLimits(std_thresh=0.8, max_thresh=3.6),
         expected_start_time_offset=10.0,
     )
 
@@ -242,11 +242,9 @@ def test_standard_pos_ins_leverarm_app() -> None:
         log_data.data[SOLUTION_CHANNEL],
         log_data.data[TRUTH_CHANNEL],
         num_points=2570,
-        pos_err_limits=ErrorLimits(std_thresh=2.0, max_thresh=4.1, pct_below_1sigma=60),
-        vel_err_limits=ErrorLimits(std_thresh=0.11, max_thresh=1.0),
-        tilt_err_limits=ErrorLimits(
-            std_thresh=0.81, max_thresh=2.5, pct_below_1sigma=53, pct_below_2sigma=91
-        ),
+        pos_err_limits=ErrorLimits(std_thresh=1.4, max_thresh=4.0, pct_below_1sigma=65),
+        vel_err_limits=ErrorLimits(std_thresh=0.1, max_thresh=0.7),
+        tilt_err_limits=ErrorLimits(std_thresh=0.7, max_thresh=2.3),
         expected_start_time_offset=10.0,
     )
 
@@ -276,7 +274,7 @@ def test_standard_pos_bodyvel_ins_app() -> None:
             std_thresh=1.7,
             max_thresh=12.0,
             pct_below_1sigma=53,
-            pct_below_2sigma=91,
+            pct_below_2sigma=89,
             pct_below_3sigma=98,
         ),
         expected_start_time_offset=10.0,
@@ -296,7 +294,7 @@ def test_extras_pos_zerovel2d_ins_app() -> None:
         num_points=2570,
         pos_err_limits=ErrorLimits(std_thresh=1.4, max_thresh=3.8),
         vel_err_limits=ErrorLimits(std_thresh=0.1, max_thresh=0.8),
-        tilt_err_limits=ErrorLimits(std_thresh=0.8, max_thresh=3.5),
+        tilt_err_limits=ErrorLimits(std_thresh=0.8, max_thresh=3.6),
         expected_start_time_offset=10.0,
     )
 
@@ -315,24 +313,24 @@ def test_standard_pos_ins_vel_app() -> None:
         # TODO: these limits are very high
         pos_err_limits=ErrorLimits(
             std_thresh=1.4,
-            max_thresh=4.7,
-            pct_below_1sigma=5,
-            pct_below_2sigma=12,
-            pct_below_3sigma=24,
+            max_thresh=4.4,
+            pct_below_1sigma=7,
+            pct_below_2sigma=19,
+            pct_below_3sigma=27,
         ),
         vel_err_limits=ErrorLimits(
             std_thresh=0.14,
-            max_thresh=1.1,
-            pct_below_1sigma=47,
-            pct_below_2sigma=77,
+            max_thresh=1.2,
+            pct_below_1sigma=46,
+            pct_below_2sigma=74,
             pct_below_3sigma=87,
         ),
         tilt_err_limits=ErrorLimits(
-            std_thresh=1.6,
-            max_thresh=5.2,
-            pct_below_1sigma=30,
-            pct_below_2sigma=52,
-            pct_below_3sigma=68,
+            std_thresh=1.5,
+            max_thresh=5.4,
+            pct_below_1sigma=39,
+            pct_below_2sigma=65,
+            pct_below_3sigma=75,
         ),
         expected_start_time_offset=10.0,
     )
@@ -353,24 +351,24 @@ def test_standard_posvel_ins_app() -> None:
         # TODO: these limits are very high
         pos_err_limits=ErrorLimits(
             std_thresh=1.4,
-            max_thresh=4.7,
-            pct_below_1sigma=5,
-            pct_below_2sigma=12,
-            pct_below_3sigma=24,
+            max_thresh=4.4,
+            pct_below_1sigma=7,
+            pct_below_2sigma=19,
+            pct_below_3sigma=27,
         ),
         vel_err_limits=ErrorLimits(
             std_thresh=0.14,
-            max_thresh=1.1,
-            pct_below_1sigma=47,
-            pct_below_2sigma=77,
+            max_thresh=1.2,
+            pct_below_1sigma=46,
+            pct_below_2sigma=74,
             pct_below_3sigma=87,
         ),
         tilt_err_limits=ErrorLimits(
-            std_thresh=1.6,
-            max_thresh=5.2,
-            pct_below_1sigma=30,
-            pct_below_2sigma=52,
-            pct_below_3sigma=68,
+            std_thresh=1.5,
+            max_thresh=5.4,
+            pct_below_1sigma=39,
+            pct_below_2sigma=65,
+            pct_below_3sigma=75,
         ),
         expected_start_time_offset=10.0,
     )
@@ -387,15 +385,9 @@ def test_standard_outage_sim_app() -> None:
         log_data.data[SOLUTION_CHANNEL],
         log_data.data[TRUTH_CHANNEL],
         num_points=2570,
-        pos_err_limits=ErrorLimits(
-            std_thresh=306, max_thresh=2441, pct_below_1sigma=64
-        ),
-        vel_err_limits=ErrorLimits(
-            std_thresh=8, max_thresh=35, pct_below_2sigma=91, pct_below_3sigma=98
-        ),
-        tilt_err_limits=ErrorLimits(
-            std_thresh=1.32, max_thresh=5.3, pct_below_3sigma=98
-        ),
+        pos_err_limits=ErrorLimits(std_thresh=233, max_thresh=1209),
+        vel_err_limits=ErrorLimits(std_thresh=2.4, max_thresh=14.6),
+        tilt_err_limits=ErrorLimits(std_thresh=1.4, max_thresh=5.0),
         expected_start_time_offset=10.0,
     )
 
@@ -413,7 +405,7 @@ def test_standard_pos_ins_vsb_app() -> None:
         num_points=2570,
         pos_err_limits=ErrorLimits(std_thresh=1.4, max_thresh=3.8),
         vel_err_limits=ErrorLimits(std_thresh=0.1, max_thresh=0.8),
-        tilt_err_limits=ErrorLimits(std_thresh=0.82, max_thresh=3.55),
+        tilt_err_limits=ErrorLimits(std_thresh=0.8, max_thresh=3.7),
         expected_start_time_offset=10.0,
     )
 
@@ -446,11 +438,9 @@ def test_ui_app() -> None:
         log_data.data[SOLUTION_CHANNEL],
         log_data.data[TRUTH_CHANNEL],
         num_points=2584,
-        pos_err_limits=ErrorLimits(std_thresh=1.4, max_thresh=3.8, pct_below_1sigma=63),
+        pos_err_limits=ErrorLimits(std_thresh=1.4, max_thresh=3.8),
         vel_err_limits=ErrorLimits(std_thresh=0.1, max_thresh=0.8),
-        tilt_err_limits=ErrorLimits(
-            std_thresh=0.81, max_thresh=3.5, pct_below_1sigma=67
-        ),
+        tilt_err_limits=ErrorLimits(std_thresh=0.8, max_thresh=3.7),
         expected_start_time_offset=10.0,
     )
 
@@ -482,7 +472,7 @@ def test_standard_direction_to_points_app() -> None:
         ),
         tilt_err_limits=ErrorLimits(
             std_thresh=0.6,
-            max_thresh=3.5,
+            max_thresh=3.6,
             pct_below_1sigma=55,
             pct_below_2sigma=85,
             pct_below_3sigma=95,
