@@ -19,7 +19,7 @@ class ConstantStateBlockConfig(StateBlockConfig):
             the identifier used to select the ConstantStateBlock in the
             StandardStateModelingPlugin.
         label (str):
-            Inherited from StateBlockConfig. The unique label to associate with the instance of ClockBiasStateBlock added to the fusion engine.
+            Inherited from StateBlockConfig. The unique label to associate with the instance of ConstantStateBlockConfig added to the fusion engine.
         estimate_with_covariance (EstimateWithCovariance | None):
             Inherited from StateBlockConfig. The initial estimate and covariance of the clock bias states.
         aux_channels (tuple[str, ...] | None):

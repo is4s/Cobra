@@ -13,6 +13,9 @@ from .plugins.timing.preprocessor_plugin.FaultSimPreprocessor import (
 from .plugins.timing.preprocessor_plugin.TimeStandardPreprocessor import (
     TimeStandardPreprocessor as TimeStandardPreprocessor,
 )
+from .plugins.timing.state_modeling_plugin.ClockBiasStateBlock import (
+    ClockBiasStateBlock as ClockBiasStateBlock,
+)
 from .plugins.timing.state_modeling_plugin.ClockStateModelProvider import (
     ClockStateModelProvider as ClockStateModelProvider,
 )

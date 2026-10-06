@@ -9,12 +9,10 @@ from pntos.api import (
     RegistryPlugin,
 )
 from pntos.cobra import StandardRegistryPlugin
-from pntos.cobra.config import (
-    BaseConfig,
-    ClockBiasStateBlockConfig,
-    config_from_registry,
-)
-from pntos.cobra.internal import ClockBiasStateBlock, StandardMediator
+from pntos.cobra.config import BaseConfig, config_from_registry
+from pntos.cobra.extras.config import ClockBiasStateBlockConfig
+from pntos.cobra.extras.internal import ClockBiasStateBlock
+from pntos.cobra.internal import StandardMediator
 
 my_config: list[BaseConfig] = [
     ClockBiasStateBlockConfig(

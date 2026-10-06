@@ -9,7 +9,6 @@ from pntos.api.plugins.state_modeling import (
 )
 from pntos.cobra.config import (
     AltitudeMPConfig,
-    ClockBiasStateBlockConfig,
     ConstantStateBlockConfig,
     Direction3dToPointsMPConfig,
     FogmStateBlockConfig,
@@ -28,7 +27,6 @@ from pntos.cobra.config import (
 from typing_extensions import override
 
 from .AltitudeMeasurementProcessor import AltitudeMeasurementProcessor
-from .ClockBiasStateBlock import ClockBiasStateBlock
 from .ConstantStateBlock import ConstantStateBlock
 from .Direction3DToPointsMeasurementProcessor import (
     Direction3DToPointsMeasurementProcessor,
@@ -81,7 +79,6 @@ class StandardStateModelProvider(api.StandardStateModelProvider):
         self.block_identifiers: list[str] = [
             PinsonStateBlockConfig.identifier,
             FogmStateBlockConfig.identifier,
-            ClockBiasStateBlockConfig.identifier,
             ConstantStateBlockConfig.identifier,
         ]
         self.virtual_block_identifiers: list[str] = [
@@ -350,7 +347,7 @@ class StandardStateModelProvider(api.StandardStateModelProvider):
         engine: StandardFusionEngine | None,
         label: str,
         config_group: str | None,
-    ) -> Pinson15NedBlock | FogmBlock | ClockBiasStateBlock | ConstantStateBlock | None:
+    ) -> Pinson15NedBlock | FogmBlock | ConstantStateBlock | None:
         """
         Generate a new StandardStateBlock that describes a set of states and how they propagate over time.
 
@@ -359,7 +356,6 @@ class StandardStateModelProvider(api.StandardStateModelProvider):
 
                 - Index 0 corresponds to a :class:`Pinson15NedBlock`.
                 - Index 1 corresponds to a :class:`FogmBlock`.
-                - Index 2 corresponds to a :class:`ClockBiasStateBlock`.
                 - Index 3 corresponds to a :class:`ConstantStateBlock`.
                 - All other indices will result in a return value of None.
             engine (StandardFusionEngine | None): An optional parameter that may be provided to the
@@ -431,26 +427,6 @@ class StandardStateModelProvider(api.StandardStateModelProvider):
                 )
 
             case 2:
-                if config_group is None:
-                    self._mediator.log_message(
-                        LoggingLevel.ERROR,
-                        f'A config group is required for state block {self.block_identifiers[block_index]}',
-                    )
-                    return None
-                sb_config = config_from_registry(
-                    ClockBiasStateBlockConfig, self._mediator, config_group
-                )
-                if sb_config is None:
-                    self._mediator.log_message(
-                        LoggingLevel.ERROR,
-                        f'Could not get config for state block "{label}" from registry.',
-                    )
-                    return None
-
-                return ClockBiasStateBlock(
-                    label, self._mediator, sb_config.h_0, sb_config.h_neg2, sb_config.q3
-                )
-            case 3:
                 if config_group is None:
                     self._mediator.log_message(
                         LoggingLevel.ERROR,

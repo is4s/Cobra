@@ -5,6 +5,7 @@ from .PreprocessorConfig import (
     ZeroVelocity2dGeneratorConfig as ZeroVelocity2dGeneratorConfig,
 )
 from .timing import (
+    ClockBiasStateBlockConfig as ClockBiasStateBlockConfig,
     FaultConfig as FaultConfig,
     FaultSimulatorPreprocessorConfig as FaultSimulatorPreprocessorConfig,
     FaultType as FaultType,

@@ -352,7 +352,6 @@ In the above table
 |-----|----------|-----------|
 |{py:obj}`~pntos.cobra.internal.Pinson15NedBlock`|pinson15|A state block that models INS error states.|
 |{py:obj}`~pntos.cobra.internal.FogmBlock`|fogm|A configurable-length set of FOGM-modeled states.||
-|{py:obj}`~pntos.cobra.internal.ClockBiasStateBlock`|clock_bias|Models a clock bias and 1-2 derivative terms.|
 |{py:obj}`~pntos.cobra.internal.ConstantStateBlock`|constant|A configurable-length set of constant model states.|
 
 #### VirtualStateBlocks

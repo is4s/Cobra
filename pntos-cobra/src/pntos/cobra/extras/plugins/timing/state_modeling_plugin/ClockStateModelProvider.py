@@ -9,13 +9,15 @@ from pntos.api import (
     Mediator,
     StandardFusionEngine,
     StandardMeasurementProcessor,
+    StandardStateBlock,
     StandardStateModelProvider,
     VirtualStateBlock,
 )
 from pntos.cobra.config import config_from_registry
-from pntos.cobra.extras.config import TimingInputConfig
+from pntos.cobra.extras.config import ClockBiasStateBlockConfig, TimingInputConfig
 from typing_extensions import override
 
+from .ClockBiasStateBlock import ClockBiasStateBlock
 from .TimeMeasurementProcessor import TimeMeasurementProcessor
 
 
@@ -24,7 +26,7 @@ class ClockStateModelProvider(StandardStateModelProvider):
         self.identifier = 'Clock State Model Provider'
         self._mediator = mediator
         self.processor_identifiers: list[str] = ['time']
-        self.block_identifiers: list[str] = []
+        self.block_identifiers: list[str] = [ClockBiasStateBlockConfig.identifier]
         self.virtual_block_identifiers: list[str] = []
 
     @override
@@ -103,8 +105,64 @@ class ClockStateModelProvider(StandardStateModelProvider):
         engine: StandardFusionEngine | None,
         label: str,
         config_group: str | None,
-    ) -> None:
-        """No state blocks provided by this state model provider."""
+    ) -> StandardStateBlock | None:
+        """
+        Generate a new StandardStateBlock that describes a set of states and how they propagate over time.
+
+        Args:
+            block_index (int): Index into self.block_identifiers used to select the desired type of state block.
+
+                - Index 0 corresponds to a :class:`ClockBiasStateBlock`.
+                - All other indices will result in a return value of None.
+            engine (pntos.api.StandardFusionEngine | None): An optional parameter that may be provided to the
+                new block, such that the block may interact with the fusion engine it
+                is being used in (for example, to add/remove states). Set it to
+                ``None`` when no engine is available for the block to use.
+            label (str): A string which will be used to populate the ``label`` field
+                of the newly created state block. This ``label`` will be the unique
+                name for the returned instance of a state block, and used to track the state block
+                throughout its lifecycle. Note that it differs from
+                :attr:`pntos.api.StandardStateModelProvider.block_identifiers` which is the model's
+                mechanism for selecting the *kind* of state block to create.
+            config_group (str | None): Indicates which (if any) parameter group in the
+                registry may be used to obtain additional configuration values to
+                generate the new state block. If the state block requires no
+                outside configuration, ``config_group`` may be ``None``.
+
+        Returns:
+            StandardStateBlock | None: The newly created StandardStateBlock or ``None`` when no state block can be produced
+            with the given ``block_index``, ``engine``, and ``config_group``.
+        """
+
+        assert self.block_identifiers is not None
+
+        match block_index:
+            case 0:
+                if config_group is None:
+                    self._mediator.log_message(
+                        LoggingLevel.ERROR,
+                        f'A config group is required for state block {self.block_identifiers[block_index]}',
+                    )
+                    return None
+                sb_config = config_from_registry(
+                    ClockBiasStateBlockConfig, self._mediator, config_group
+                )
+                if sb_config is None:
+                    self._mediator.log_message(
+                        LoggingLevel.ERROR,
+                        f'Could not get config for state block "{label}" from registry.',
+                    )
+                    return None
+
+                return ClockBiasStateBlock(
+                    label, self._mediator, sb_config.h_0, sb_config.h_neg2, sb_config.q3
+                )
+            case _:
+                self._mediator.log_message(
+                    LoggingLevel.ERROR,
+                    f'Invalid block index of {block_index}. ClockStateModelProvider provides {len(self.block_identifiers)} state blocks.',
+                )
+                return None
 
     @override
     def new_virtual_block(

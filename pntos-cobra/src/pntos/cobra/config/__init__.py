@@ -1,9 +1,6 @@
 from aspn23_xtensor import AspnMessageType as AspnMessageType
 
 from .BaseConfig import BaseConfig as BaseConfig
-from .ClockBiasStateBlockConfig import (
-    ClockBiasStateBlockConfig as ClockBiasStateBlockConfig,
-)
 from .ConstantStateBlockConfig import (
     ConstantStateBlockConfig as ConstantStateBlockConfig,
 )
