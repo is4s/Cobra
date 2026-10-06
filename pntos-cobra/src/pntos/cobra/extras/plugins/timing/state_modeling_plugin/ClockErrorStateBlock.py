@@ -1,5 +1,5 @@
 """
-ClockBiasStateBlock.
+ClockErrorStateBlock.
 
 Models a clock bias (seconds), drift (seconds/second), and optional drift rate (seconds/second^2).
 """
@@ -20,7 +20,7 @@ from pntos.api import (
 from typing_extensions import override
 
 
-class ClockBiasStateBlock(StandardStateBlock):
+class ClockErrorStateBlock(StandardStateBlock):
     """
     Models a clock bias (seconds), drift (seconds/second), and optional drift rate (seconds/second^2).
 

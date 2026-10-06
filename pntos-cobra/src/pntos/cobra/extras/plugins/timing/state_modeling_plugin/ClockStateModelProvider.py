@@ -1,7 +1,7 @@
 """
 ClockStateModelProvider.
 
-Holds the ClockBiasStateBlock and the TimeMeasurementProcessor.
+Holds the ClockErrorStateBlock and the TimeMeasurementProcessor.
 """
 
 from pntos.api import (
@@ -14,10 +14,10 @@ from pntos.api import (
     VirtualStateBlock,
 )
 from pntos.cobra.config import config_from_registry
-from pntos.cobra.extras.config import ClockBiasStateBlockConfig, TimingInputConfig
+from pntos.cobra.extras.config import ClockErrorStateBlockConfig, TimingInputConfig
 from typing_extensions import override
 
-from .ClockBiasStateBlock import ClockBiasStateBlock
+from .ClockErrorStateBlock import ClockErrorStateBlock
 from .TimeMeasurementProcessor import TimeMeasurementProcessor
 
 
@@ -26,7 +26,7 @@ class ClockStateModelProvider(StandardStateModelProvider):
         self.identifier = 'Clock State Model Provider'
         self._mediator = mediator
         self.processor_identifiers: list[str] = ['time']
-        self.block_identifiers: list[str] = [ClockBiasStateBlockConfig.identifier]
+        self.block_identifiers: list[str] = [ClockErrorStateBlockConfig.identifier]
         self.virtual_block_identifiers: list[str] = []
 
     @override
@@ -112,7 +112,7 @@ class ClockStateModelProvider(StandardStateModelProvider):
         Args:
             block_index (int): Index into self.block_identifiers used to select the desired type of state block.
 
-                - Index 0 corresponds to a :class:`ClockBiasStateBlock`.
+                - Index 0 corresponds to a :class:`ClockErrorStateBlock`.
                 - All other indices will result in a return value of None.
             engine (pntos.api.StandardFusionEngine | None): An optional parameter that may be provided to the
                 new block, such that the block may interact with the fusion engine it
@@ -145,7 +145,7 @@ class ClockStateModelProvider(StandardStateModelProvider):
                     )
                     return None
                 sb_config = config_from_registry(
-                    ClockBiasStateBlockConfig, self._mediator, config_group
+                    ClockErrorStateBlockConfig, self._mediator, config_group
                 )
                 if sb_config is None:
                     self._mediator.log_message(
@@ -154,7 +154,7 @@ class ClockStateModelProvider(StandardStateModelProvider):
                     )
                     return None
 
-                return ClockBiasStateBlock(
+                return ClockErrorStateBlock(
                     label, self._mediator, sb_config.h_0, sb_config.h_neg2, sb_config.q3
                 )
             case _:

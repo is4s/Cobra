@@ -10,14 +10,14 @@ from pntos.api import (
 )
 from pntos.cobra import StandardRegistryPlugin
 from pntos.cobra.config import BaseConfig, config_from_registry
-from pntos.cobra.extras.config import ClockBiasStateBlockConfig
-from pntos.cobra.extras.internal import ClockBiasStateBlock
+from pntos.cobra.extras.config import ClockErrorStateBlockConfig
+from pntos.cobra.extras.internal import ClockErrorStateBlock
 from pntos.cobra.internal import StandardMediator
 
 my_config: list[BaseConfig] = [
-    ClockBiasStateBlockConfig(
-        group='clock_bias_block',
-        label='clock_bias',
+    ClockErrorStateBlockConfig(
+        group='clock_error_block',
+        label='clock_error',
         estimate_with_covariance=EstimateWithCovariance(
             EstimateWithCovarianceType.EWC_GENERIC,
             estimate=np.zeros(3),
@@ -41,18 +41,18 @@ def mediator() -> StandardMediator:
 
 
 @pytest.fixture
-def block(mediator: StandardMediator) -> ClockBiasStateBlock:
+def block(mediator: StandardMediator) -> ClockErrorStateBlock:
     config = config_from_registry(
-        ClockBiasStateBlockConfig, mediator, 'clock_bias_block'
+        ClockErrorStateBlockConfig, mediator, 'clock_error_block'
     )
     assert config is not None
 
-    return ClockBiasStateBlock(
+    return ClockErrorStateBlock(
         config.label, mediator, config.h_0, config.h_neg2, config.q3
     )
 
 
-def test_generate_dynamics_2state(block: ClockBiasStateBlock) -> None:
+def test_generate_dynamics_2state(block: ClockErrorStateBlock) -> None:
     t_start = TypeTimestamp(376_000_000)
     t_stop = TypeTimestamp(1_242_300_000)
     dt = (t_stop.elapsed_nsec - t_start.elapsed_nsec) * 1e-9
@@ -75,7 +75,7 @@ def test_generate_dynamics_2state(block: ClockBiasStateBlock) -> None:
     assert np.allclose(expected_Qd, dyn.Qd, 1e-25, 0.0)
 
 
-def test_generate_dynamics_3state(block: ClockBiasStateBlock) -> None:
+def test_generate_dynamics_3state(block: ClockErrorStateBlock) -> None:
     block.num_states = 3
     block._q3 = 0.0
 

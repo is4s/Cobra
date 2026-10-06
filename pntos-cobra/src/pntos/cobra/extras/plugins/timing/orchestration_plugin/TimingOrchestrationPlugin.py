@@ -39,7 +39,7 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
     Timing Filter Orchestration Plugin.
 
     Initializes the timing filter defined by the user in timing_filter.cfg.
-    Expects a single state block of type `clock_bias` from the `ClockStateModelingPlugin`.
+    Expects a single state block of type `clock_error` from the `ClockStateModelingPlugin`.
     Expects a single measurement processor of type `time` from the
     `ClockStateModelingPlugin`.
     """
@@ -74,7 +74,7 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
     ) -> None:
         # Add clock bias or FOGM block to fusion engine
         block_label = config.label
-        clock_bias_block = clock_model_provider.new_block(
+        clock_error_block = clock_model_provider.new_block(
             block_index, self.fusion_engine, block_label, config.group
         )
         if config.estimate_with_covariance is None:
@@ -83,14 +83,14 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
                 'Config passed to add_clock_block does not have ewc.',
             )
             return
-        if clock_bias_block is None:
+        if clock_error_block is None:
             self.mediator.log_message(
                 LoggingLevel.ERROR, 'Failed to create new clock bias block.'
             )
             return
 
         self.fusion_engine.add_state_block(
-            clock_bias_block, config.estimate_with_covariance
+            clock_error_block, config.estimate_with_covariance
         )
 
     def add_clock_processor(
@@ -195,7 +195,7 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
 
         mp_index = clock_model_provider.processor_identifiers.index('time')
         fogm_sb_index = gps_ins_provider.block_identifiers.index('fogm')
-        clk_err_sb_index = clock_model_provider.block_identifiers.index('clock_bias')
+        clk_err_sb_index = clock_model_provider.block_identifiers.index('clock_error')
 
         if config.reference_clock.estimate_with_covariance is None:
             self.mediator.log_message(
@@ -204,7 +204,7 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
             )
             return
 
-        self.num_ref_clock_bias_states = (
+        self.num_ref_clock_error_states = (
             config.reference_clock.estimate_with_covariance.estimate.size
         )
 
@@ -212,7 +212,7 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
             clock_model_provider, clk_err_sb_index, config.reference_clock
         )
 
-        # Add MP and FOGM/ClockBias SB to fusion engine for each input
+        # Add MP and FOGM/ClockError SB to fusion engine for each input
         for input_config in config.inputs:
             sb_labels = [config.reference_clock.label]
             if input_config.sb_config is not None:
@@ -477,7 +477,7 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
         data[1] = est_ns[1] - sigma_ns[1]
         self.tf_batch['drift_sigma-'] = data
 
-        if self.num_ref_clock_bias_states == 3:  # noqa: PLR2004
+        if self.num_ref_clock_error_states == 3:  # noqa: PLR2004
             data[1] = est_ns[2]
             self.tf_batch['drift_rate_nsec_per_sec2'] = data
             data[1] = est_ns[2] + sigma_ns[2]
