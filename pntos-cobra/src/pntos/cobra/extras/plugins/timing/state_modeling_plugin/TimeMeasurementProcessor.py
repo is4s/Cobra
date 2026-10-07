@@ -6,6 +6,8 @@ the MeasurementTime messages. The processor generates time difference
 measurements from the MeasurementTime to update clock bias and drift states.
 """
 
+from typing import Any
+
 import numpy as np
 from aspn23 import MeasurementTime
 from numpy import float64
@@ -52,6 +54,23 @@ class TimeMeasurementProcessor(StandardMeasurementProcessor):
 
         self.tf_batch = self.mediator.registry.batch_start('timing_filter')
         self.tf_batch.batch_end()
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> 'TimeMeasurementProcessor':
+        new = TimeMeasurementProcessor(
+            self.mediator,
+            self.label,
+            self.state_block_labels,
+            self.measurement_noise_sigma,
+            self.constant_input_bias,
+            self.residual_monitoring_threshold,
+            self.coordinated,
+            self.fusion_engine,
+        )
+        new.num_ref_block_states = self.num_ref_block_states
+        new.init_input_bias = self.init_input_bias
+        new.init_ref_bias = self.init_ref_bias
+
+        return new
 
     @override
     def receive_aux_data(self, aux: list[Message | None]) -> None:
