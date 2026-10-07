@@ -5,10 +5,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-from navanalysis.lcm.data import PvaData
+from navanalysis.lcm.data import PvaData, TimeData
 from navanalysis.lcm.error import calc_tilts
-from navanalysis.lcm.interpolation import interpolate_pva
-from navanalysis.lcm.log_readers import read_pva
+from navanalysis.lcm.interpolation import interpolate_array, interpolate_pva
+from navanalysis.lcm.log_readers import read_pva, read_time
 from numpy.typing import NDArray
 from pntos.api import LoggingLevel
 from pntos.cobra.utils import (
@@ -105,6 +105,43 @@ def validate_results(
     validate_error(ned_err, pva.ned_sig, limits=pos_err_limits)
     validate_error(vel_err, pva.vel_sig, limits=vel_err_limits)
     validate_error(tilt_err, pva.tilt_sig, limits=tilt_err_limits)
+
+
+def validate_time_results(
+    filter: TimeData,
+    truth: TimeData,
+    num_points: float,
+    time_err_limits: ErrorLimits,
+    expected_start_time_offset: float = 0.0,
+) -> None:
+    LEAP_SECOND_OFFSET_S = 37
+    assert not isinstance(filter.time, list)
+    assert not isinstance(filter.meas_ns, list)
+    assert not isinstance(filter.sigma, list)
+    assert not isinstance(truth.time, list)
+    assert not isinstance(truth.meas_ns, list)
+
+    # ensure solution has enough points
+    assert filter.time.size == num_points
+
+    # ensure solution has no NANs
+    assert not np.isnan(filter.meas_ns).any()
+    assert not np.isnan(filter.sigma).any()
+
+    # ensure solution starts and ends within 3 seconds of truth start and end
+    assert abs(filter.time[0] - expected_start_time_offset - truth.time[0]) < 3.0  # noqa: PLR2004
+    assert abs(filter.time[-1] - truth.time[-1]) < 3  # noqa: PLR2004
+
+    # Interpolate truth onto solution times so that we can calculate the solution error
+    meas_t0 = truth.meas_ns[0]
+    truth_meas_time_s = (truth.meas_ns - meas_t0) * 1e-9
+    filter_meas_time_s = (filter.meas_ns - meas_t0) * 1e-9
+    truth_meas_time_s = interpolate_array(truth.time, truth_meas_time_s, filter.time)
+    time_err_s = filter_meas_time_s - truth_meas_time_s - LEAP_SECOND_OFFSET_S
+    time_err_ns = time_err_s * 1e9
+
+    # ensure PVA errors are within expected limits
+    validate_error(time_err_ns, filter.sigma * 1e9, limits=time_err_limits)
 
 
 def test_dummy_app() -> None:
@@ -478,4 +515,20 @@ def test_standard_direction_to_points_app() -> None:
             pct_below_3sigma=95,
         ),
         expected_start_time_offset=10.0,
+    )
+
+
+def test_extras_timing_app() -> None:
+    run_pntos_with_log_transport(
+        Path('pntos-cobra-apps/src/pntos/apps/extras/timing.py'),
+        [OUTPUT_LOG.as_posix()],
+        validate=LoggingLevel.WARN,
+    )
+    log_data = read_time(OUTPUT_LOG.as_posix(), read_all=True)
+    validate_time_results(
+        log_data.data['/solution/pntos/time'],
+        log_data.data['/timestamped/sensor/ublox_ZED_F9T/time'],
+        2634,
+        # errors are in units of nanoseconds
+        ErrorLimits(std_thresh=8.1, max_thresh=27.2),
     )

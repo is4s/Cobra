@@ -264,6 +264,7 @@ jobs:
               - test_standard_pos_ins_vsb_app
               - test_standard_pos_ins_record_states
               - test_extras_pos_zerovel2d_ins_app
+              - test_extras_timing_app
         steps:
         - uses: actions/checkout@v4
 
