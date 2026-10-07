@@ -92,7 +92,7 @@ mdit-py-plugins==0.4.2
     # via textual
 mdurl==0.1.2
     # via markdown-it-py
-navanalysis-lcm==0.1.7
+navanalysis-lcm==0.1.8
     # via
     #   cobra
     #   navanalysis-ros
@@ -150,7 +150,7 @@ pillow==11.3.0
     # via matplotlib
 platformdirs==4.11.2
     # via textual
-pntos-cobra-datasets-lcm==0.1.0
+pntos-cobra-datasets-lcm==0.2.0
     # via
     #   cobra
     #   pntos-cobra-apps

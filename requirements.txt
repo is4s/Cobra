@@ -144,7 +144,7 @@ mdit-py-plugins==0.4.2
 mdurl==0.1.2
     # via markdown-it-py
 myst-parser==4.0.1
-navanalysis-lcm==0.1.7
+navanalysis-lcm==0.1.8
     # via
     #   cobra
     #   navanalysis-ros
@@ -214,7 +214,7 @@ pluggy==1.6.0
     # via
     #   pytest
     #   pytest-cov
-pntos-cobra-datasets-lcm==0.1.0
+pntos-cobra-datasets-lcm==0.2.0
     # via
     #   cobra
     #   pntos-cobra-apps

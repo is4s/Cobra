@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.10, <3.15"
 resolution-markers = [
     "python_full_version >= '3.12' and sys_platform == 'win32'",
@@ -264,12 +264,12 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "matplotlib" },
-    { name = "navanalysis-lcm", specifier = ">=0.1.5" },
+    { name = "navanalysis-lcm", specifier = ">=0.1.8" },
     { name = "navanalysis-ros", specifier = ">=0.1.2" },
     { name = "pntos-cobra", editable = "pntos-cobra" },
     { name = "pntos-cobra-api", editable = "pntos-cobra-api" },
     { name = "pntos-cobra-apps", editable = "pntos-cobra-apps" },
-    { name = "pntos-cobra-datasets-lcm", specifier = "==0.1.0" },
+    { name = "pntos-cobra-datasets-lcm", specifier = "==0.2.0" },
     { name = "pntos-cobra-datasets-ros", specifier = "==0.1.0" },
     { name = "typing-extensions", specifier = ">=4.14.1" },
 ]
@@ -810,7 +810,7 @@ dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' and sys_platform == 'win32'" },
     { name = "scipy", version = "1.14.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' and sys_platform == 'darwin'" },
     { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' and sys_platform != 'darwin'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*' or (python_full_version >= '3.12' and sys_platform != 'win32')" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.11' and sys_platform != 'win32') or (python_full_version == '3.11.*' and sys_platform == 'win32')" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' and sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/63/24/8d16b4919858a18188b7fa01099e4cf0849bc6c26c63667341d1857a4f29/inu-1.1.0.tar.gz", hash = "sha256:3cb15dd5e19a2aea70a2bcfd6140f6ce26e70ecb29f257105463a66301a95ea5", size = 21520, upload-time = "2024-05-31T18:20:21.814Z" }
@@ -1297,7 +1297,7 @@ wheels = [
 
 [[package]]
 name = "navanalysis-lcm"
-version = "0.1.7"
+version = "0.1.8"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aspn23" },
@@ -1312,14 +1312,14 @@ dependencies = [
     { name = "pyyaml" },
     { name = "scipy", version = "1.14.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' and sys_platform == 'darwin'" },
     { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' and sys_platform != 'darwin'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*' or (python_full_version >= '3.12' and sys_platform != 'win32')" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.11' and sys_platform != 'win32') or (python_full_version == '3.11.*' and sys_platform == 'win32')" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' and sys_platform == 'win32'" },
     { name = "tabulate" },
     { name = "tomlkit" },
     { name = "tqdm" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e3/7a/55ca8e428a84b8a7adb921d3cae3f449d8ad29fda3c0857777150d7844b5/navanalysis_lcm-0.1.7-py3-none-any.whl", hash = "sha256:b927f1b63df301c84ab23c133f7c1613be9cf4b8dbc9cdf4fd020a8eb3a1fc55", size = 72181, upload-time = "2026-09-24T15:41:22.124Z" },
+    { url = "https://files.pythonhosted.org/packages/55/4b/3ec59d8a7e7744020a9548f2bc448cb8cb4520ac7c9e1394b2ae2327b233/navanalysis_lcm-0.1.8-py3-none-any.whl", hash = "sha256:edaeca1b9c3fc9378cb3ddf4b63abf23323895724b9411a3159eb0fb2fcb1ebd", size = 73404, upload-time = "2026-10-07T16:13:26.699Z" },
 ]
 
 [[package]]
@@ -1645,7 +1645,7 @@ dependencies = [
     { name = "pydantic" },
     { name = "scipy", version = "1.14.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' and sys_platform == 'darwin'" },
     { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' and sys_platform != 'darwin'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*' or (python_full_version >= '3.12' and sys_platform != 'win32')" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.11' and sys_platform != 'win32') or (python_full_version == '3.11.*' and sys_platform == 'win32')" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' and sys_platform == 'win32'" },
     { name = "textual" },
     { name = "tqdm" },
@@ -1661,7 +1661,7 @@ requires-dist = [
     { name = "h5py", specifier = ">1" },
     { name = "lcm", specifier = ">=1.5.3,<2" },
     { name = "matplotlib" },
-    { name = "navanalysis-lcm", specifier = "==0.1.7" },
+    { name = "navanalysis-lcm", specifier = "==0.1.8" },
     { name = "navanalysis-ros", specifier = "==0.1.2" },
     { name = "navtk", specifier = "==2.1.post8.dev0" },
     { name = "numpy", marker = "sys_platform != 'win32'" },
@@ -1714,10 +1714,10 @@ requires-dist = [
 
 [[package]]
 name = "pntos-cobra-datasets-lcm"
-version = "0.1.0"
+version = "0.2.0"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/31/df/27406e2ab5a7caa1b975bd5eb2eb91c4e191562518403b7a6257a2052e5d/pntos_cobra_datasets_lcm-0.1.0-py2.py3-none-any.whl", hash = "sha256:3961860300dd6f34db164a11f3e9935fc6c4ac8ef97f84136b7f3d31ee564530", size = 51514593, upload-time = "2026-09-28T20:55:40.623Z" },
+    { url = "https://files.pythonhosted.org/packages/e4/2a/a52b1bfd43f91b5d1395f775f3ad04ebfec682c87e4385dd4c516f2e742d/pntos_cobra_datasets_lcm-0.2.0-py2.py3-none-any.whl", hash = "sha256:79d845ea2e19fec2144012cd4f3996953f25dfa3ce3074226fd0a1b3b542fb9f", size = 51931554, upload-time = "2026-10-07T16:06:29.48Z" },
 ]
 
 [[package]]

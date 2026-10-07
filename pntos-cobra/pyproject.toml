@@ -27,7 +27,7 @@ dependencies = [
     "h5py>1",
     "lcm>=1.5.3,<2",
     "matplotlib",
-    "navanalysis-lcm==0.1.7",
+    "navanalysis-lcm==0.1.8",
     "navanalysis-ros==0.1.2",
     "navtk==2.1.post8.dev0",
     "numpy; sys_platform!='win32'",

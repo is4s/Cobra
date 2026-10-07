@@ -17,12 +17,12 @@ classifiers = [
 ]
 dependencies = [
     "matplotlib",
-    "navanalysis-lcm>=0.1.5",
+    "navanalysis-lcm>=0.1.8",
     "navanalysis-ros>=0.1.2",
     "pntos-cobra",
     "pntos-cobra-api",
     "pntos-cobra-apps",
-    "pntos-cobra-datasets-lcm==0.1.0",
+    "pntos-cobra-datasets-lcm==0.2.0",
     "pntos-cobra-datasets-ros==0.1.0",
     "typing-extensions>=4.14.1",
 ]
