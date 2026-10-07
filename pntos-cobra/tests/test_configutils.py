@@ -111,7 +111,7 @@ def test_ManualAlignmentConfig_to_and_from_registry(mediator) -> None:
     )
 
     # Test config_to_registry
-    config_to_registry(test_conf, mediator)
+    config_to_registry(test_conf, mediator.registry, mediator.log_message)
     _validate_conf_to_registry(mediator, test_conf)
 
     # Test config_from_registry()
@@ -135,7 +135,7 @@ def test_ImuConfig_to_from_registry(mediator) -> None:
     )
 
     # Test config_to_registry
-    config_to_registry(test_conf, mediator)
+    config_to_registry(test_conf, mediator.registry, mediator.log_message)
     _validate_conf_to_registry(mediator, test_conf)
 
     # Test config_from_registry()
@@ -153,7 +153,7 @@ def test_MountingConfig_to_from_registry(mediator) -> None:
     )
 
     # Test config_to_registry
-    config_to_registry(test_conf, mediator)
+    config_to_registry(test_conf, mediator.registry, mediator.log_message)
     _validate_conf_to_registry(mediator, test_conf)
 
     # Test config_from_registry()
@@ -170,7 +170,7 @@ def test_DownsamplerConfig_to_from_registry(mediator) -> None:
         downsampling_factors=(1, 2, 3),
     )
     # Test config_to_registry
-    config_to_registry(test_conf, mediator)
+    config_to_registry(test_conf, mediator.registry, mediator.log_message)
     _validate_conf_to_registry(mediator, test_conf)
 
     result_conf = config_from_registry(DownsamplerConfig, mediator, CONFIG_TEST_GROUP)
@@ -183,7 +183,7 @@ def test_PreprocessorConfig_to_from_registry(mediator) -> None:
         group=CONFIG_TEST_GROUP, identifier='downsampler', channels=('none',)
     )
     # Test config_to_registry
-    config_to_registry(test_conf, mediator)
+    config_to_registry(test_conf, mediator.registry, mediator.log_message)
     _validate_conf_to_registry(mediator, test_conf)
 
     result_conf = config_from_registry(PreprocessorConfig, mediator, CONFIG_TEST_GROUP)
@@ -280,7 +280,7 @@ def test_OrchestrationConfig_to_from_registry(mediator) -> None:
     )
 
     # Verify configs survive
-    config_to_registry(test_conf, mediator)
+    config_to_registry(test_conf, mediator.registry, mediator.log_message)
     result_config = config_from_registry(
         StandardOrchestrationConfig,
         mediator,
@@ -303,7 +303,7 @@ def test_static_align_config_to_from_registry(mediator) -> None:
     config = StaticAlignmentConfig(CONFIG_TEST_GROUP, 1.23, imu_model)
 
     # Verify config survives round trip
-    config_to_registry(config, mediator)
+    config_to_registry(config, mediator.registry, mediator.log_message)
     result_config = config_from_registry(
         StaticAlignmentConfig, mediator, CONFIG_TEST_GROUP
     )
@@ -325,7 +325,7 @@ def test_get_correct_type_to_from_registry(mediator) -> None:
     config = StaticAlignmentConfig(CONFIG_TEST_GROUP, 1.23, imu_model)
 
     # Write config to registry
-    config_to_registry(config, mediator)
+    config_to_registry(config, mediator.registry, mediator.log_message)
 
     # Overwrite the float field with a string representation
     with mediator.registry.batch_start(CONFIG_TEST_GROUP) as kv:
@@ -348,7 +348,7 @@ def test_config_from_registry_return_none(mediator) -> None:
     )
 
     # Test config_to_registry
-    config_to_registry(test_conf, mediator)
+    config_to_registry(test_conf, mediator.registry, mediator.log_message)
     _validate_conf_to_registry(mediator, test_conf)
 
     # Whoops, modified a value in the registry
@@ -557,7 +557,7 @@ def test_supported_types(mediator) -> None:
                 dynamic_field=val,  # ty:ignore[unknown-argument]
                 group=dynamic_group,
             )
-            config_to_registry(conf, mediator)
+            config_to_registry(conf, mediator.registry, mediator.log_message)
             out_conf = config_from_registry(DynConf, mediator, dynamic_group)
             assert out_conf is not None
             _validate_conf_from_registry(mediator, conf, out_conf)
@@ -568,7 +568,7 @@ def test_int_to_float_conversion(mediator) -> None:
     DynConf = _make_config('dynamic_field', float)
     val = 1
     conf = DynConf(dynamic_field=val, group=group)  # ty:ignore[unknown-argument]
-    config_to_registry(conf, mediator)
+    config_to_registry(conf, mediator.registry, mediator.log_message)
     out_conf = config_from_registry(DynConf, mediator, group)
     assert out_conf is not None
     assert conf.dynamic_field == out_conf.dynamic_field  # ty:ignore[unresolved-attribute]
@@ -579,7 +579,7 @@ def test_int_to_optional_float_conversion(mediator) -> None:
     DynConf = _make_config('dynamic_field', float, True)
     val = 1
     conf = DynConf(dynamic_field=val, group=group)  # ty:ignore[unknown-argument]
-    config_to_registry(conf, mediator)
+    config_to_registry(conf, mediator.registry, mediator.log_message)
     out_conf = config_from_registry(DynConf, mediator, group)
     assert out_conf is not None
     assert conf.dynamic_field == out_conf.dynamic_field  # ty:ignore[unresolved-attribute]
@@ -592,7 +592,7 @@ def test_list_to_tuple_conversion(mediator) -> None:
     )
     val = [[1, 2], [3, 4]]
     conf = DynConf(dynamic_field=val, group=group)  # ty:ignore[unknown-argument]
-    config_to_registry(conf, mediator)
+    config_to_registry(conf, mediator.registry, mediator.log_message)
     out_conf = config_from_registry(DynConf, mediator, group)
     assert out_conf is not None
     assert np.allclose(conf.dynamic_field, out_conf.dynamic_field)  # ty:ignore[unresolved-attribute]
@@ -601,7 +601,7 @@ def test_list_to_tuple_conversion(mediator) -> None:
     DynConf = _make_config('dynamic_field', tuple[str, ...])
     new_val = ['hello', 'world']
     conf = DynConf(dynamic_field=new_val, group=group)  # ty:ignore[unknown-argument]
-    config_to_registry(conf, mediator)
+    config_to_registry(conf, mediator.registry, mediator.log_message)
     out_conf = config_from_registry(DynConf, mediator, group)
     assert out_conf is not None
     for e1, e2 in zip(conf.dynamic_field, out_conf.dynamic_field, strict=False):  # ty:ignore[unresolved-attribute]
@@ -615,7 +615,7 @@ def test_ndarray_to_tuple_conversion(mediator) -> None:
     )
     val = np.array(((1, 2), (3, 4)))
     conf = DynConf(dynamic_field=val, group=group)  # ty:ignore[unknown-argument]
-    config_to_registry(conf, mediator)
+    config_to_registry(conf, mediator.registry, mediator.log_message)
     out_conf = config_from_registry(DynConf, mediator, group)
     assert out_conf is not None
     assert np.allclose(conf.dynamic_field, out_conf.dynamic_field)  # ty:ignore[unresolved-attribute]
@@ -628,7 +628,7 @@ def test_non_uniform_tuple(mediator) -> None:
     )
     val = ((1, 2, 3, 4, 5), (6, 7))
     conf = DynConf(dynamic_field=val, group=group)  # ty:ignore[unknown-argument]
-    config_to_registry(conf, mediator)
+    config_to_registry(conf, mediator.registry, mediator.log_message)
     out_conf = config_from_registry(DynConf, mediator, group)
     assert out_conf is None
 
@@ -638,7 +638,7 @@ def test_multi_dim_str_tuple(mediator) -> None:
     DynConf = _make_config('dynamic_field', tuple[tuple[str, ...], tuple[str, ...]])
     val = (('hello', 'world'), ('2001', 'a space odyssey'))
     conf = DynConf(dynamic_field=val, group=group)  # ty:ignore[unknown-argument]
-    config_to_registry(conf, mediator)
+    config_to_registry(conf, mediator.registry, mediator.log_message)
     out_conf = config_from_registry(DynConf, mediator, group)
     assert out_conf is None
 
@@ -650,7 +650,7 @@ def test_optional_config(mediator) -> None:
         foo: int | None = None
 
     in_foo = Foo(group='foo', foo=None)
-    config_to_registry(in_foo, mediator)
+    config_to_registry(in_foo, mediator.registry, mediator.log_message)
     out_foo = config_from_registry(Foo, mediator, 'foo')
     assert out_foo is not None
     _validate_conf_from_registry(mediator, in_foo, out_foo)
@@ -661,7 +661,7 @@ def test_optional_config(mediator) -> None:
         bar: int | None
 
     in_bar = Bar(group='bar', bar=None)
-    config_to_registry(in_bar, mediator)
+    config_to_registry(in_bar, mediator.registry, mediator.log_message)
     out_bar = config_from_registry(Bar, mediator, 'bar')
     assert out_bar is not None
     _validate_conf_from_registry(mediator, in_bar, out_bar)
@@ -674,7 +674,7 @@ def test_multiple_types_produces_error(mediator) -> None:
 
     in_foo = Foo(group='foo', foo=3)
     # Won't work because foo cannot take on multiple types
-    config_to_registry(in_foo, mediator)
+    config_to_registry(in_foo, mediator.registry, mediator.log_message)
     # Won't work because config_to_registry failed
     out_foo = config_from_registry(Foo, mediator, 'foo')
     assert out_foo is None
@@ -687,10 +687,10 @@ def test_warn_on_overwrite(mediator, capsys: pytest.CaptureFixture[str]) -> None
 
     _in_foo_1 = Foo(group='foo', foo=['foo'])
     _in_foo_2 = Foo(group='foo', foo=['foo', 'bar'])
-    config_to_registry(_in_foo_1, mediator)
+    config_to_registry(_in_foo_1, mediator.registry, mediator.log_message)
 
     # should create overwrite warning
-    config_to_registry(_in_foo_2, mediator)
+    config_to_registry(_in_foo_2, mediator.registry, mediator.log_message)
 
     output = capsys.readouterr().out
     assert 'WARN' in output

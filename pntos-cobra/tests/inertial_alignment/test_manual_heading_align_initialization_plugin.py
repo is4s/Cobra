@@ -32,7 +32,7 @@ def test() -> None:
         heading_sigma=0.017453292519943295,
         group=group,
     )
-    config_to_registry(config, mediator)
+    config_to_registry(config, mediator.registry, mediator.log_message)
     check_inertial_align_initialization_plugin(
         plugin, group, config.static_time, identifier, True
     )

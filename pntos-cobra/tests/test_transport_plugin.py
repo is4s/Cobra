@@ -109,6 +109,6 @@ def test_initialize_lcm_log_transport_plugin_no_start_listening(
     """
     temp_log_file = tmp_path / 'test.log'
     config = LcmLogTransportConfig(output_file=str(temp_log_file))
-    config_to_registry(config, mediator)
+    config_to_registry(config, mediator.registry, mediator.log_message)
     lcm_log_transport_plugin.init_plugin('plugin_path', mediator)
     lcm_log_transport_plugin.shutdown_plugin()

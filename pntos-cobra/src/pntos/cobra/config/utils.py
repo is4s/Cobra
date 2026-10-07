@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from dataclasses import Field, fields
 from enum import Enum, IntEnum
 from inspect import isclass
@@ -13,6 +14,7 @@ from pntos.api import (
     KeyValueStore,
     LoggingLevel,
     Mediator,
+    Registry,
     RegistryValueTypeUnion,
 )
 from pntos.cobra.utils import convert_ndarray_to_list, convert_ndarray_to_tuple
@@ -356,7 +358,11 @@ def _is_equal(v1: RegistryValueTypeUnion, v2: RegistryValueTypeUnion) -> bool:
     return v1 == v2
 
 
-def config_to_registry(config: BaseConfig, mediator: Mediator) -> None:
+def config_to_registry(
+    config: BaseConfig,
+    registry: Registry,
+    log_func: Callable[[LoggingLevel, str], None],
+) -> None:
     """
     A utility function that inserts a config into the registry.
 
@@ -366,24 +372,25 @@ def config_to_registry(config: BaseConfig, mediator: Mediator) -> None:
 
     Args:
         config (BaseConfig): The config to be stored in the registry.
-        mediator (Mediator): A :class:`pntos.api.Mediator` instance.
+        registry (Mediator): A :class:`pntos.api.Registry` instance.
+        log_func (Callable[[LoggingLevel, str], None]): The logging function to use within this method.
     """
 
     conf_params = [f for f in fields(config) if f.name != 'group']
 
     for param in conf_params:
         if not _is_type_supported(param.type):  # ty:ignore[invalid-argument-type]
-            mediator.log_message(
+            log_func(
                 LoggingLevel.ERROR,
                 f'Support for converting {param.type} to a registry type does not exist. Support must be added or a different type must be used on the config class {type(config)}.',
             )
             return
 
-    kv = mediator.registry.batch_start(config.group)
+    kv = registry.batch_start(config.group)
 
     def _write_to_kv(key: str, val: RegistryValueTypeUnion) -> None:
         if key in kv and not _is_equal(val, kv[key]):  # ty:ignore[invalid-argument-type]
-            mediator.log_message(
+            log_func(
                 LoggingLevel.WARN,
                 f"Overwriting registry key '{key}'.\n\tPrevious value: {kv[key]}\n\tNew value: {val}",
             )
@@ -393,7 +400,7 @@ def config_to_registry(config: BaseConfig, mediator: Mediator) -> None:
         val_to_store = getattr(config, param.name)
 
         result, val_to_store = _validate_config_value(
-            val_to_store, param, type(config), mediator
+            val_to_store, param, type(config), log_func
         )
         if not result:
             kv.batch_end()
@@ -413,7 +420,7 @@ def config_to_registry(config: BaseConfig, mediator: Mediator) -> None:
                     for nested_config in val_to_store:
                         nested_groups.append(nested_config.group)
                         kv.batch_end()
-                        config_to_registry(nested_config, mediator)
+                        config_to_registry(nested_config, registry, log_func)
                         kv.batch_restart()
                     _write_to_kv('_' + param.name + '_groups', nested_groups)
                     continue
@@ -426,7 +433,7 @@ def config_to_registry(config: BaseConfig, mediator: Mediator) -> None:
             continue
         elif isinstance(val_to_store, BaseConfig):
             kv.batch_end()
-            config_to_registry(val_to_store, mediator)
+            config_to_registry(val_to_store, registry, log_func)
             kv.batch_restart()
             _write_to_kv('_' + param.name + '_groups', val_to_store.group)
             continue
@@ -440,7 +447,7 @@ def _validate_config_value(
     val: SupportedRegistryTypeUnion,
     param: Field[Any],
     config_type: type[Any],
-    mediator: Mediator,
+    log_func: Callable[[LoggingLevel, str], None],
 ) -> tuple[bool, Any]:
     """
     A helper function that handles some necessary logic to ensure ``val`` can be stored in the registry.
@@ -449,7 +456,7 @@ def _validate_config_value(
         val (SupportedRegistryTypeUnion): The config value to be examined.
         param (Field[Any]): The config parameter that contains information about what ``val`` should be.
         config_type (type[Any]): The type of config ``val`` and ``param`` originate from, only used for logging.
-        mediator (Mediator): A :class:`pntos.api.Mediator` instance.
+        log_func (Callable[[LoggingLevel, str], None]): The logging function to use within this method.
 
     Returns:
         A `tuple[bool, Any]` where the first value indicates if the validation was successful and the second value
@@ -470,18 +477,18 @@ def _validate_config_value(
         if _is_type_optional(t):
             t = get_args(t)[0]
         if t is float:
-            mediator.log_message(LoggingLevel.WARN, converting_msg)
+            log_func(LoggingLevel.WARN, converting_msg)
             val = float(val)
             return (True, val)
     if isinstance(val, (tuple, list, np.ndarray)):
         # don't need to actually convert to expected type now, as all
         # tuples/lists/ndarrays will be converted to the same internal type when storing
         # in the registry.
-        mediator.log_message(LoggingLevel.WARN, converting_msg)
+        log_func(LoggingLevel.WARN, converting_msg)
         return (True, val)
 
     # Could not convert to expected type
-    mediator.log_message(LoggingLevel.ERROR, mismatch_type_msg)
+    log_func(LoggingLevel.ERROR, mismatch_type_msg)
     return (False, val)
 
 

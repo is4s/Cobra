@@ -158,7 +158,7 @@ def test() -> None:
         C_imu_to_platform=((1, 0, 0), (0, 1, 0), (0, 0, 1)),
         group='test',
     )
-    config_to_registry(config, mediator)
+    config_to_registry(config, registry, mediator.log_message)
 
     assert plugin.identifier == 'Cobra inertial plugin'
 

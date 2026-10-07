@@ -28,7 +28,7 @@ def test() -> None:
         imu_model=imu_config,
         group=group,
     )
-    config_to_registry(config, mediator)
+    config_to_registry(config, mediator.registry, mediator.log_message)
     check_inertial_align_initialization_plugin(
         plugin, group, config.static_time, identifier, False
     )
