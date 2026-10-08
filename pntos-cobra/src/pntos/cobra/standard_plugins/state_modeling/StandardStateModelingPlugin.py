@@ -474,11 +474,15 @@ class StandardStateModelProvider(api.StandardStateModelProvider):
                     )
                     return None
 
+                Q = constant_sb_config.Q
+                if Q is not None:
+                    Q = np.array(Q)
+
                 return ConstantStateBlock(
                     label,
                     self._mediator,
                     num_states=x_and_p.estimate.shape[0],
-                    Q=np.array(constant_sb_config.Q),
+                    Q=Q,
                 )
 
             case _:
