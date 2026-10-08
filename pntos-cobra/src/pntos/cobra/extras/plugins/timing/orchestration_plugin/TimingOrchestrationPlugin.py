@@ -49,11 +49,7 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
     def __init__(self, identifier: str) -> None:
         self.identifier = identifier
         self.chan_to_mp_map = {}
-        self.send_offset_message = False
-        self.msg_counter = 0
-        self.processed_first_msg = False
         self.init_bias_ns = None
-        self.published_message = False
         self.filter_initialized = False
         self.preprocessor_manager = None
 
@@ -101,7 +97,6 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
         sb_labels: list[str],
     ) -> None:
         # Add time MP to fusion engine
-        processor_label = config.measurement_processor_label
         channel = config.measurement_channel
         processor_label = config.measurement_processor_label
         processor = clock_model_provider.new_processor(
@@ -126,9 +121,6 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
         assert plugins is not None
         self.plugins = plugins
         stream_config.sequenced_stream_all(True)
-
-        # Set the filter to waiting
-        self.update_timing_filter_status('WAITING')
 
         sorted_plugins = sort_plugins_dataclass(plugins)
         if not validate_plugins(
@@ -255,11 +247,6 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
         """
         self.fusion_engine.time = aspn_msg.time_of_validity
         self.filter_initialized = True
-        self.first_time_ns = aspn_msg.time_of_validity.elapsed_nsec
-        self.tf_batch.batch_restart()
-        self.tf_batch['first_msg_time'] = self.first_time_ns * 1e-9
-        self.tf_batch.batch_end()
-        self.update_timing_filter_status('INITIALIZED')
 
     @override
     def process_pntos_message(self, message: Message, sequenced: bool) -> None:
@@ -333,7 +320,7 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
         return prop_x, prop_P
 
     @override
-    def request_solutions(  # noqa: PLR0915
+    def request_solutions(
         self,
         solution_times: list[TypeTimestamp],
         filter_description: str | None = None,
@@ -376,14 +363,7 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
 
         filter_time = self.fusion_engine.time
 
-        # Check if the filter time is behind, ahead, or at the requested time
-        if not self.published_message:
-            # NOTE: pntos mediator needs a message output to initialize the time tags on the
-            # pva requests. The initial requested_time is invalid, so when the filter is ready,
-            # just return the current filter state.
-            self.published_message = True
-            msg_time = filter_time
-        elif filter_time.elapsed_nsec < time.elapsed_nsec:
+        if filter_time.elapsed_nsec < time.elapsed_nsec:
             # Peek Ahead
             propagated_x_and_p = self.get_propagated_x_and_p(time)
 
@@ -414,11 +394,8 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
         total_clock_correction_ns = clock_correction_ns + self.init_bias_ns  # ty: ignore[unsupported-operator]
         corr_ns_with_offset = total_clock_correction_ns + self.offset_value_ns
 
-        # aspn msg fillers TODO: are these right? Should be, if
-        # time_of_validity in time message is supposed to be reference clock,
-        # and elapsed_sec is supposed to be TAI.
-        clock_id1 = 1
-        clock_id2 = 0
+        clock_id1 = 1  # TAI
+        clock_id2 = 0  # System time
         digits_of_precision = 9
         # get combined vector of states and corresponding sigmas (alternating)
         error_model_params = np.column_stack([est_ns, sigma_ns]).ravel()
@@ -455,38 +432,6 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
         self.mediator.broadcast_aspn_message(
             Message(time_msg, '/solution/pntos/time'), None, '/solution/pntos/time'
         )
-
-        self.tf_batch.batch_restart()
-        bias = total_clock_correction_ns
-        data = np.array(
-            [
-                (msg_time.elapsed_nsec - self.first_time_ns) * 1e-9,
-                total_clock_correction_ns,
-            ]
-        )
-        self.tf_batch['clock_bias_nsec'] = data
-        data[1] = bias + sigma_ns[0]
-        self.tf_batch['bias_sigma+'] = data
-        data[1] = bias - sigma_ns[0]
-        self.tf_batch['bias_sigma-'] = data
-
-        data[1] = est_ns[1]
-        self.tf_batch['drift_nsec_per_sec'] = data
-        data[1] = est_ns[1] + sigma_ns[1]
-        self.tf_batch['drift_sigma+'] = data
-        data[1] = est_ns[1] - sigma_ns[1]
-        self.tf_batch['drift_sigma-'] = data
-
-        if self.num_ref_clock_error_states == 3:  # noqa: PLR2004
-            data[1] = est_ns[2]
-            self.tf_batch['drift_rate_nsec_per_sec2'] = data
-            data[1] = est_ns[2] + sigma_ns[2]
-            self.tf_batch['drift_rate_sigma+'] = data
-            data[1] = est_ns[2] - sigma_ns[2]
-            self.tf_batch['drift_rate_sigma-'] = data
-
-        data[1] = clock_correction_ns * 1e-9
-        self.tf_batch['clock_bias - init_bias'] = data
 
         # If offset applied to filter solution, also send out message with no offset
         if self.offset_value_ns != 0:
@@ -527,27 +472,5 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
                 None,
                 '/solution/pntos_no_offset/time',
             )
-            data = np.array(
-                [
-                    msg_time.elapsed_nsec * 1e-9,
-                    (corr_ns_with_offset - self.init_bias_ns) * 1e-9,
-                ]
-            )
-            self.tf_batch['clock_bias_offset - init_bias'] = data
-
-        self.tf_batch.batch_end()
 
         return [output_message]
-
-    def update_timing_filter_status(self, new_status: str) -> None:
-        """
-        Update filter status in Registry plugin.
-
-        The Viper UI Devconsole displays the filter status based on a
-        the value of a key in the registry.
-        """
-        self.status = new_status
-        if self.mediator is not None:
-            kvs = self.mediator.registry.batch_start('status')
-            kvs['Timing Filter'] = new_status
-            kvs.batch_end()

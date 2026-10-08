@@ -172,16 +172,6 @@ class TimeMeasurementProcessor(StandardMeasurementProcessor):
         if self.measurement_noise_sigma is not None:
             R = np.array([[self.measurement_noise_sigma**2]])
 
-        # Publish the time difference to the registry
-        self.tf_batch.batch_restart()
-        self.tf_batch[f'{self.label} time difference'] = np.array(
-            [
-                free_running_time * 1e-9,
-                delta_time_sec,
-            ]
-        )
-        self.tf_batch.batch_end()
-
         # Check measurement for residual error, if passes, then provide the measurement model
         if self._pass_residual_monitoring(free_running_time / 1e9, z, x_and_p, H, R):
 
