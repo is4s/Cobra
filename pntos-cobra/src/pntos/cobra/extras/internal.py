@@ -13,12 +13,12 @@ from .plugins.preprocessor.ZeroVelocity2dGenerator import (
 from .plugins.simple_dynamic_initialization_plugin import (
     SimpleDynamicAlign as SimpleDynamicAlign,
 )
-from .plugins.timing.state_modeling_plugin.ClockErrorStateBlock import (
+from .plugins.state_modeling.AdvancedStateModelProvider import (
+    AdvancedStateModelProvider as AdvancedStateModelProvider,
+)
+from .plugins.state_modeling.ClockErrorStateBlock import (
     ClockErrorStateBlock as ClockErrorStateBlock,
 )
-from .plugins.timing.state_modeling_plugin.ClockStateModelProvider import (
-    ClockStateModelProvider as ClockStateModelProvider,
-)
-from .plugins.timing.state_modeling_plugin.TimeMeasurementProcessor import (
+from .plugins.state_modeling.TimeMeasurementProcessor import (
     TimeMeasurementProcessor as TimeMeasurementProcessor,
 )

@@ -1,7 +1,7 @@
 """
-ClockStateModelProvider.
+AdvancedStateModelProvider.
 
-Holds the ClockErrorStateBlock and the TimeMeasurementProcessor.
+Provides a set of advanced, niche, or experimental state blocks and measurement processors.
 """
 
 from pntos.api import (
@@ -21,7 +21,7 @@ from .ClockErrorStateBlock import ClockErrorStateBlock
 from .TimeMeasurementProcessor import TimeMeasurementProcessor
 
 
-class ClockStateModelProvider(StandardStateModelProvider):
+class AdvancedStateModelProvider(StandardStateModelProvider):
     def __init__(self, mediator: Mediator) -> None:
         self.identifier = 'Clock State Model Provider'
         self._mediator = mediator
@@ -165,7 +165,7 @@ class ClockStateModelProvider(StandardStateModelProvider):
             case _:
                 self._mediator.log_message(
                     LoggingLevel.ERROR,
-                    f'Invalid block index of {block_index}. ClockStateModelProvider provides {len(self.block_identifiers)} state blocks.',
+                    f'Invalid block index of {block_index}. AdvancedStateModelProvider provides {len(self.block_identifiers)} state blocks.',
                 )
                 return None
 

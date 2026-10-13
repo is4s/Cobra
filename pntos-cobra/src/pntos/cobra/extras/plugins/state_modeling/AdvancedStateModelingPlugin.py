@@ -1,7 +1,7 @@
 """
-ClockStateModelingPlugin.
+AdvancedStateModelingPlugin.
 
-Provides the ClockStateModelProvider for the timing filter.
+Provides the AdvancedStateModelProvider for the timing filter.
 """
 
 from pntos.api import (
@@ -12,11 +12,11 @@ from pntos.api import (
 )
 from typing_extensions import override
 
-from .ClockStateModelProvider import ClockStateModelProvider
+from .AdvancedStateModelProvider import AdvancedStateModelProvider
 
 
-class ClockStateModelingPlugin(StateModelingPlugin):
-    """A Clock Sensor Plugin providing a ClockStateModelProvider."""
+class AdvancedStateModelingPlugin(StateModelingPlugin):
+    """A Clock Sensor Plugin providing a AdvancedStateModelProvider."""
 
     def __init__(self, identifier: str) -> None:
         self.identifier = identifier
@@ -48,4 +48,4 @@ class ClockStateModelingPlugin(StateModelingPlugin):
         if not self.is_fusion_type_supported(fusion_type):
             return None
 
-        return ClockStateModelProvider(self._mediator)
+        return AdvancedStateModelProvider(self._mediator)

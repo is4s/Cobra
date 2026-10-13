@@ -33,7 +33,7 @@ from pntos.cobra.config import (
 )
 from pntos.cobra.extras import (
     AdvancedPreprocessorPlugin,
-    ClockStateModelingPlugin,
+    AdvancedStateModelingPlugin,
     TimingOrchestrationPlugin,
 )
 from pntos.cobra.extras.config import (
@@ -128,7 +128,7 @@ def main() -> None:
         EkfFusionStrategyPlugin('Cobra EKF Fusion Strategy Plugin'),
         StandardFusionPlugin('Cobra Standard Fusion Plugin'),
         StandardStateModelingPlugin('Cobra Standard State Modeling Plugin'),
-        ClockStateModelingPlugin('Clock State Modeling Plugin'),
+        AdvancedStateModelingPlugin('Cobra Advanced State Modeling Plugin'),
         StandardLoggingPlugin('Cobra Standard Logging Plugin'),
         StandardPreprocessorPlugin('Cobra Preprocessor Plugin'),
         TimingOrchestrationPlugin('Cobra Timing Orchestration Plugin'),

@@ -20,7 +20,7 @@ from pntos.api import (
 )
 from pntos.cobra import StandardRegistryPlugin
 from pntos.cobra.config import BaseConfig
-from pntos.cobra.extras import ClockStateModelingPlugin
+from pntos.cobra.extras import AdvancedStateModelingPlugin
 from pntos.cobra.extras.config import ClockErrorStateBlockConfig, TimingInputConfig
 from pntos.cobra.extras.internal import ClockErrorStateBlock, TimeMeasurementProcessor
 from pntos.cobra.internal import StandardMediator
@@ -60,15 +60,15 @@ def mediator() -> StandardMediator:
 
 
 @pytest.fixture
-def state_modeling_plugin(mediator: StandardMediator) -> ClockStateModelingPlugin:
-    plugin = ClockStateModelingPlugin('clock_state_modeling')
+def state_modeling_plugin(mediator: StandardMediator) -> AdvancedStateModelingPlugin:
+    plugin = AdvancedStateModelingPlugin('clock_state_modeling')
     plugin.init_plugin(mediator=mediator)
     return plugin
 
 
 @pytest.fixture
 def state_model_provider(
-    state_modeling_plugin: ClockStateModelingPlugin,
+    state_modeling_plugin: AdvancedStateModelingPlugin,
 ) -> StandardStateModelProvider:
     provider = state_modeling_plugin.new_state_model_provider(
         StandardStateModelProvider
@@ -135,7 +135,7 @@ def time_message(
 
 
 def test_unsupported_fusion_type(
-    state_modeling_plugin: ClockStateModelingPlugin,
+    state_modeling_plugin: AdvancedStateModelingPlugin,
 ) -> None:
     invalid_sm_provider = state_modeling_plugin.new_state_model_provider(
         EstimateWithCovarianceType
