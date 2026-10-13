@@ -62,7 +62,7 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
         assert mediator is not None
         self.mediator = mediator
 
-    def add_clock_block(
+    def _add_clock_block(
         self,
         clock_model_provider: StandardStateModelProvider,
         block_index: int,
@@ -89,7 +89,7 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
             clock_error_block, config.estimate_with_covariance
         )
 
-    def add_clock_processor(
+    def _add_clock_processor(
         self,
         clock_model_provider: StandardStateModelProvider,
         mp_index: int,
@@ -200,7 +200,7 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
             config.reference_clock.estimate_with_covariance.estimate.size
         )
 
-        self.add_clock_block(
+        self._add_clock_block(
             clock_model_provider, clk_err_sb_index, config.reference_clock
         )
 
@@ -215,8 +215,8 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
                 else:
                     block_index = clk_err_sb_index
                     provider = clock_model_provider
-                self.add_clock_block(provider, block_index, input_config.sb_config)
-            self.add_clock_processor(
+                self._add_clock_block(provider, block_index, input_config.sb_config)
+            self._add_clock_processor(
                 clock_model_provider, mp_index, input_config, sb_labels
             )
 
@@ -239,7 +239,7 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
     def shutdown_plugin(self) -> None:
         pass
 
-    def initialize_filter(self, aspn_msg: MeasurementTime) -> None:
+    def _initialize_filter(self, aspn_msg: MeasurementTime) -> None:
         """
         Initialize the fusion engine time with the time of the given message.
 
@@ -281,7 +281,7 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
         # Initialize the filter if it hasn't been initialized yet
         meas_time = aspn_msg.time_of_validity
         if not self.filter_initialized:
-            self.initialize_filter(aspn_msg)
+            self._initialize_filter(aspn_msg)
 
         filter_time = self.fusion_engine.time
         if meas_time.elapsed_nsec < filter_time.elapsed_nsec:
@@ -300,7 +300,7 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
     def filter_description_list(self) -> list[str]:
         return ['DEFAULT_BEST_ASPN_MEASUREMENT_TIME_DIFFERENCE_ESTIMATE']
 
-    def get_propagated_x_and_p(
+    def _get_propagated_x_and_p(
         self, propagation_time: TypeTimestamp
     ) -> tuple[NDArray[float64], NDArray[float64]] | None:
         """Returns the propagated estimate and covariance given the propagation time tag."""
@@ -365,7 +365,7 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
 
         if filter_time.elapsed_nsec < time.elapsed_nsec:
             # Peek Ahead
-            propagated_x_and_p = self.get_propagated_x_and_p(time)
+            propagated_x_and_p = self._get_propagated_x_and_p(time)
 
             if propagated_x_and_p is None:
                 self.mediator.log_message(LoggingLevel.WARN, 'Unable to peek ahead.')

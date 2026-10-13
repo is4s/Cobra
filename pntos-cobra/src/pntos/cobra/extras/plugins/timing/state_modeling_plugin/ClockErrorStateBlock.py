@@ -67,7 +67,7 @@ class ClockErrorStateBlock(StandardStateBlock):
             )
 
         # Calculate the Qd based on the delta time and allan variance
-        Qd = self.calc_Hwang_Brown_Q(self._h_0, self._h_neg2, delta_time)
+        Qd = self._calc_Hwang_Brown_Q(self._h_0, self._h_neg2, delta_time)
 
         if self._q3 is None:
             # 2-state model
@@ -101,7 +101,7 @@ class ClockErrorStateBlock(StandardStateBlock):
 
         return StandardDynamicsModel(g=g, Phi=Phi, Qd=Qd)
 
-    def calc_Hwang_Brown_Q(
+    def _calc_Hwang_Brown_Q(
         self, h_0: float, h_n2: float, dt: float
     ) -> NDArray[float64]:
         """
