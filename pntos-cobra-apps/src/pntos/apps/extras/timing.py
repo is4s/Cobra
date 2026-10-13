@@ -32,8 +32,8 @@ from pntos.cobra.config import (
     LcmLogTransportConfig,
 )
 from pntos.cobra.extras import (
+    AdvancedPreprocessorPlugin,
     ClockStateModelingPlugin,
-    TimePreprocessorPlugin,
     TimingOrchestrationPlugin,
 )
 from pntos.cobra.extras.config import (
@@ -131,9 +131,9 @@ def main() -> None:
         ClockStateModelingPlugin('Clock State Modeling Plugin'),
         StandardLoggingPlugin('Cobra Standard Logging Plugin'),
         StandardPreprocessorPlugin('Cobra Preprocessor Plugin'),
-        TimingOrchestrationPlugin('Timing Filter Orchestration Plugin'),
+        TimingOrchestrationPlugin('Cobra Timing Orchestration Plugin'),
         StandardRegistryPlugin('Cobra Standard Registry Plugin', config=my_config),
-        TimePreprocessorPlugin('Cobra Standard Preprocessor Plugin'),
+        AdvancedPreprocessorPlugin('Cobra Advanced Preprocessor Plugin'),
     ]
 
     # Start the controller, and pass it all of the other plugins to use

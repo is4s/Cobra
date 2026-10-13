@@ -5,9 +5,15 @@ from pntos.api import (
     PreprocessorPlugin,
 )
 from pntos.cobra.config import config_from_registry
-from pntos.cobra.extras.config import ZeroVelocity2dGeneratorConfig
+from pntos.cobra.extras.config import (
+    FaultSimulatorPreprocessorConfig,
+    TimeStandardPreprocessorConfig,
+    ZeroVelocity2dGeneratorConfig,
+)
 from typing_extensions import override
 
+from .FaultSimPreprocessor import FaultSimPreprocessor
+from .TimeStandardPreprocessor import TimeStandardPreprocessor
 from .ZeroVelocity2dGenerator import ZeroVelocity2dGenerator
 
 
@@ -31,6 +37,8 @@ class AdvancedPreprocessorPlugin(PreprocessorPlugin):
         self.identifier = identifier
         self.preprocessor_identifiers = [
             ZeroVelocity2dGeneratorConfig.identifier,
+            FaultSimulatorPreprocessorConfig.identifier,
+            TimeStandardPreprocessorConfig.identifier,
         ]
 
     @override
@@ -90,7 +98,27 @@ class AdvancedPreprocessorPlugin(PreprocessorPlugin):
                     velocity_generator_cfg.vertical_vel_sigma,
                     velocity_generator_cfg.output_channel,
                 )
+            case 1:
+                preproc_id = self.preprocessor_identifiers[preprocessor_index]
+                if config_group is None:
+                    self.mediator.log_message(
+                        LoggingLevel.ERROR,
+                        f'config_group is a required parameter for preprocessor "{preproc_id}" and cannot be None.',
+                    )
+                    return None
 
+                config = config_from_registry(
+                    FaultSimulatorPreprocessorConfig, self.mediator, config_group
+                )
+                if config is None:
+                    self.mediator.log_message(
+                        LoggingLevel.ERROR,
+                        f'Failed to populate FaultSimulatorPreprocessorConfig for preprocessor {preproc_id}.',
+                    )
+                    return None
+                return FaultSimPreprocessor(self.mediator, config.faults)
+            case 2:
+                return TimeStandardPreprocessor()
             case _:
                 self.mediator.log_message(
                     LoggingLevel.ERROR,
