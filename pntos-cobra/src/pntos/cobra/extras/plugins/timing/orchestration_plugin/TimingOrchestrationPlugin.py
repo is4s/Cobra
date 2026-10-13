@@ -325,16 +325,6 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
         solution_times: list[TypeTimestamp],
         filter_description: str | None = None,
     ) -> list[Message | None] | None:
-        """
-        Provide the filter's clock bias estimate at the specified time.
-
-        This is called by the pntOS system when it wants an updated position,
-        velocity, and attitude from the filtering algorithms.
-
-        Implements C API PntosOrchestrationPlugin.request_pva.
-        See documentation in api/include/pntos/plugins/orchestration.h for
-        more information.
-        """
         time = solution_times[0]
 
         # Check if the filter has set the initial bias value. The initial bias
