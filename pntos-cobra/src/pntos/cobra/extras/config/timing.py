@@ -131,7 +131,7 @@ class FaultConfig(BaseConfig):
     fault_type: FaultType
     start_time: float
     end_time: float
-    fault_value: float | None
+    fault_value_attosec: float | None
 
 
 @dataclass(kw_only=True)

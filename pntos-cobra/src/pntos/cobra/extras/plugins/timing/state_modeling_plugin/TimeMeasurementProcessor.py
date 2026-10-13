@@ -85,14 +85,11 @@ class TimeMeasurementProcessor(StandardMeasurementProcessor):
 
         # Check if the message is an MeasurementTime
         if not isinstance(measurement, MeasurementTime):
-            raise ValueError(
-                f'[TIMING FILTER] [WARN]: {type(measurement)} from channel ',
-                message.source_identifier,
-                ' passed to',
-                self.label,
-                ',\
-                 but message must be a MeasurementTime.',
+            self.mediator.log_message(
+                LoggingLevel.WARN,
+                f'Processor "{self.label}" received invalid measurement on channel {message.source_identifier}.\n\tExpected: {MeasurementTime.__name__}\n\tReceived: {type(measurement).__name__}',
             )
+            return None
 
         # Calculate the measurement for the filter to process Free running
         # clock

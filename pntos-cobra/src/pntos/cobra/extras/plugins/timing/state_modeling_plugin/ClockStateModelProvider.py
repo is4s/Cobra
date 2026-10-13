@@ -27,7 +27,7 @@ class ClockStateModelProvider(StandardStateModelProvider):
         self._mediator = mediator
         self.processor_identifiers: list[str] = ['time']
         self.block_identifiers: list[str] = [ClockErrorStateBlockConfig.identifier]
-        self.virtual_block_identifiers: list[str] = []
+        self.virtual_block_identifiers = None
 
     @override
     def new_processor(
@@ -84,7 +84,12 @@ class ClockStateModelProvider(StandardStateModelProvider):
             config = config_from_registry(
                 TimingInputConfig, self._mediator, config_group
             )
-            assert config is not None
+            if config is None:
+                self._mediator.log_message(
+                    LoggingLevel.ERROR,
+                    f'Could not get config for measurement processor "{label}" from registry.',
+                )
+                return None
 
             return TimeMeasurementProcessor(
                 self._mediator,
