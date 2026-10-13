@@ -33,6 +33,11 @@ from pntos.cobra.extras.internal import PreprocessorManager
 from pntos.cobra.utils import sort_plugins_dataclass, validate_plugins
 from typing_extensions import override
 
+TIME_SOLUTION_CHANNEL = '/solution/pntos/time'
+TIME_DIFF_SOLUTION_CHANNEL = '/solution/pntos/time_difference'
+TIME_NO_OFFSET_SOLUTION_CHANNEL = '/solution/pntos_no_offset/time'
+TIME_DIFF_NO_OFFSET_SOLUTION_CHANNEL = '/solution/pntos_no_offset/time_difference'
+
 
 class TimingOrchestrationPlugin(OrchestrationPlugin):
     """
@@ -180,6 +185,7 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
         )
         assert config is not None
         self.offset_value_ns = config.output_offset_ns
+        self.publish_time_diff_msg = config.publish_time_diff_msg
 
         assert clock_model_provider.block_identifiers is not None
         assert clock_model_provider.processor_identifiers is not None
@@ -298,7 +304,7 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
     @property
     @override
     def filter_description_list(self) -> list[str]:
-        return ['DEFAULT_BEST_ASPN_MEASUREMENT_TIME_DIFFERENCE_ESTIMATE']
+        return ['DEFAULT_BEST_ASPN_MEASUREMENT_TIME_ESTIMATE']
 
     def _get_propagated_x_and_p(
         self, propagation_time: TypeTimestamp
@@ -325,6 +331,17 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
         solution_times: list[TypeTimestamp],
         filter_description: str | None = None,
     ) -> list[Message | None] | None:
+        if (
+            filter_description is not None
+            and filter_description not in self.filter_description_list
+        ):
+            descriptions = ', '.join(self.filter_description_list)
+            self.mediator.log_message(
+                LoggingLevel.WARN,
+                f'Solution {filter_description} was requested from TimingOrchestrationPlugin, but available solution types are: {descriptions}.',
+            )
+            return None
+
         time = solution_times[0]
 
         # Check if the filter has set the initial bias value. The initial bias
@@ -384,28 +401,12 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
         total_clock_correction_ns = clock_correction_ns + self.init_bias_ns  # ty: ignore[unsupported-operator]
         corr_ns_with_offset = total_clock_correction_ns + self.offset_value_ns
 
+        # Output corrected ref clock time
         clock_id1 = 1  # TAI
         clock_id2 = 0  # System time
         digits_of_precision = 9
         # get combined vector of states and corresponding sigmas (alternating)
         error_model_params = np.column_stack([est_ns, sigma_ns]).ravel()
-        bias_msg = MeasurementTimeDifference(
-            TypeHeader(0, 0, 0, 0),
-            msg_time,
-            0,  # Filter time doesn't have attosec-level precision
-            clock_id1,
-            clock_id2,
-            corr_ns_with_offset,
-            clock_correction_attosec,
-            digits_of_precision,
-            covariance[0, 0],
-            MeasurementTimeDifferenceErrorModel.NONE,
-            error_model_params,
-            [],
-        )
-        output_message = Message(bias_msg, '/solution/pntos/time_diff')
-
-        # Publish corrected ref clock time
         time_msg = MeasurementTime(
             TypeHeader(0, 0, 0, 0),
             msg_time,
@@ -419,9 +420,28 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
             error_model_params,
             [],
         )
-        self.mediator.broadcast_aspn_message(
-            Message(time_msg, '/solution/pntos/time'), None, '/solution/pntos/time'
-        )
+        output_message = Message(time_msg, TIME_SOLUTION_CHANNEL)
+
+        if self.publish_time_diff_msg:
+            time_diff_msg = MeasurementTimeDifference(
+                TypeHeader(0, 0, 0, 0),
+                msg_time,
+                0,  # Filter time doesn't have attosec-level precision
+                clock_id1,
+                clock_id2,
+                corr_ns_with_offset,
+                clock_correction_attosec,
+                digits_of_precision,
+                covariance[0, 0],
+                MeasurementTimeDifferenceErrorModel.NONE,
+                error_model_params,
+                [],
+            )
+            self.mediator.broadcast_aspn_message(
+                Message(time_diff_msg, TIME_DIFF_SOLUTION_CHANNEL),
+                None,
+                TIME_DIFF_SOLUTION_CHANNEL,
+            )
 
         # If offset applied to filter solution, also send out message with no offset
         if self.offset_value_ns != 0:
@@ -440,9 +460,9 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
                 [],
             )
             self.mediator.broadcast_aspn_message(
-                Message(offset_msg, '/solution/pntos_no_offset/time_diff'),
+                Message(offset_msg, TIME_DIFF_NO_OFFSET_SOLUTION_CHANNEL),
                 None,
-                '/solution/pntos_no_offset/time_diff',
+                TIME_DIFF_NO_OFFSET_SOLUTION_CHANNEL,
             )
             time_msg = MeasurementTime(
                 TypeHeader(0, 0, 0, 0),
@@ -458,9 +478,9 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
                 [],
             )
             self.mediator.broadcast_aspn_message(
-                Message(time_msg, '/solution/pntos_no_offset/time'),
+                Message(time_msg, TIME_NO_OFFSET_SOLUTION_CHANNEL),
                 None,
-                '/solution/pntos_no_offset/time',
+                TIME_NO_OFFSET_SOLUTION_CHANNEL,
             )
 
         return [output_message]

@@ -95,6 +95,8 @@ class TimingOrchestrationConfig(BaseConfig):
         output_offset_ns: Optional offset to apply to output solution.
             This can be used to correct for fixed errors in the solution, due to cable or other hardware delays.
         preprocessors: Optional list of preprocessor configurations.
+        publish_time_diff_msg: Whether to publish time difference message containing estimated
+            error in reference clock in addition to the primary time message provided via request_solutions. Defaults to False.
     """
 
     group: str
@@ -102,6 +104,7 @@ class TimingOrchestrationConfig(BaseConfig):
     inputs: tuple[TimingInputConfig, ...]
     output_offset_ns: int = 0
     preprocessors: tuple[PreprocessorConfig, ...] | None = None
+    publish_time_diff_msg: bool = False
 
 
 class FaultType(Enum):
