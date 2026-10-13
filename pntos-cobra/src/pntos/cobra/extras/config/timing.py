@@ -95,7 +95,6 @@ class FaultSimulatorPreprocessorConfig(PreprocessorConfig):
     identifier: str = field(default='fault_simulator', init=False)
     channels: tuple[str, ...] | None
     regex: bool
-    enabled: bool
     faults: tuple[FaultConfig, ...] | None
 
 

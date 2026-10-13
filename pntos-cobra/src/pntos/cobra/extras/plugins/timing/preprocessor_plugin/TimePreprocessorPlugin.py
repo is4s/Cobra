@@ -47,7 +47,7 @@ class TimePreprocessorPlugin(PreprocessorPlugin):
                 config = config_from_registry(
                     FaultSimulatorPreprocessorConfig, self.mediator, config_group
                 )
-                if config and config.enabled:
+                if config:
                     return FaultSimPreprocessor(self.mediator, config.faults)
 
                 return None
