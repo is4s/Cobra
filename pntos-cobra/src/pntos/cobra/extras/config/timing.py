@@ -7,6 +7,25 @@ from pntos.cobra.config import BaseConfig, PreprocessorConfig, StateBlockConfig
 
 @dataclass(kw_only=True)
 class TimingInputConfig(BaseConfig):
+    """Config for a time measurement input.
+
+    Attributes:
+
+        group: Inherited from BaseConfig. Registry group in which to store this config.
+        measurement_channel: Channel on which measurements will arrive.
+        measurement_noise_sigma: Optional measurement noise standard deviation (seconds).
+            If not provided, will use covariance on incoming time measurements.
+        measurement_processor_label: Label to associate with time measurement processor created to process measurements on `measurement_channel`.
+        residual_monitoring_threshold: Threshold over which to discard incoming measurements.
+            Units are sigmas, such that measurements will be discarded if residual > threshold * sqrt(residual_covariance)
+        input_offset_ns: Optional offset to apply to incoming measurements on `measurement_channel` to
+            account for fixed cable or other hardware delays specific to that input.
+        coordinated: True if incoming measurement is coordinated (GPS-disciplined), false if uncoordinated (free-running)
+        sb_config: Config for state block estimating error in input clock (not to be confused with state block estimating error in reference clock).
+            For coordinated clocks, this will be a 1-state FogmBlock a time-correlated bias.
+            For uncoordinated, it will be a ClockErrorStateBlock like that used for the reference clock, estimating bias and drift of input clock.
+    """
+
     group: str
 
     measurement_channel: str
@@ -66,6 +85,18 @@ class ClockErrorStateBlockConfig(StateBlockConfig):
 
 @dataclass
 class TimingOrchestrationConfig(BaseConfig):
+    """Config for MeasurementTime faults
+
+    Attributes:
+
+        group: Inherited from BaseConfig. Registry group in which to store this config.
+        reference_clock: Configuration for state block estimating error in free-running reference clock.
+        inputs: Configurations for one or more time measurement inputs.
+        output_offset_ns: Optional offset to apply to output solution.
+            This can be used to correct for fixed errors in the solution, due to cable or other hardware delays.
+        preprocessors: Optional list of preprocessor configurations.
+    """
+
     group: str
     reference_clock: ClockErrorStateBlockConfig
     inputs: tuple[TimingInputConfig, ...]
@@ -81,6 +112,20 @@ class FaultType(Enum):
 
 @dataclass
 class FaultConfig(BaseConfig):
+    """Config for MeasurementTime faults
+
+    Attributes:
+
+        group: Inherited from BaseConfig. Registry group in which to store this config.
+        channel: Channel on which to inject faults
+        fault_type: Type of fault.
+        start_time: Time (seconds) at which to begin the fault. This is relative to the first message received.
+        end_time: Time (seconds) at which to end the fault. This is relative to the first message received.
+        fault_value_attosec: For outages, this should be None. For jumps, this is an offset to apply to time measurements
+            in attoseconds. For ramps, this is the slope of the ramp to apply in attoseconds/second.
+
+    """
+
     group: str
     channel: str
     fault_type: FaultType

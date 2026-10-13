@@ -56,6 +56,7 @@ class TimeMeasurementProcessor(StandardMeasurementProcessor):
         self.tf_batch.batch_end()
 
     def __deepcopy__(self, memo: dict[int, Any]) -> 'TimeMeasurementProcessor':
+        """Custom deepcopy since KeyValueStore field cannot be deep-copied."""
         new = TimeMeasurementProcessor(
             self.mediator,
             self.label,
