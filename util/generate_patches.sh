@@ -12,6 +12,7 @@ git diff --no-index pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py pntos-co
 git diff --no-index pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py pntos-cobra-apps/src/pntos/apps/standard/pos_ins_leverarm.py > util/app_pos_ins_leverarm.patch
 git diff --no-index pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py pntos-cobra-apps/src/pntos/apps/standard/pos_ins_bodyvel.py > util/app_pos_ins_bodyvel.patch
 git diff --no-index pntos-cobra-apps/src/pntos/apps/standard/pos_ins_bodyvel.py pntos-cobra-apps/src/pntos/apps/extras/pos_ins_zerovel2d.py > util/app_pos_ins_zerovel2d.patch
+git diff --no-index pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py pntos-cobra-apps/src/pntos/apps/extras/pos_ins_python_inertial.py > util/app_python_inertial.patch
 git diff --no-index pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py pntos-cobra-apps/src/pntos/apps/advanced/pos_ins_ros.py > util/app_pos_ros.patch
 git diff --no-index $tutorial_plugins_folder"TutorialPosOrchestrationPlugin.py" $tutorial_plugins_folder"TutorialPosVelOrchestrationPlugin.py" > util/orch_pos_vel.patch
 git diff --no-index pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py pntos-cobra-apps/src/pntos/apps/standard/pos_vel_ins.py > util/app_pos_vel_standard.patch

@@ -69,6 +69,12 @@ class StandardInertial(StandardInertialMechanization):
             )
             return
 
+        if config.aiding_alt_tau is not None:
+            self.mediator.log_message(
+                LoggingLevel.WARN,
+                f'Altitude aiding tau was set to {config.aiding_alt_tau}, but {StandardInertial.__name__} does not support altitude aiding. Ignoring this config parameter.',
+            )
+
         self.inertial = BufferedImu(
             convert_pva_to_cpp(solution.wrapped_message),
             expected_dt=config.expected_dt,

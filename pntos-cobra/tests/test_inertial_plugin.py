@@ -1,6 +1,7 @@
 from math import isclose
 
 import numpy as np
+import pytest
 from aspn23 import (
     MeasurementImu,
     MeasurementImuImuType,
@@ -22,6 +23,7 @@ from pntos.api import (
 )
 from pntos.cobra import StandardInertialPlugin
 from pntos.cobra.config import InertialConfig, config_to_registry
+from pntos.cobra.extras import ExtrasInertialPlugin
 from pntos.cobra.internal import StandardMediator, StandardRegistry
 
 
@@ -137,16 +139,29 @@ def dummy_log(level: LoggingLevel, message: str) -> None:
     pass
 
 
-def test() -> None:
+@pytest.fixture
+def navtk_inertial_plugin() -> InertialPlugin:
+    return StandardInertialPlugin('Cobra inertial plugin')
+
+
+@pytest.fixture
+def python_inertial_plugin() -> InertialPlugin:
+    return ExtrasInertialPlugin('Cobra inertial plugin')
+
+
+@pytest.mark.parametrize(
+    'plugin_name', ['navtk_inertial_plugin', 'python_inertial_plugin']
+)
+def test_inertial_plugin(plugin_name: str, request) -> None:
     """
     This test attempts to validate the Inertial plugin interface, without getting very involved in
     the actual values. In theory, all the heavy lifting is done by the NavToolkit classes so their
     tests will be verifying the actual values. So many assertions are merely checking for the
     existence of results or changes in results, rather than inspecting the results themselves.
     """
+    plugin = request.getfixturevalue(plugin_name)
 
     # Setup
-    plugin = StandardInertialPlugin('Cobra inertial plugin')
     registry = StandardRegistry(dummy_log)
     mediator = StandardMediator(plugin.identifier, InertialPlugin)
     StandardMediator.registry = registry
@@ -155,7 +170,7 @@ def test() -> None:
         expected_dt=0.01,
         inertial_buffer_length=5.0,
         channels=('/sensor/imu',),
-        C_imu_to_platform=((1, 0, 0), (0, 1, 0), (0, 0, 1)),
+        C_imu_to_platform=((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)),
         group='test',
     )
     config_to_registry(config, registry, mediator.log_message)
@@ -300,7 +315,3 @@ def test() -> None:
     inertial_errors = inertial.request_sensor_errors(first_time)
     assert inertial_errors is not None
     assert np.allclose(inertial_errors.accel_biases, np.ones(3))
-
-
-if __name__ == '__main__':
-    test()

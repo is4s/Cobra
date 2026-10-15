@@ -1,3 +1,5 @@
+from .plugins.inertial.inertial import Inertial as Inertial
+from .plugins.inertial.plugin import ExtrasInertial as ExtrasInertial
 from .plugins.preprocessor.FaultSimPreprocessor import (
     FaultSimPreprocessor as FaultSimPreprocessor,
 )
