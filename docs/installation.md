@@ -181,7 +181,7 @@ If not, please see [Errata](#errata--troubleshooting) for troubleshooting help.
 Simply run the following command to verify that installation was successful:
 
 ```shell
-python util/test_installation.py
+util/test_installation.py
 ```
 
 If successful, you should see the following output:
