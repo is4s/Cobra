@@ -518,6 +518,24 @@ def test_standard_direction_to_points_app() -> None:
     )
 
 
+def test_extras_pos_ins_advanced_controller_app() -> None:
+    run_pntos_with_log_transport(
+        Path('pntos-cobra-apps/src/pntos/apps/extras/pos_ins_advanced_controller.py'),
+        [OUTPUT_LOG.as_posix()],
+        validate=LoggingLevel.WARN,
+    )
+    log_data = read_pva(OUTPUT_LOG.as_posix(), read_all=True)
+    validate_results(
+        log_data.data[SOLUTION_CHANNEL],
+        log_data.data[TRUTH_CHANNEL],
+        num_points=2569,
+        pos_err_limits=ErrorLimits(std_thresh=1.4, max_thresh=3.8),
+        vel_err_limits=ErrorLimits(std_thresh=0.1, max_thresh=0.8),
+        tilt_err_limits=ErrorLimits(std_thresh=0.8, max_thresh=3.6),
+        expected_start_time_offset=10.0,
+    )
+
+
 def test_extras_timing_app() -> None:
     run_pntos_with_log_transport(
         Path('pntos-cobra-apps/src/pntos/apps/extras/timing.py'),

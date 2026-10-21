@@ -132,10 +132,7 @@ class StandardControllerPlugin(ControllerPlugin):
         StandardMediator._stream_config = stream_config
 
         # Create separate mediators to pass to each plugin
-        mediators = [
-            StandardMediator(p.identifier, find_base_plugin_type(p))
-            for p in self._plugins
-        ]
+        mediators = self._create_mediators()
 
         # We need to make sure we got a valid plugin_resources_locations
         if plugin_resources_locations is not None and len(
@@ -196,26 +193,7 @@ class StandardControllerPlugin(ControllerPlugin):
             plugins_for_orchestration, stream_config
         )
 
-        # Extract controller-specific config
-        temp_mediator = StandardMediator(self.identifier, ControllerPlugin)
-        config = config_from_registry(
-            ControllerConfig, temp_mediator, ControllerConfig.group
-        )
-        if config is None:
-            self._log(
-                LoggingLevel.ERROR,
-                'Could not extract ControllerConfig from group "controller". Cannot initialize controller plugin.',
-            )
-            return
-
-        with temp_mediator.registry.batch_start('controller/flags') as kvs:
-            kvs.request_notify('ready_to_shutdown', self._ready_to_shutdown_callback)
-
-        StandardMediator._buffer_time_nsec = int(config.buffer_length_sec * 1e9)
-        if config.publish_interval is not None:
-            StandardMediator._publish_interval_ns = int(config.publish_interval * 1e9)
-
-        self._auto_shutdown = config.auto_shutdown
+        self._extract_config()
 
         # Pass off to main control loop
         self._log(LoggingLevel.INFO, 'Press Ctrl + C at any time to shut down pntOS...')
@@ -224,7 +202,8 @@ class StandardControllerPlugin(ControllerPlugin):
         # Handle KeyboardInterrupt for graceful shutdown
         except KeyboardInterrupt:
             self._log(LoggingLevel.INFO, 'Keyboard Interrupt Detected.')
-        self.shutdown_plugin()
+        finally:
+            self.shutdown_plugin()
         if StandardMediator._exit_event.exit_code == ExitCode.ERROR:
             sys.exit(1)
 
@@ -274,6 +253,33 @@ class StandardControllerPlugin(ControllerPlugin):
             sorted_plugins.ui_plugins,
             plugins_for_orchestration,
         )
+
+    def _create_mediators(self) -> list[Mediator]:
+        return [
+            StandardMediator(p.identifier, find_base_plugin_type(p))
+            for p in self._plugins
+        ]
+
+    def _extract_config(self) -> None:
+        temp_mediator = StandardMediator(self.identifier, ControllerPlugin)
+        config = config_from_registry(
+            ControllerConfig, temp_mediator, ControllerConfig.group
+        )
+        if config is None:
+            self._log(
+                LoggingLevel.ERROR,
+                'Could not extract ControllerConfig from group "controller". Cannot initialize controller plugin.',
+            )
+            return
+
+        with temp_mediator.registry.batch_start('controller/flags') as kvs:
+            kvs.request_notify('ready_to_shutdown', self._ready_to_shutdown_callback)
+
+        StandardMediator._buffer_time_nsec = int(config.buffer_length_sec * 1e9)
+        if config.publish_interval is not None:
+            StandardMediator._publish_interval_ns = int(config.publish_interval * 1e9)
+
+        self._auto_shutdown = config.auto_shutdown
 
     def _ready_to_shutdown_callback(
         self, group: str, modified_keys: list[str], kvs: KeyValueStore

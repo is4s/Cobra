@@ -127,10 +127,7 @@ class BuscatControllerPlugin(ControllerPlugin):
         BuscatMediator._controller_plugin = self
 
         # Create separate mediators to pass to each plugin
-        mediators = [
-            BuscatMediator(p.identifier, find_base_plugin_type(p))
-            for p in self._plugins
-        ]
+        mediators = self._create_mediators()
 
         # We need to make sure we got a valid plugin_resources_locations
         if plugin_resources_locations is not None and len(
@@ -184,22 +181,7 @@ class BuscatControllerPlugin(ControllerPlugin):
         # Give the mediators other needed plugins
         BuscatMediator._transport_plugins.extend(self._transport_plugins)
 
-        # Set the mediators' output transport
-        temp_mediator = BuscatMediator(self.identifier, ControllerPlugin)
-        config = config_from_registry(BuscatConfig, temp_mediator, BuscatConfig.group)
-        if config is None:
-            self._log(
-                LoggingLevel.ERROR,
-                'Could not extract BuscatConfig from group "buscat". Cannot initialize Buscat controller plugin.',
-            )
-            return
-        BuscatMediator._output_transports.extend(config.output_transports or ())
-        BuscatMediator._output_channel_prefix = config.output_channel_prefix
-
-        with temp_mediator.registry.batch_start('controller/flags') as kvs:
-            kvs.request_notify('ready_to_shutdown', self._ready_to_shutdown_callback)
-
-        self._auto_shutdown = config.auto_shutdown
+        self._extract_config()
 
         # Pass off to main control loop
         self._log(LoggingLevel.INFO, 'Press Ctrl + C at any time to shut down pntOS...')
@@ -208,7 +190,8 @@ class BuscatControllerPlugin(ControllerPlugin):
         # Handle KeyboardInterrupt for graceful shutdown
         except KeyboardInterrupt:
             self._log(LoggingLevel.INFO, 'Keyboard Interrupt Detected.')
-        self.shutdown_plugin()
+        finally:
+            self.shutdown_plugin()
         if BuscatMediator._exit_event.exit_code == ExitCode.ERROR:
             sys.exit(1)
 
@@ -238,6 +221,30 @@ class BuscatControllerPlugin(ControllerPlugin):
             sorted_plugins.transport_plugins,
             sorted_plugins.ui_plugins,
         )
+
+    def _create_mediators(self) -> list[Mediator]:
+        return [
+            BuscatMediator(p.identifier, find_base_plugin_type(p))
+            for p in self._plugins
+        ]
+
+    def _extract_config(self) -> None:
+        # Set the mediators' output transport
+        temp_mediator = BuscatMediator(self.identifier, ControllerPlugin)
+        config = config_from_registry(BuscatConfig, temp_mediator, BuscatConfig.group)
+        if config is None:
+            self._log(
+                LoggingLevel.ERROR,
+                'Could not extract BuscatConfig from group "buscat". Cannot initialize Buscat controller plugin.',
+            )
+            return
+        BuscatMediator._output_transports.extend(config.output_transports or ())
+        BuscatMediator._output_channel_prefix = config.output_channel_prefix
+
+        with temp_mediator.registry.batch_start('controller/flags') as kvs:
+            kvs.request_notify('ready_to_shutdown', self._ready_to_shutdown_callback)
+
+        self._auto_shutdown = config.auto_shutdown
 
     def _ready_to_shutdown_callback(
         self, group: str, modified_keys: list[str], kvs: KeyValueStore

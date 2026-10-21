@@ -145,6 +145,8 @@ ini_options.addopts = [
     "--cov-fail-under=75",
     "--cov-report=term",
     "--cov-report=html",
+    "-Werror",
+    "-Wignore::ResourceWarning"
 ]
 
 [tool.coverage]

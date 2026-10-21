@@ -1,3 +1,4 @@
+from .controller import AdvancedControllerConfig as AdvancedControllerConfig
 from .dynamic_initialization import (
     SimpleDynamicInitializationConfig as SimpleDynamicInitializationConfig,
 )

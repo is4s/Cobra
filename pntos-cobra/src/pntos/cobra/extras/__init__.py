@@ -1,3 +1,6 @@
+from .plugins.controller.AdvancedControllerPlugin import (
+    AdvancedControllerPlugin as AdvancedControllerPlugin,
+)
 from .plugins.inertial.plugin import ExtrasInertialPlugin as ExtrasInertialPlugin
 from .plugins.LcmLogTransportPluginWithProfiling import (
     LcmLogTransportPluginWithProfiling as LcmLogTransportPluginWithProfiling,

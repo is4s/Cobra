@@ -29,7 +29,7 @@ from pntos.cobra.extras.config import (
     TimingInputConfig,
     TimingOrchestrationConfig,
 )
-from pntos.cobra.extras.internal import PreprocessorManager
+from pntos.cobra.extras.utils import PreprocessorManager
 from pntos.cobra.utils import sort_plugins_dataclass, validate_plugins
 from typing_extensions import override
 

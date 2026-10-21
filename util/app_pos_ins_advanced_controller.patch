@@ -1,0 +1,91 @@
+diff --git a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/extras/pos_ins_advanced_controller.py
+index a7855c767..baa4ed68a 100755
+--- a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
++++ b/pntos-cobra-apps/src/pntos/apps/extras/pos_ins_advanced_controller.py
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env python3
++"""
++Same as standard pos/ins app, but with timestamp-modifying preprocessors managed by
++controller plugin instead of orchestration plugin.
++"""
+ 
+ import sys
+ 
+@@ -17,7 +21,6 @@ from pntos.cobra import (
+     EkfFusionStrategyPlugin,
+     LcmLogTransportPlugin,
+     ManualHeadingAlignInitializationPlugin,
+-    StandardControllerPlugin,
+     StandardFusionPlugin,
+     StandardInertialPlugin,
+     StandardLoggingPlugin,
+@@ -28,7 +31,6 @@ from pntos.cobra import (
+ )
+ from pntos.cobra.config import (
+     BaseConfig,
+-    ControllerConfig,
+     FogmConfig,
+     FogmStateBlockConfig,
+     FusionEngineConfig,
+@@ -43,11 +45,13 @@ from pntos.cobra.config import (
+     TimeAdjusterConfig,
+     TimeBiasConfig,
+ )
++from pntos.cobra.extras import AdvancedControllerPlugin
++from pntos.cobra.extras.config import AdvancedControllerConfig
+ from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
+ 
+ 
+ def main() -> None:
+-    """Run the pos_ins app."""
++    """Run the app."""
+     OUTPUT_LOG = sys.argv[1] if len(sys.argv) > 1 else 'pntos_output.log'
+ 
+     # Config setup
+@@ -76,7 +80,20 @@ def main() -> None:
+                 '/sensor/ublox-ZED-F9T/position',
+             ),
+         ),
+-        ControllerConfig(),
++        AdvancedControllerConfig(
++            preprocessors=(
++                TimeAdjusterConfig(
++                    group='config/time_adjuster',
++                    channels=('/sensor/vn-100/imu',),
++                    expected_dt_nsec=int(0.01 * 1e9),
++                ),
++                TimeBiasConfig(
++                    group='config/time_bias',
++                    channels=('/sensor/ublox-ZED-F9T/position',),
++                    time_bias=int(0.15 * 1e9),
++                ),
++            )
++        ),
+         FusionEngineConfig(),
+         StandardOrchestrationConfig(
+             best_sol_channel='/solution/pntos/pva',
+@@ -132,23 +149,13 @@ def main() -> None:
+                     channels=('/sensor/vn-100/imu',),
+                     C_imu_to_platform=C_imu_to_platform,
+                 ),
+-                TimeAdjusterConfig(
+-                    group='config/time_adjuster',
+-                    channels=('/sensor/vn-100/imu',),
+-                    expected_dt_nsec=int(0.01 * 1e9),
+-                ),
+-                TimeBiasConfig(
+-                    group='config/time_bias',
+-                    channels=('/sensor/ublox-ZED-F9T/position',),
+-                    time_bias=int(0.15 * 1e9),
+-                ),
+             ),
+         ),
+     ]
+     # End Config
+ 
+     # Instantiate all of our plugins
+-    controller = StandardControllerPlugin('Cobra Standard Controller Plugin')
++    controller = AdvancedControllerPlugin('Cobra Standard Controller Plugin')
+     plugins: list[CommonPlugin] = [
+         LcmLogTransportPlugin('Cobra LCM Log Transport Plugin'),
+         EkfFusionStrategyPlugin('Cobra EKF Fusion Strategy Plugin'),

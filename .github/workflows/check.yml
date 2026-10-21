@@ -266,6 +266,8 @@ jobs:
               - test_extras_pos_zerovel2d_ins_app
               - test_extras_timing_app
               - test_extras_pos_ins_python_inertial_app
+              - test_extras_pos_ins_advanced_controller_app
+              
         steps:
         - uses: actions/checkout@v4
 

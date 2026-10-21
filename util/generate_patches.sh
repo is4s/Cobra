@@ -11,6 +11,8 @@ git diff --no-index pntos-cobra-apps/src/pntos/apps/tutorial/pos_ins.py pntos-co
 git diff --no-index pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py pntos-cobra-apps/src/pntos/apps/standard/lcm_relay.py > util/app_lcm_relay.patch
 git diff --no-index pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py pntos-cobra-apps/src/pntos/apps/standard/pos_ins_leverarm.py > util/app_pos_ins_leverarm.patch
 git diff --no-index pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py pntos-cobra-apps/src/pntos/apps/standard/pos_ins_bodyvel.py > util/app_pos_ins_bodyvel.patch
+git diff --no-index pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py pntos-cobra-apps/src/pntos/apps/extras/pos_ins_python_inertial.py > util/app_pos_ins_python_inertial.patch
+git diff --no-index pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py pntos-cobra-apps/src/pntos/apps/extras/pos_ins_advanced_controller.py > util/app_pos_ins_advanced_controller.patch
 git diff --no-index pntos-cobra-apps/src/pntos/apps/standard/pos_ins_bodyvel.py pntos-cobra-apps/src/pntos/apps/extras/pos_ins_zerovel2d.py > util/app_pos_ins_zerovel2d.patch
 git diff --no-index pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py pntos-cobra-apps/src/pntos/apps/extras/pos_ins_python_inertial.py > util/app_python_inertial.patch
 git diff --no-index pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py pntos-cobra-apps/src/pntos/apps/advanced/pos_ins_ros.py > util/app_pos_ros.patch

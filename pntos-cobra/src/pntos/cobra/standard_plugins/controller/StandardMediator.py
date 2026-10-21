@@ -62,7 +62,7 @@ class StandardMediator(Mediator):
     _exit_event: ExitEvent = ExitEvent()
     registry: Registry
     _messages: ClassVar[list[Message]] = []
-    _buffer_time_nsec: int
+    _buffer_time_nsec: ClassVar[int] = 0
     _last_solution_time: TypeTimestamp | None
     _publish_interval_ns: int | None = None
     _ui_interface: UiMediatorInterface

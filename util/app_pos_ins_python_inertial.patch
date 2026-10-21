@@ -1,0 +1,29 @@
+diff --git a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/extras/pos_ins_python_inertial.py
+index a7855c767..dc4ee8a7e 100755
+--- a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
++++ b/pntos-cobra-apps/src/pntos/apps/extras/pos_ins_python_inertial.py
+@@ -19,7 +19,6 @@ from pntos.cobra import (
+     ManualHeadingAlignInitializationPlugin,
+     StandardControllerPlugin,
+     StandardFusionPlugin,
+-    StandardInertialPlugin,
+     StandardLoggingPlugin,
+     StandardOrchestrationPlugin,
+     StandardPreprocessorPlugin,
+@@ -43,6 +42,7 @@ from pntos.cobra.config import (
+     TimeAdjusterConfig,
+     TimeBiasConfig,
+ )
++from pntos.cobra.extras import ExtrasInertialPlugin
+ from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
+ 
+ 
+@@ -154,7 +154,7 @@ def main() -> None:
+         EkfFusionStrategyPlugin('Cobra EKF Fusion Strategy Plugin'),
+         StandardFusionPlugin('Cobra Standard Fusion Plugin'),
+         StandardStateModelingPlugin('Cobra Standard State Modeling Plugin'),
+-        StandardInertialPlugin('Cobra Standard Inertial Plugin'),
++        ExtrasInertialPlugin('Cobra Pure-Python Inertial Plugin'),
+         ManualHeadingAlignInitializationPlugin(
+             'Cobra Manual Heading Static Align Initialization Plugin'
+         ),

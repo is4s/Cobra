@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra/src/pntos/cobra/standard_plugins//controller/StandardControllerPlugin.py b/pntos-cobra/src/pntos/cobra/advanced_plugins//buscat/BuscatControllerPlugin.py
-index d306940c..92815f90 100644
+index 69088177f..8ef34222a 100644
 --- a/pntos-cobra/src/pntos/cobra/standard_plugins//controller/StandardControllerPlugin.py
 +++ b/pntos-cobra/src/pntos/cobra/advanced_plugins//buscat/BuscatControllerPlugin.py
 @@ -7,15 +7,14 @@ from pntos.api import (
@@ -82,7 +82,7 @@ index d306940c..92815f90 100644
  
          Args:
              identifier (str): The plugin identifier passed to the
-@@ -118,22 +119,16 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -118,18 +119,12 @@ class StandardControllerPlugin(ControllerPlugin):
              self._registry_plugin,
              self._logging_plugin,
              self._transport_plugins,
@@ -101,13 +101,8 @@ index d306940c..92815f90 100644
 +        BuscatMediator._controller_plugin = self
  
          # Create separate mediators to pass to each plugin
-         mediators = [
--            StandardMediator(p.identifier, find_base_plugin_type(p))
-+            BuscatMediator(p.identifier, find_base_plugin_type(p))
-             for p in self._plugins
-         ]
- 
-@@ -160,8 +155,7 @@ class StandardControllerPlugin(ControllerPlugin):
+         mediators = self._create_mediators()
+@@ -157,8 +152,7 @@ class StandardControllerPlugin(ControllerPlugin):
          )
  
          # Give mediators a registry
@@ -117,7 +112,7 @@ index d306940c..92815f90 100644
  
          # Initialize logger second
          assert self._logging_plugin is not None
-@@ -174,7 +168,7 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -171,7 +165,7 @@ class StandardControllerPlugin(ControllerPlugin):
          )
  
          # Give mediators a logging plugin
@@ -126,7 +121,7 @@ index d306940c..92815f90 100644
  
          # call init_plugin() on all the other plugins
          for i, plugin in enumerate(self._plugins):
-@@ -188,33 +182,23 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -185,13 +179,7 @@ class StandardControllerPlugin(ControllerPlugin):
              )
  
          # Give the mediators other needed plugins
@@ -139,38 +134,12 @@ index d306940c..92815f90 100644
 -        )
 +        BuscatMediator._transport_plugins.extend(self._transport_plugins)
  
--        # Extract controller-specific config
--        temp_mediator = StandardMediator(self.identifier, ControllerPlugin)
--        config = config_from_registry(
--            ControllerConfig, temp_mediator, ControllerConfig.group
--        )
-+        # Set the mediators' output transport
-+        temp_mediator = BuscatMediator(self.identifier, ControllerPlugin)
-+        config = config_from_registry(BuscatConfig, temp_mediator, BuscatConfig.group)
-         if config is None:
-             self._log(
-                 LoggingLevel.ERROR,
--                'Could not extract ControllerConfig from group "controller". Cannot initialize controller plugin.',
-+                'Could not extract BuscatConfig from group "buscat". Cannot initialize Buscat controller plugin.',
-             )
-             return
-+        BuscatMediator._output_transports.extend(config.output_transports or ())
-+        BuscatMediator._output_channel_prefix = config.output_channel_prefix
+         self._extract_config()
  
-         with temp_mediator.registry.batch_start('controller/flags') as kvs:
-             kvs.request_notify('ready_to_shutdown', self._ready_to_shutdown_callback)
- 
--        StandardMediator._buffer_time_nsec = int(config.buffer_length_sec * 1e9)
--        if config.publish_interval is not None:
--            StandardMediator._publish_interval_ns = int(config.publish_interval * 1e9)
--
-         self._auto_shutdown = config.auto_shutdown
- 
-         # Pass off to main control loop
-@@ -225,19 +209,12 @@ class StandardControllerPlugin(ControllerPlugin):
-         except KeyboardInterrupt:
+@@ -204,19 +192,12 @@ class StandardControllerPlugin(ControllerPlugin):
              self._log(LoggingLevel.INFO, 'Keyboard Interrupt Detected.')
-         self.shutdown_plugin()
+         finally:
+             self.shutdown_plugin()
 -        if StandardMediator._exit_event.exit_code == ExitCode.ERROR:
 +        if BuscatMediator._exit_event.exit_code == ExitCode.ERROR:
              sys.exit(1)
@@ -189,7 +158,7 @@ index d306940c..92815f90 100644
          """
          Utility function to ensure ``plugins`` contains enough plugins to run
          Cobra. Then assigns and dispatches them to the relevant fields on the
-@@ -245,34 +222,21 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -224,61 +205,45 @@ class StandardControllerPlugin(ControllerPlugin):
          not as expected.
          """
          sorted_plugins: SortedPlugins = sort_plugins_dataclass(plugins)
@@ -223,8 +192,42 @@ index d306940c..92815f90 100644
 -            plugins_for_orchestration,
          )
  
+     def _create_mediators(self) -> list[Mediator]:
+         return [
+-            StandardMediator(p.identifier, find_base_plugin_type(p))
++            BuscatMediator(p.identifier, find_base_plugin_type(p))
+             for p in self._plugins
+         ]
+ 
+     def _extract_config(self) -> None:
+-        temp_mediator = StandardMediator(self.identifier, ControllerPlugin)
+-        config = config_from_registry(
+-            ControllerConfig, temp_mediator, ControllerConfig.group
+-        )
++        # Set the mediators' output transport
++        temp_mediator = BuscatMediator(self.identifier, ControllerPlugin)
++        config = config_from_registry(BuscatConfig, temp_mediator, BuscatConfig.group)
+         if config is None:
+             self._log(
+                 LoggingLevel.ERROR,
+-                'Could not extract ControllerConfig from group "controller". Cannot initialize controller plugin.',
++                'Could not extract BuscatConfig from group "buscat". Cannot initialize Buscat controller plugin.',
+             )
+             return
++        BuscatMediator._output_transports.extend(config.output_transports or ())
++        BuscatMediator._output_channel_prefix = config.output_channel_prefix
+ 
+         with temp_mediator.registry.batch_start('controller/flags') as kvs:
+             kvs.request_notify('ready_to_shutdown', self._ready_to_shutdown_callback)
+ 
+-        StandardMediator._buffer_time_nsec = int(config.buffer_length_sec * 1e9)
+-        if config.publish_interval is not None:
+-            StandardMediator._publish_interval_ns = int(config.publish_interval * 1e9)
+-
+         self._auto_shutdown = config.auto_shutdown
+ 
      def _ready_to_shutdown_callback(
-@@ -280,7 +244,7 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -286,7 +251,7 @@ class StandardControllerPlugin(ControllerPlugin):
      ) -> None:
          if 'ready_to_shutdown' in modified_keys and kvs['ready_to_shutdown']:
              if self._auto_shutdown:
@@ -233,7 +236,7 @@ index d306940c..92815f90 100644
              else:
                  self._log(
                      LoggingLevel.INFO,
-@@ -317,4 +281,4 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -323,4 +288,4 @@ class StandardControllerPlugin(ControllerPlugin):
              ui_needing_main_thrd[0].run_main_thread()
  
          else:  # wait for ctrl + c or exit event to exit

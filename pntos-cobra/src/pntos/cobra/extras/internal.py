@@ -1,10 +1,10 @@
+from .plugins.controller.AdvancedMediator import (
+    AdvancedMediator as AdvancedMediator,
+)
 from .plugins.inertial.inertial import Inertial as Inertial
 from .plugins.inertial.plugin import ExtrasInertial as ExtrasInertial
 from .plugins.preprocessor.FaultSimPreprocessor import (
     FaultSimPreprocessor as FaultSimPreprocessor,
-)
-from .plugins.preprocessor.PreprocessorManager import (
-    PreprocessorManager as PreprocessorManager,
 )
 from .plugins.preprocessor.TimeStandardPreprocessor import (
     TimeStandardPreprocessor as TimeStandardPreprocessor,

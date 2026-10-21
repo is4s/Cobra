@@ -16,7 +16,7 @@ from pntos.cobra.config import (
     BaseConfig,
     PreprocessorConfig,
 )
-from pntos.cobra.extras.internal import PreprocessorManager
+from pntos.cobra.extras.utils import PreprocessorManager
 from pntos.cobra.internal import StandardMediator
 from typing_extensions import override
 

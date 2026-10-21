@@ -83,6 +83,10 @@ check_sync $orig_dir"/util/app_pos_ins_leverarm.patch"
 check_sync $orig_dir"/util/app_pos_ins_bodyvel.patch"
 # Apply app pseudovel patch
 check_sync $orig_dir"/util/app_pos_ins_zerovel2d.patch"
+# Apply app python inertial patch
+check_sync $orig_dir"/util/app_pos_ins_python_inertial.patch"
+# Apply app advanced controller patch
+check_sync $orig_dir"/util/app_pos_ins_advanced_controller.patch"
 # Apply app vsb patch
 check_sync $orig_dir"/util/app_pos_ins_vsb.patch"
 # Apply app outage patch
