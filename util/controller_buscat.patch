@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra/src/pntos/cobra/standard_plugins//controller/StandardControllerPlugin.py b/pntos-cobra/src/pntos/cobra/advanced_plugins//buscat/BuscatControllerPlugin.py
-index 3c7d404fa..ec4ca8c8f 100644
+index d306940c..92815f90 100644
 --- a/pntos-cobra/src/pntos/cobra/standard_plugins//controller/StandardControllerPlugin.py
 +++ b/pntos-cobra/src/pntos/cobra/advanced_plugins//buscat/BuscatControllerPlugin.py
 @@ -7,15 +7,14 @@ from pntos.api import (
@@ -82,7 +82,7 @@ index 3c7d404fa..ec4ca8c8f 100644
  
          Args:
              identifier (str): The plugin identifier passed to the
-@@ -116,22 +117,16 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -118,22 +119,16 @@ class StandardControllerPlugin(ControllerPlugin):
              self._registry_plugin,
              self._logging_plugin,
              self._transport_plugins,
@@ -107,7 +107,7 @@ index 3c7d404fa..ec4ca8c8f 100644
              for p in self._plugins
          ]
  
-@@ -158,8 +153,7 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -160,8 +155,7 @@ class StandardControllerPlugin(ControllerPlugin):
          )
  
          # Give mediators a registry
@@ -117,7 +117,7 @@ index 3c7d404fa..ec4ca8c8f 100644
  
          # Initialize logger second
          assert self._logging_plugin is not None
-@@ -172,7 +166,7 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -174,7 +168,7 @@ class StandardControllerPlugin(ControllerPlugin):
          )
  
          # Give mediators a logging plugin
@@ -126,7 +126,7 @@ index 3c7d404fa..ec4ca8c8f 100644
  
          # call init_plugin() on all the other plugins
          for i, plugin in enumerate(self._plugins):
-@@ -186,33 +180,23 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -188,33 +182,23 @@ class StandardControllerPlugin(ControllerPlugin):
              )
  
          # Give the mediators other needed plugins
@@ -167,7 +167,7 @@ index 3c7d404fa..ec4ca8c8f 100644
          self._auto_shutdown = config.auto_shutdown
  
          # Pass off to main control loop
-@@ -223,19 +207,12 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -225,19 +209,12 @@ class StandardControllerPlugin(ControllerPlugin):
          except KeyboardInterrupt:
              self._log(LoggingLevel.INFO, 'Keyboard Interrupt Detected.')
          self.shutdown_plugin()
@@ -189,7 +189,7 @@ index 3c7d404fa..ec4ca8c8f 100644
          """
          Utility function to ensure ``plugins`` contains enough plugins to run
          Cobra. Then assigns and dispatches them to the relevant fields on the
-@@ -243,34 +220,21 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -245,34 +222,21 @@ class StandardControllerPlugin(ControllerPlugin):
          not as expected.
          """
          sorted_plugins: SortedPlugins = sort_plugins_dataclass(plugins)
@@ -224,7 +224,7 @@ index 3c7d404fa..ec4ca8c8f 100644
          )
  
      def _ready_to_shutdown_callback(
-@@ -278,7 +242,7 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -280,7 +244,7 @@ class StandardControllerPlugin(ControllerPlugin):
      ) -> None:
          if 'ready_to_shutdown' in modified_keys and kvs['ready_to_shutdown']:
              if self._auto_shutdown:
@@ -233,7 +233,7 @@ index 3c7d404fa..ec4ca8c8f 100644
              else:
                  self._log(
                      LoggingLevel.INFO,
-@@ -315,4 +279,4 @@ class StandardControllerPlugin(ControllerPlugin):
+@@ -317,4 +281,4 @@ class StandardControllerPlugin(ControllerPlugin):
              ui_needing_main_thrd[0].run_main_thread()
  
          else:  # wait for ctrl + c or exit event to exit

@@ -88,6 +88,8 @@ class StandardControllerPlugin(ControllerPlugin):
     @override
     def shutdown_plugin(self) -> None:
         self._log(LoggingLevel.INFO, 'Shutting down all plugins...')
+        for transport in self._transport_plugins:
+            transport.stop_listening()
 
         for plugin in self._plugins:
             # Don't shut down registry and logging plugins before the others
