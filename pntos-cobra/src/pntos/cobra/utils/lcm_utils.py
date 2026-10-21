@@ -5,7 +5,7 @@ from site import getsitepackages
 from subprocess import PIPE, Popen
 
 import aspn23
-from aspn23_lcm import (
+from aspn23_lcm_conversions import (
     AspnMsg as Aspn23Msg,
     LcmMsg as Aspn23LcmMsg,
     from_lcm_map as marshaler_from_aspn23_lcm,

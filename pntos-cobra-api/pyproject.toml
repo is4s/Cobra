@@ -20,7 +20,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
-    "aspn23==0.1.0",
+    "aspn23>=1.0.0,<2.0.0",
     "numpy",
     "typing-extensions>=4.14.1",
 ]

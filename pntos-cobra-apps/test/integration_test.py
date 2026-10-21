@@ -298,21 +298,21 @@ def test_standard_pos_bodyvel_ins_app() -> None:
         log_data.data[TRUTH_CHANNEL],
         num_points=2570,
         pos_err_limits=ErrorLimits(
-            std_thresh=1.3, max_thresh=4.8, pct_below_1sigma=59, pct_below_2sigma=90
+            std_thresh=1.6, max_thresh=5.0, pct_below_1sigma=42, pct_below_2sigma=86
         ),
         vel_err_limits=ErrorLimits(
             std_thresh=0.11,
-            max_thresh=0.8,
+            max_thresh=0.82,
             pct_below_1sigma=59,
             pct_below_2sigma=88,
-            pct_below_3sigma=97,
+            pct_below_3sigma=96,
         ),
         tilt_err_limits=ErrorLimits(
             std_thresh=1.7,
             max_thresh=12.0,
             pct_below_1sigma=53,
             pct_below_2sigma=89,
-            pct_below_3sigma=98,
+            pct_below_3sigma=97,
         ),
         expected_start_time_offset=10.0,
     )

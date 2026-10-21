@@ -15,15 +15,19 @@ alabaster==1.0.0
     # via sphinx
 annotated-types==0.7.0
     # via pydantic
-aspn23==0.1.0
+aspn23==1.0.0
     # via
+    #   aspn23-lcm-conversions
     #   navanalysis-lcm
     #   pntos-cobra
     #   pntos-cobra-api
-aspn23-lcm==0.1.0
+aspn23-lcm==2.0.1
     # via
+    #   aspn23-lcm-conversions
     #   navanalysis-lcm
     #   pntos-cobra
+aspn23-lcm-conversions==2.0.0
+    # via pntos-cobra
 aspn23-xtensor==1.0.1
     # via navtk
 asttokens==3.0.0
@@ -113,7 +117,6 @@ kiwisolver==1.4.8
     # via matplotlib
 lcm==1.5.3
     # via
-    #   aspn23-lcm
     #   navanalysis-lcm
     #   pntos-cobra
 libclang==18.1.1
@@ -160,6 +163,7 @@ navtk==2.1.0.post8.dev0
 numpy==1.26.4 ; sys_platform != 'win32'
     # via
     #   aspn23
+    #   aspn23-lcm-conversions
     #   aspn23-xtensor
     #   contourpy
     #   h5py
@@ -173,6 +177,7 @@ numpy==1.26.4 ; sys_platform != 'win32'
 numpy==2.2.6 ; python_full_version < '3.11' and sys_platform == 'win32'
     # via
     #   aspn23
+    #   aspn23-lcm-conversions
     #   aspn23-xtensor
     #   contourpy
     #   h5py
@@ -186,6 +191,7 @@ numpy==2.2.6 ; python_full_version < '3.11' and sys_platform == 'win32'
 numpy==2.4.6 ; python_full_version >= '3.11' and sys_platform == 'win32'
     # via
     #   aspn23
+    #   aspn23-lcm-conversions
     #   aspn23-xtensor
     #   contourpy
     #   h5py
@@ -214,7 +220,7 @@ pluggy==1.6.0
     # via
     #   pytest
     #   pytest-cov
-pntos-cobra-datasets-lcm==0.2.0
+pntos-cobra-datasets-lcm==1.0.0
     # via
     #   cobra
     #   pntos-cobra-apps

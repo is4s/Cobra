@@ -20,8 +20,9 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
-    "aspn23==0.1.0",
-    "aspn23-lcm==0.1.0",
+    "aspn23>=1.0.0,<2.0.0",
+    "aspn23-lcm>=2.0.0,<3.0.0",
+    "aspn23-lcm-conversions>=2.0.0,<3.0.0",
     "flask",
     "flask-socketio",
     "h5py>1",

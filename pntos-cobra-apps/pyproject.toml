@@ -22,7 +22,7 @@ classifiers = [
 dependencies = [
     "pntos-cobra==2.0.0",
     "pntos-cobra-api>=2.0.0,<3.0.0",
-    "pntos-cobra-datasets-lcm>=0.1.0",
+    "pntos-cobra-datasets-lcm>=1.0.0",
 ]
 scripts.cobra_advanced_buscat_app = "pntos.apps.advanced.buscat:main"
 scripts.cobra_advanced_pos_ins_ros_app = "pntos.apps.advanced.pos_ins_ros:main"

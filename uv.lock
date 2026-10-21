@@ -41,7 +41,7 @@ wheels = [
 
 [[package]]
 name = "aspn23"
-version = "0.1.0"
+version = "1.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'win32'" },
@@ -49,18 +49,30 @@ dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' and sys_platform == 'win32'" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d3/5b/e3be529d59f33a8d4065bbb49f397605a0b0c0c5dbea3914a3193a3f6e55/aspn23-0.1.0-py3-none-any.whl", hash = "sha256:b5031337057a187831da72c392c64f8b62cab497e0c265504b949452b0a5dfa4", size = 86127, upload-time = "2026-05-27T20:49:03.497Z" },
+    { url = "https://files.pythonhosted.org/packages/2a/7d/500971426b1da53f3ce1d7a6d56f514321c438f2e063fa7dd37fd312e801/aspn23-1.0.0-py3-none-any.whl", hash = "sha256:690b5c1143ff33f312a41001d8780894b84e0cd08bd853bdfcd49d7f5c5e0669", size = 86562, upload-time = "2026-08-03T18:30:09.968Z" },
 ]
 
 [[package]]
 name = "aspn23-lcm"
-version = "0.1.0"
+version = "2.0.1"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/28/d9/d557b077e368723214e4c10148ec3fb9fa8ab44321abd764de807799d051/aspn23_lcm-2.0.1-py3-none-any.whl", hash = "sha256:c2a98d3cfe77b4d41fb5cf4c91fc472ed0073ced119b69fedcffc1215849f23b", size = 280224, upload-time = "2026-10-28T15:58:57.567Z" },
+]
+
+[[package]]
+name = "aspn23-lcm-conversions"
+version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "lcm" },
+    { name = "aspn23" },
+    { name = "aspn23-lcm" },
+    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'win32'" },
+    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' and sys_platform == 'win32'" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' and sys_platform == 'win32'" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/29/f5/e8a1abf91e6c7d25582ca0d467cc287c1000f8ed61ce81161c93214d85de/aspn23_lcm-0.1.0-py3-none-any.whl", hash = "sha256:ddaef5ce110c077b36b85c5c964d55db967a535a47756a845bdc81b08055a11a", size = 154328, upload-time = "2026-05-27T20:50:21.292Z" },
+    { url = "https://files.pythonhosted.org/packages/50/e8/c95ab40415f0b0969ec2def2822fa914642b0bd57bb543854fd0f482e2e2/aspn23_lcm_conversions-2.0.0-py3-none-any.whl", hash = "sha256:61851759bcb74f7a68ec3f942091f1bdbf1a63c436227166b814c20911d73d61", size = 19106, upload-time = "2026-10-15T17:54:33.399Z" },
 ]
 
 [[package]]
@@ -269,7 +281,7 @@ requires-dist = [
     { name = "pntos-cobra", editable = "pntos-cobra" },
     { name = "pntos-cobra-api", editable = "pntos-cobra-api" },
     { name = "pntos-cobra-apps", editable = "pntos-cobra-apps" },
-    { name = "pntos-cobra-datasets-lcm", specifier = "==0.2.0" },
+    { name = "pntos-cobra-datasets-lcm", specifier = "==1.0.0" },
     { name = "pntos-cobra-datasets-ros", specifier = "==0.1.0" },
     { name = "typing-extensions", specifier = ">=4.14.1" },
 ]
@@ -1629,6 +1641,7 @@ source = { editable = "pntos-cobra" }
 dependencies = [
     { name = "aspn23" },
     { name = "aspn23-lcm" },
+    { name = "aspn23-lcm-conversions" },
     { name = "flask" },
     { name = "flask-socketio" },
     { name = "h5py" },
@@ -1654,8 +1667,9 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "aspn23", specifier = "==0.1.0" },
-    { name = "aspn23-lcm", specifier = "==0.1.0" },
+    { name = "aspn23", specifier = ">=1.0.0,<2.0.0" },
+    { name = "aspn23-lcm", specifier = ">=2.0.0,<3.0.0" },
+    { name = "aspn23-lcm-conversions", specifier = ">=2.0.0,<3.0.0" },
     { name = "flask" },
     { name = "flask-socketio" },
     { name = "h5py", specifier = ">1" },
@@ -1690,7 +1704,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "aspn23", specifier = "==0.1.0" },
+    { name = "aspn23", specifier = ">=1.0.0,<2.0.0" },
     { name = "numpy" },
     { name = "typing-extensions", specifier = ">=4.14.1" },
 ]
@@ -1709,15 +1723,15 @@ dependencies = [
 requires-dist = [
     { name = "pntos-cobra", editable = "pntos-cobra" },
     { name = "pntos-cobra-api", editable = "pntos-cobra-api" },
-    { name = "pntos-cobra-datasets-lcm", specifier = ">=0.1.0" },
+    { name = "pntos-cobra-datasets-lcm", specifier = ">=1.0.0" },
 ]
 
 [[package]]
 name = "pntos-cobra-datasets-lcm"
-version = "0.2.0"
+version = "1.0.0"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e4/2a/a52b1bfd43f91b5d1395f775f3ad04ebfec682c87e4385dd4c516f2e742d/pntos_cobra_datasets_lcm-0.2.0-py2.py3-none-any.whl", hash = "sha256:79d845ea2e19fec2144012cd4f3996953f25dfa3ce3074226fd0a1b3b542fb9f", size = 51931554, upload-time = "2026-10-07T16:06:29.48Z" },
+    { url = "https://files.pythonhosted.org/packages/05/39/4dd720e2e9c582fc92f88dae893d2823cc6f0c149fd7691dfd3bb138d05b/pntos_cobra_datasets_lcm-1.0.0-py2.py3-none-any.whl", hash = "sha256:4e0f5184d660006673c148d5c45a4511ac8ea13f3663b75eb0fd75309e53bed8", size = 51988818, upload-time = "2026-10-19T16:24:37.338Z" },
 ]
 
 [[package]]
