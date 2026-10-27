@@ -45,6 +45,7 @@ dev = [
     "sphinx-design",
     "sphinx-rtd-theme>=3.0.2",
     "ty==0.0.64",
+    "uv==0.13.6",
 ]
 
 [tool.uv]

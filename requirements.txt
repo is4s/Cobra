@@ -280,7 +280,7 @@ scipy==1.15.3 ; python_full_version < '3.11' and sys_platform != 'darwin'
     #   inu
     #   navanalysis-lcm
     #   pntos-cobra
-scipy==1.17.1 ; (python_full_version >= '3.11' and sys_platform != 'win32') or (python_full_version == '3.11.*' and sys_platform == 'win32')
+scipy==1.17.1 ; python_full_version == '3.11.*' or (python_full_version >= '3.12' and sys_platform != 'win32')
     # via
     #   inu
     #   navanalysis-lcm
@@ -369,6 +369,7 @@ uc-micro-py==2.0.0
     # via linkify-it-py
 urllib3==2.5.0
     # via requests
+uv==0.13.6
 wcwidth==0.2.13
     # via prompt-toolkit
 werkzeug==3.1.8
