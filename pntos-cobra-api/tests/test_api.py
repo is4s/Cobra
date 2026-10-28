@@ -240,8 +240,9 @@ class MockOrchestrationPlugin(api.OrchestrationPlugin):
         return
 
     @override
-    def filter_description_list(self) -> None:
-        return None
+    @property
+    def filter_description_list(self) -> list[str]:
+        return []
 
     @override
     def process_pntos_message(self, message, sequenced) -> None:

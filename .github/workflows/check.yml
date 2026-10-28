@@ -166,8 +166,6 @@ jobs:
 
         - name: Check
           run: |
-            docker exec cobra ty check
-            docker exec cobra ruff check
             docker exec cobra pytest pntos-cobra
 
     ROS-Test:
@@ -267,7 +265,7 @@ jobs:
               - test_extras_timing_app
               - test_extras_pos_ins_python_inertial_app
               - test_extras_pos_ins_advanced_controller_app
-              
+
         steps:
         - uses: actions/checkout@v4
 

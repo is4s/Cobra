@@ -213,7 +213,7 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
         # Add MP and FOGM/ClockError SB to fusion engine for each input
         for input_config in config.inputs:
             sb_labels = [config.reference_clock.label]
-            if input_config.sb_config is not None:
+            if input_config.sb_config is not None:  # ty: ignore[redundant-condition-strict]
                 sb_labels.append(input_config.sb_config.label)
                 if input_config.coordinated:
                     block_index = fogm_sb_index

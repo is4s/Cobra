@@ -351,7 +351,7 @@ traitlets==5.14.3
     # via
     #   ipython
     #   matplotlib-inline
-ty==0.0.64
+ty==0.0.92
 typing-extensions==4.14.1
     # via
     #   cobra

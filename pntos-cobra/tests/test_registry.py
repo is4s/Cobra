@@ -459,7 +459,9 @@ class TestRegistry(unittest.TestCase):
         global EXPECTED_LOG_OUTPUT, DUMMY_LOG_OUT, ERROR_DETECTED
         EXPECTED_LOG_OUTPUT = ''
         ERROR_DETECTED = False
-        if self.registry.mediator is None:  # Controller not implemented
+        if (
+            self.registry.mediator is None  # ty: ignore[redundant-condition-strict]
+        ):  # Controller not implemented
             return
 
         kv = self.reg.batch_start(self.test_group)
@@ -473,7 +475,9 @@ class TestRegistry(unittest.TestCase):
         global EXPECTED_LOG_OUTPUT, DUMMY_LOG_OUT, ERROR_DETECTED
         EXPECTED_LOG_OUTPUT = ''
         ERROR_DETECTED = False
-        if self.registry.mediator is None:  # Controller not implemented
+        if (
+            self.registry.mediator is None  # ty: ignore[redundant-condition-strict]
+        ):  # Controller not implemented
             return
 
         with self.reg.batch_start(self.test_group) as kv:

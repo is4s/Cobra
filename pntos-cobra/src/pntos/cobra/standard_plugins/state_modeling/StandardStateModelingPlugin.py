@@ -65,7 +65,7 @@ class StandardStateModelProvider(api.StandardStateModelProvider):
             mediator (Mediator): A :class:(Mediator) instance.
         """
         self._mediator = mediator
-        self.processor_identifiers: list[str] = [
+        self.processor_identifiers: list[str] = [  # ty: ignore[invalid-mutable-override]
             PinsonPositionMPConfig.identifier,
             PinsonVelocityMPConfig.identifier,
             PinsonWithNedFogmPositionMPConfig.identifier,
@@ -76,12 +76,12 @@ class StandardStateModelProvider(api.StandardStateModelProvider):
             PositionMPConfig.identifier,
             Direction3dToPointsMPConfig.identifier,
         ]
-        self.block_identifiers: list[str] = [
+        self.block_identifiers: list[str] = [  # ty: ignore[invalid-mutable-override]
             PinsonStateBlockConfig.identifier,
             FogmStateBlockConfig.identifier,
             ConstantStateBlockConfig.identifier,
         ]
-        self.virtual_block_identifiers: list[str] = [
+        self.virtual_block_identifiers: list[str] = [  # ty: ignore[invalid-mutable-override]
             PinsonErrorToStandardVSBConfig.identifier,
             StateExtractorConfig.identifier,
         ]

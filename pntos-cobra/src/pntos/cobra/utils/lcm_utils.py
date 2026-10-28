@@ -135,7 +135,7 @@ def process_lcm_message(
         # It is possible for conversions to return a list of Measurements to cover the case
         # where ASPN23 dropped support for multiple obs in 1 message
         ts = (
-            aspn_msg[0].time_of_validity.elapsed_nsec / 1e9  # ty:ignore[unresolved-attribute]
+            aspn_msg[0].time_of_validity.elapsed_nsec / 1e9
             if isinstance(aspn_msg, list)
             else aspn_msg.time_of_validity.elapsed_nsec / 1e9
         )
@@ -276,13 +276,13 @@ def run_pntos_with_network_transport(
         logplayer_process = run_lcm_logplayer(input_log)
 
     finally:
-        if logger_process is not None:
+        if logger_process is not None:  # ty: ignore[redundant-condition-strict]
             logger_process.wait()
-        if app_process is not None:
+        if app_process is not None:  # ty: ignore[redundant-condition-strict]
             kill(app_process)
-        if logplayer_process is not None:
+        if logplayer_process is not None:  # ty: ignore[redundant-condition-strict]
             kill(logplayer_process)
-        if relay_process is not None:
+        if relay_process is not None:  # ty: ignore[redundant-condition-strict]
             kill(relay_process)
 
     return app_process.returncode if app_process else -1

@@ -354,7 +354,7 @@ def _nested_config_from_registry(
 
 def _is_equal(v1: RegistryValueTypeUnion, v2: RegistryValueTypeUnion) -> bool:
     if isinstance(v1, np.ndarray) and isinstance(v2, np.ndarray):
-        return np.array_equal(v1, v2)  # ty:ignore[invalid-argument-type]
+        return np.array_equal(v1, v2)
     return v1 == v2
 
 
@@ -372,7 +372,7 @@ def config_to_registry(
 
     Args:
         config (BaseConfig): The config to be stored in the registry.
-        registry (Mediator): A :class:`pntos.api.Registry` instance.
+        registry (Registry): A :class:`pntos.api.Registry` instance.
         log_func (Callable[[LoggingLevel, str], None]): The logging function to use within this method.
     """
 
@@ -579,10 +579,10 @@ def _confirm_types(
 
 def _get_verbose_type(obj: SupportedRegistryTypeUnion) -> type[Any]:
     if isinstance(obj, tuple):
-        inner_types = tuple(_get_verbose_type(item) for item in obj)  # ty:ignore[invalid-argument-type]
+        inner_types = tuple(_get_verbose_type(item) for item in obj)
         return tuple[inner_types]  # ty:ignore[invalid-type-form]
     if isinstance(obj, list):
-        return list[_get_verbose_type(obj[0])]  # ty:ignore[invalid-type-form, invalid-argument-type]
+        return list[_get_verbose_type(obj[0])]  # ty:ignore[invalid-type-form]
     if isinstance(obj, np.ndarray):
         return np.ndarray[np.dtype[obj.dtype]]  # ty:ignore[invalid-type-arguments, invalid-type-form]
     return type(obj)

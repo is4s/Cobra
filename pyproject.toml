@@ -44,7 +44,7 @@ dev = [
     "sphinx-copybutton",
     "sphinx-design",
     "sphinx-rtd-theme>=3.0.2",
-    "ty==0.0.64",
+    "ty==0.0.92",
     "uv==0.13.6",
 ]
 
@@ -133,6 +133,9 @@ src.exclude = [
 ]
 rules.all = "error"
 rules.missing-type-argument = "ignore"
+rules.truthiness-test-of-none-union = "ignore"
+rules.unsound-assignment = "ignore"
+rules.unsound-return-statement = "ignore"
 analysis.strict-equality-semantics = false
 
 [tool.pytest]

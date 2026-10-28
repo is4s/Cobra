@@ -25,8 +25,8 @@ class AdvancedStateModelProvider(StandardStateModelProvider):
     def __init__(self, mediator: Mediator) -> None:
         self.identifier = 'Clock State Model Provider'
         self._mediator = mediator
-        self.processor_identifiers: list[str] = ['time']
-        self.block_identifiers: list[str] = [ClockErrorStateBlockConfig.identifier]
+        self.processor_identifiers: list[str] = ['time']  # ty: ignore[invalid-mutable-override]
+        self.block_identifiers: list[str] = [ClockErrorStateBlockConfig.identifier]  # ty: ignore[invalid-mutable-override]
         self.virtual_block_identifiers = None
 
     @override

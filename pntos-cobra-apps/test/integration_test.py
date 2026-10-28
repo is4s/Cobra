@@ -154,7 +154,7 @@ def test_dummy_app() -> None:
             validate=LoggingLevel.WARN,
         )
     finally:
-        if app_process is not None:
+        if app_process is not None:  # ty: ignore[redundant-condition-strict]
             kill(app_process)
 
 

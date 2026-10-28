@@ -120,7 +120,7 @@ class StandardInertial(StandardInertialMechanization):
                 pva = self.inertial.calc_pva(cpp_time)
             elif (
                 solution_type
-                == InertialSolutionRangeType.INERTIAL_NO_UPDATES_WITHIN_RANGE
+                == InertialSolutionRangeType.INERTIAL_NO_UPDATES_WITHIN_RANGE  # ty: ignore[redundant-condition-strict]
             ):
                 pva = self.inertial.calc_pva_no_reset_since(cpp_time, first_time)
             else:
@@ -172,7 +172,7 @@ class StandardInertial(StandardInertialMechanization):
         time1_cpp = convert_timestamp_to_cpp(time1)
         time2_cpp = convert_timestamp_to_cpp(time2)
         forces_and_rates_cpp = self.inertial.calc_force_and_rate(time1_cpp, time2_cpp)
-        if forces_and_rates_cpp is None:
+        if forces_and_rates_cpp is None:  # ty: ignore[redundant-condition-strict]
             self.mediator.log_message(
                 LoggingLevel.WARN,
                 f'Requested average force and rate spanning time [{time1.elapsed_nsec / 1e9}, {time2.elapsed_nsec / 1e9}], but inertial only spans [{self.request_earliest_time().elapsed_nsec / 1e9}, {self.request_latest_time().elapsed_nsec / 1e9}]',

@@ -77,11 +77,11 @@ def run_pntos_with_ros_transport(
         wait_until_file_stable(actual_output_log)
 
     finally:
-        if app_process is not None:
+        if app_process is not None:  # ty: ignore[redundant-condition-strict]
             kill(app_process)
-        if logger_process is not None:
+        if logger_process is not None:  # ty: ignore[redundant-condition-strict]
             kill(logger_process)
-        if logplayer_process is not None:
+        if logplayer_process is not None:  # ty: ignore[redundant-condition-strict]
             kill(logplayer_process)
 
     return app_process.returncode if app_process else -1

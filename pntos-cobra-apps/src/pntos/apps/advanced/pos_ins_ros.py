@@ -12,7 +12,7 @@ from pntos.api import (
 
 # Import Cobra plugins and config structs
 from pntos.cobra import (
-    Aspn23RosTransportPlugin,
+    Aspn23RosTransportPlugin,  # ty: ignore[possibly-missing-import]
     EkfFusionStrategyPlugin,
     ManualHeadingAlignInitializationPlugin,
     StandardControllerPlugin,

@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/extras/pos_ins_python_inertial.py
-index a7855c767..6a8fc2260 100755
+index a7855c76..dc4ee8a7 100755
 --- a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
 +++ b/pntos-cobra-apps/src/pntos/apps/extras/pos_ins_python_inertial.py
 @@ -19,7 +19,6 @@ from pntos.cobra import (

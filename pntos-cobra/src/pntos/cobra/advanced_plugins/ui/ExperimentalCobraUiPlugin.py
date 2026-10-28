@@ -216,11 +216,11 @@ class ExperimentalCobraUiPlugin(UiPlugin):
     def _route_socket(self) -> None:
         """Set up WebSocket event handlers."""
 
-        @self.socket.on('connect')
+        @self.socket.on('connect')  # ty: ignore[dynamic-function-decorator-return]
         def handle_connect(connection: None) -> None:
             emit('snapshot', self.registry_manager.snapshot().model_dump())
 
-        @self.socket.event
+        @self.socket.event  # ty: ignore[dynamic-function-decorator-return]
         def subscribe(subscription_json: Unpack[Subscription]) -> None:  # ty:ignore[invalid-type-form]
             subscription = Subscription.model_validate(subscription_json)
             self.registry_manager.subscribe(subscription)
@@ -235,18 +235,18 @@ class ExperimentalCobraUiPlugin(UiPlugin):
                     ).model_dump(),
                 )
 
-        @self.socket.event
+        @self.socket.event  # ty: ignore[dynamic-function-decorator-return]
         def unsubscribe(subscription_json: Unpack[Subscription]) -> None:  # ty:ignore[invalid-type-form]
             subscription = Subscription.model_validate(subscription_json)
             self.registry_manager.unsubscribe(subscription)
 
-        @self.socket.event
+        @self.socket.event  # ty: ignore[dynamic-function-decorator-return]
         def write(write_request_dict: Unpack[Write]) -> None:  # ty:ignore[invalid-type-form]
             write_request = Write.model_validate(write_request_dict)
             for write in self.write_buffer.add(write_request):
                 self.registry_manager.write(write)
 
-        @self.socket.event
+        @self.socket.event  # ty: ignore[dynamic-function-decorator-return]
         def snapshot() -> Snapshot:
             return self.registry_manager.snapshot()
 

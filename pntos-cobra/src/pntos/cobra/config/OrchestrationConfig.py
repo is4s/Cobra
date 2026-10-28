@@ -86,7 +86,7 @@ class FogmStateBlockConfig(StateBlockConfig):
 
     label: str
 
-    estimate_with_covariance: EstimateWithCovariance  # not optional on this block
+    estimate_with_covariance: EstimateWithCovariance  # not optional on this block  # ty: ignore[invalid-mutable-override]
 
     aux_channels: tuple[str, ...] | None = field(default=None, init=False)
 

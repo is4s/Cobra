@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/extras/pos_ins_advanced_controller.py
-index a7855c767..baa4ed68a 100755
+index a7855c76..baa4ed68 100755
 --- a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
 +++ b/pntos-cobra-apps/src/pntos/apps/extras/pos_ins_advanced_controller.py
 @@ -1,4 +1,8 @@

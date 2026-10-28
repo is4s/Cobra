@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/advanced/pos_ins_ros.py
-index a7855c76..43d93c82 100755
+index a7855c76..c8ec1a52 100755
 --- a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
 +++ b/pntos-cobra-apps/src/pntos/apps/advanced/pos_ins_ros.py
 @@ -1,7 +1,5 @@
@@ -14,7 +14,7 @@ index a7855c76..43d93c82 100755
  
  # Import Cobra plugins and config structs
  from pntos.cobra import (
-+    Aspn23RosTransportPlugin,
++    Aspn23RosTransportPlugin,  # ty: ignore[possibly-missing-import]
      EkfFusionStrategyPlugin,
 -    LcmLogTransportPlugin,
      ManualHeadingAlignInitializationPlugin,
