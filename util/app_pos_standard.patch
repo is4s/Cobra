@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra-apps/src/pntos/apps/tutorial/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
-index 51831a8a..a7855c76 100755
+index 51831a8a..2b94f698 100755
 --- a/pntos-cobra-apps/src/pntos/apps/tutorial/pos_ins.py
 +++ b/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
 @@ -2,39 +2,46 @@
@@ -59,7 +59,15 @@ index 51831a8a..a7855c76 100755
  )
  from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
  
-@@ -49,80 +56,93 @@ def main() -> None:
+@@ -42,6 +49,7 @@ from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
+ def main() -> None:
+     """Run the pos_ins app."""
+     OUTPUT_LOG = sys.argv[1] if len(sys.argv) > 1 else 'pntos_output.log'
++    LEVER_ARM = (-0.50, 0.38, -0.05)
+ 
+     # Config setup
+     C_imu_to_platform = (
+@@ -49,80 +57,94 @@ def main() -> None:
          (-0.01742059, 0.99983262, -0.00559042),
          (-0.0603517, 0.00452957, 0.9981669),
      )
@@ -144,7 +152,7 @@ index 51831a8a..a7855c76 100755
 +                    label='pos',
 +                    channel='/sensor/ublox-ZED-F9T/position',
 +                    state_block_labels=('pinson15', 'pos_sensor_error'),
-+                    lever_arm=(-0.50, 0.38, -0.05),
++                    lever_arm=LEVER_ARM,
 +                ),
 +            ),
 +            inertial_config=InertialConfig(
@@ -160,6 +168,7 @@ index 51831a8a..a7855c76 100755
 +                imu_model=imu_model,
 +                heading=0.06895795874629593,
 +                heading_sigma=0.02236067977,
++                lever_arm=LEVER_ARM,
 +            ),
 +            preprocessor_configs=(
 +                ImuRotatorConfig(
@@ -223,7 +232,7 @@ index 51831a8a..a7855c76 100755
          ),
      ]
      # End Config
-@@ -130,20 +150,21 @@ def main() -> None:
+@@ -130,20 +152,21 @@ def main() -> None:
      # Instantiate all of our plugins
      controller = StandardControllerPlugin('Cobra Standard Controller Plugin')
      plugins: list[CommonPlugin] = [

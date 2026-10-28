@@ -14,7 +14,12 @@ from pntos.cobra.config import config_from_registry, imu_model_from_config
 from pntos.cobra.config.StaticAlignmentConfig import (
     StaticAlignmentConfig,
 )
-from pntos.cobra.utils import convert_alignment, convert_message, convert_status
+from pntos.cobra.utils import (
+    convert_alignment,
+    convert_message,
+    convert_status,
+    nav_solution_to_platform_origin,
+)
 from typing_extensions import override
 
 
@@ -24,7 +29,9 @@ class StaticAlign(InertialInitializationStrategy):
 
     This initialization strategy can be used to produce an initial PVA to initialize an inertial
     mechanization. It requires position and IMU data, performing gyrocompassing to estimate an
-    initial attitude from the IMU data. It does not estimate initial inertial errors.
+    initial attitude from the IMU data. It does not estimate initial inertial errors. It is also
+    capable of estimating inertial biases and applying a lever arm correction to a single position
+    source.
     """
 
     aligner: StaticAlignment
@@ -45,6 +52,7 @@ class StaticAlign(InertialInitializationStrategy):
             )
             return
         imu_model = imu_model_from_config(config.imu_model)
+        self.lever_arm = config.lever_arm
         self.aligner = StaticAlignment(imu_model, config.static_time)
 
     @override
@@ -66,6 +74,7 @@ class StaticAlign(InertialInitializationStrategy):
     @override
     def request_solution(self) -> InitialInertialSolution:
         unchecked_solution = self.aligner.get_computed_alignment()
+        nav_solution_to_platform_origin(unchecked_solution[1], self.lever_arm)
         unchecked_covariance = self.aligner.get_computed_covariance()
         unchecked_imu_errors = self.aligner.get_imu_errors()
         status = convert_status(self.aligner.check_alignment_status(), self.mediator)

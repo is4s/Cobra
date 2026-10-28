@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/standard/outage_sim.py
-index a7855c76..71148259 100755
+index 2b94f698..403b2448 100755
 --- a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
 +++ b/pntos-cobra-apps/src/pntos/apps/standard/outage_sim.py
 @@ -27,6 +27,8 @@ from pntos.cobra import (
@@ -21,16 +21,19 @@ index a7855c76..71148259 100755
      PinsonWithNedFogmPositionMPConfig,
      StandardOrchestrationConfig,
      TimeAdjusterConfig,
-@@ -47,7 +51,7 @@ from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
+@@ -47,9 +51,9 @@ from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
  
  
  def main() -> None:
 -    """Run the pos_ins app."""
 +    """Run the outage_sim app."""
      OUTPUT_LOG = sys.argv[1] if len(sys.argv) > 1 else 'pntos_output.log'
+-    LEVER_ARM = (-0.50, 0.38, -0.05)
++    POS_LEVER_ARM = (-0.50, 0.38, -0.05)
  
      # Config setup
-@@ -74,6 +78,8 @@ def main() -> None:
+     C_imu_to_platform = (
+@@ -75,6 +79,8 @@ def main() -> None:
              channels_to_process=(
                  '/sensor/vn-100/imu',
                  '/sensor/ublox-ZED-F9T/position',
@@ -39,7 +42,7 @@ index a7855c76..71148259 100755
              ),
          ),
          ControllerConfig(),
-@@ -102,6 +108,20 @@ def main() -> None:
+@@ -103,6 +109,20 @@ def main() -> None:
                          tau=(300.0, 300.0, 200.0),
                      ),
                  ),
@@ -60,10 +63,13 @@ index a7855c76..71148259 100755
              ),
              mp_configs=(
                  PinsonWithNedFogmPositionMPConfig(
-@@ -111,6 +131,19 @@ def main() -> None:
+@@ -110,7 +130,20 @@ def main() -> None:
+                     label='pos',
+                     channel='/sensor/ublox-ZED-F9T/position',
                      state_block_labels=('pinson15', 'pos_sensor_error'),
-                     lever_arm=(-0.50, 0.38, -0.05),
-                 ),
+-                    lever_arm=LEVER_ARM,
++                    lever_arm=POS_LEVER_ARM,
++                ),
 +                AltitudeMPConfig(
 +                    group='config/alt_measurement_processor',
 +                    label='alt',
@@ -76,11 +82,19 @@ index a7855c76..71148259 100755
 +                    label='vel',
 +                    channel='/sensor/ublox-ZED-F9T/velocity',
 +                    state_block_labels=('pinson15',),
-+                ),
+                 ),
              ),
              inertial_config=InertialConfig(
-                 group='config/inertial',
-@@ -139,10 +172,25 @@ def main() -> None:
+@@ -126,7 +159,7 @@ def main() -> None:
+                 imu_model=imu_model,
+                 heading=0.06895795874629593,
+                 heading_sigma=0.02236067977,
+-                lever_arm=LEVER_ARM,
++                lever_arm=POS_LEVER_ARM,
+             ),
+             preprocessor_configs=(
+                 ImuRotatorConfig(
+@@ -141,10 +174,25 @@ def main() -> None:
                  ),
                  TimeBiasConfig(
                      group='config/time_bias',

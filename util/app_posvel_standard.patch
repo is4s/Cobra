@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra-apps/src/pntos/apps/standard/pos_vel_ins.py b/pntos-cobra-apps/src/pntos/apps/standard/posvel_ins.py
-index 1518bb40..fab4a584 100755
+index c3c257a1..c788955c 100755
 --- a/pntos-cobra-apps/src/pntos/apps/standard/pos_vel_ins.py
 +++ b/pntos-cobra-apps/src/pntos/apps/standard/posvel_ins.py
 @@ -1,11 +1,13 @@
@@ -37,9 +37,9 @@ index 1518bb40..fab4a584 100755
 -    """Run the pos_vel_ins app."""
 +    """Run the posvel_ins app."""
      OUTPUT_LOG = sys.argv[1] if len(sys.argv) > 1 else 'pntos_output.log'
+     LEVER_ARM = (-0.50, 0.38, -0.05)
  
-     # Config setup
-@@ -82,7 +83,7 @@ def main() -> None:
+@@ -83,7 +84,7 @@ def main() -> None:
              channels_to_process=(
                  '/sensor/vn-100/imu',
                  '/sensor/ublox-ZED-F9T/position',
@@ -48,7 +48,7 @@ index 1518bb40..fab4a584 100755
              ),
          ),
          ControllerConfig(),
-@@ -113,19 +114,13 @@ def main() -> None:
+@@ -114,19 +115,13 @@ def main() -> None:
                  ),
              ),
              mp_configs=(
@@ -61,7 +61,7 @@ index 1518bb40..fab4a584 100755
 +                    label='posvel',
 +                    channel='/sensor/ublox-ZED-F9T/pva',
                      state_block_labels=('pinson15',),
-                     lever_arm=(-0.50, 0.38, -0.05),
+                     lever_arm=LEVER_ARM,
                  ),
 -                PinsonVelocityMPConfig(
 -                    group='config/vel_measurement_processor',
@@ -72,7 +72,7 @@ index 1518bb40..fab4a584 100755
              ),
              inertial_config=InertialConfig(
                  group='config/inertial',
-@@ -154,10 +149,7 @@ def main() -> None:
+@@ -156,10 +151,7 @@ def main() -> None:
                  ),
                  TimeBiasConfig(
                      group='config/time_bias',

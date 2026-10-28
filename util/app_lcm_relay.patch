@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/standard/lcm_relay.py
-index a7855c76..3d56a14c 100755
+index 2b94f698..7849323e 100755
 --- a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
 +++ b/pntos-cobra-apps/src/pntos/apps/standard/lcm_relay.py
 @@ -1,7 +1,5 @@
@@ -28,7 +28,7 @@ index a7855c76..3d56a14c 100755
      ManualHeadingAlignmentConfig,
      PinsonStateBlockConfig,
      PinsonWithNedFogmPositionMPConfig,
-@@ -43,13 +41,10 @@ from pntos.cobra.config import (
+@@ -43,14 +41,11 @@ from pntos.cobra.config import (
      TimeAdjusterConfig,
      TimeBiasConfig,
  )
@@ -38,12 +38,13 @@ index a7855c76..3d56a14c 100755
  def main() -> None:
 -    """Run the pos_ins app."""
 -    OUTPUT_LOG = sys.argv[1] if len(sys.argv) > 1 else 'pntos_output.log'
--
 +    """Run the lcm_relay app."""
+     LEVER_ARM = (-0.50, 0.38, -0.05)
+-
      # Config setup
      C_imu_to_platform = (
          (0.99802515, 0.01772605, 0.06026269),
-@@ -68,14 +63,7 @@ def main() -> None:
+@@ -69,14 +64,7 @@ def main() -> None:
          gyro_bias_initial_sigma=(0.003, 0.003, 0.003),
      )
      my_config: list[BaseConfig] = [
@@ -59,7 +60,7 @@ index a7855c76..3d56a14c 100755
          ControllerConfig(),
          FusionEngineConfig(),
          StandardOrchestrationConfig(
-@@ -150,7 +138,7 @@ def main() -> None:
+@@ -152,7 +140,7 @@ def main() -> None:
      # Instantiate all of our plugins
      controller = StandardControllerPlugin('Cobra Standard Controller Plugin')
      plugins: list[CommonPlugin] = [

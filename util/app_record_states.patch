@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/standard/pos_ins_record_states.py
-index a7855c76..55ea95d9 100755
+index 2b94f698..9714f43b 100755
 --- a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
 +++ b/pntos-cobra-apps/src/pntos/apps/standard/pos_ins_record_states.py
 @@ -1,5 +1,18 @@
@@ -44,9 +44,9 @@ index a7855c76..55ea95d9 100755
 -    """Run the pos_ins app."""
 +    """Run the pos_ins_record_states app."""
      OUTPUT_LOG = sys.argv[1] if len(sys.argv) > 1 else 'pntos_output.log'
+     LEVER_ARM = (-0.50, 0.38, -0.05)
  
-     # Config setup
-@@ -77,7 +92,9 @@ def main() -> None:
+@@ -78,7 +93,9 @@ def main() -> None:
              ),
          ),
          ControllerConfig(),
@@ -57,7 +57,7 @@ index a7855c76..55ea95d9 100755
          StandardOrchestrationConfig(
              best_sol_channel='/solution/pntos/pva',
              imu_sol_channel='/solution/pntos-imu/pva',
-@@ -119,6 +136,9 @@ def main() -> None:
+@@ -120,6 +137,9 @@ def main() -> None:
                  C_imu_to_platform=C_imu_to_platform,
                  inertial_buffer_length=10.0,
              ),
@@ -67,7 +67,7 @@ index a7855c76..55ea95d9 100755
              alignment_config=ManualHeadingAlignmentConfig(
                  group='config/default/alignment',
                  static_time=10.0,
-@@ -165,6 +185,7 @@ def main() -> None:
+@@ -167,6 +187,7 @@ def main() -> None:
          StandardRegistryPlugin('Cobra Standard Registry Plugin', config=my_config),
          StandardPreprocessorPlugin('Cobra Standard Preprocessor Plugin'),
          StandardOrchestrationPlugin('Cobra Standard Orchestration Plugin'),

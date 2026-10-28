@@ -49,6 +49,7 @@ from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
 def main() -> None:
     """Run the pos_ins_leverarm app."""
     OUTPUT_LOG = sys.argv[1] if len(sys.argv) > 1 else 'pntos_output.log'
+    LEVER_ARM = (-8.50, 8.38, -8.05)
 
     # Config setup
     C_imu_to_platform = (
@@ -128,7 +129,7 @@ def main() -> None:
                         'pos_sensor_lever_arm',
                     ),
                     # Initial lever arm incorrect to demonstrate estimation
-                    lever_arm=(-8.50, 8.38, -8.05),
+                    lever_arm=LEVER_ARM,
                 ),
             ),
             inertial_config=InertialConfig(
@@ -144,6 +145,7 @@ def main() -> None:
                 imu_model=imu_model,
                 heading=0.06895795874629593,
                 heading_sigma=0.02236067977,
+                lever_arm=LEVER_ARM,
             ),
             preprocessor_configs=(
                 ImuRotatorConfig(

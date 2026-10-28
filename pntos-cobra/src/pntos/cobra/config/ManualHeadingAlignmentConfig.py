@@ -34,3 +34,9 @@ class ManualHeadingAlignmentConfig(BaseConfig):
     """
 
     group: str
+
+    lever_arm: tuple[float, float, float] | None = None
+    """
+    The 3-D vector from the platform frame to the sensor frame, in the platform frame (m).
+    Applied as a static correction to the solution provided by the alignment algorithm.
+    """

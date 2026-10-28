@@ -29,6 +29,9 @@ from .hdf5 import (
     load_from_hdf5_file as load_from_hdf5_file,
     save_to_hdf5_file as save_to_hdf5_file,
 )
+from .initialization import (
+    nav_solution_to_platform_origin as nav_solution_to_platform_origin,
+)
 from .interpolate import linear_interp_pva as linear_interp_pva
 from .lcm_utils import (
     decode_aspn_lcm_msg as decode_aspn_lcm_msg,

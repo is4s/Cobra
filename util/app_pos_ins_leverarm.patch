@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/standard/pos_ins_leverarm.py
-index a7855c76..ae28268c 100755
+index 2b94f698..4dd13dac 100755
 --- a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
 +++ b/pntos-cobra-apps/src/pntos/apps/standard/pos_ins_leverarm.py
 @@ -38,7 +38,7 @@ from pntos.cobra.config import (
@@ -11,16 +11,19 @@ index a7855c76..ae28268c 100755
      StandardOrchestrationConfig,
      TimeAdjusterConfig,
      TimeBiasConfig,
-@@ -47,7 +47,7 @@ from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
+@@ -47,9 +47,9 @@ from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
  
  
  def main() -> None:
 -    """Run the pos_ins app."""
 +    """Run the pos_ins_leverarm app."""
      OUTPUT_LOG = sys.argv[1] if len(sys.argv) > 1 else 'pntos_output.log'
+-    LEVER_ARM = (-0.50, 0.38, -0.05)
++    LEVER_ARM = (-8.50, 8.38, -8.05)
  
      # Config setup
-@@ -102,14 +102,33 @@ def main() -> None:
+     C_imu_to_platform = (
+@@ -103,13 +103,32 @@ def main() -> None:
                          tau=(300.0, 300.0, 200.0),
                      ),
                  ),
@@ -46,14 +49,12 @@ index a7855c76..ae28268c 100755
                      label='pos',
                      channel='/sensor/ublox-ZED-F9T/position',
 -                    state_block_labels=('pinson15', 'pos_sensor_error'),
--                    lever_arm=(-0.50, 0.38, -0.05),
 +                    state_block_labels=(
 +                        'pinson15',
 +                        'pos_sensor_error',
 +                        'pos_sensor_lever_arm',
 +                    ),
 +                    # Initial lever arm incorrect to demonstrate estimation
-+                    lever_arm=(-8.50, 8.38, -8.05),
+                     lever_arm=LEVER_ARM,
                  ),
              ),
-             inertial_config=InertialConfig(

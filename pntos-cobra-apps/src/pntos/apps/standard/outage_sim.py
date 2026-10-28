@@ -53,6 +53,7 @@ from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
 def main() -> None:
     """Run the outage_sim app."""
     OUTPUT_LOG = sys.argv[1] if len(sys.argv) > 1 else 'pntos_output.log'
+    POS_LEVER_ARM = (-0.50, 0.38, -0.05)
 
     # Config setup
     C_imu_to_platform = (
@@ -129,7 +130,7 @@ def main() -> None:
                     label='pos',
                     channel='/sensor/ublox-ZED-F9T/position',
                     state_block_labels=('pinson15', 'pos_sensor_error'),
-                    lever_arm=(-0.50, 0.38, -0.05),
+                    lever_arm=POS_LEVER_ARM,
                 ),
                 AltitudeMPConfig(
                     group='config/alt_measurement_processor',
@@ -158,6 +159,7 @@ def main() -> None:
                 imu_model=imu_model,
                 heading=0.06895795874629593,
                 heading_sigma=0.02236067977,
+                lever_arm=POS_LEVER_ARM,
             ),
             preprocessor_configs=(
                 ImuRotatorConfig(

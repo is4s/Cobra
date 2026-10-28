@@ -279,9 +279,15 @@ def test_standard_pos_ins_leverarm_app() -> None:
         log_data.data[SOLUTION_CHANNEL],
         log_data.data[TRUTH_CHANNEL],
         num_points=2570,
-        pos_err_limits=ErrorLimits(std_thresh=1.4, max_thresh=4.0, pct_below_1sigma=65),
-        vel_err_limits=ErrorLimits(std_thresh=0.1, max_thresh=0.7),
-        tilt_err_limits=ErrorLimits(std_thresh=0.7, max_thresh=2.3),
+        pos_err_limits=ErrorLimits(
+            std_thresh=2.6,
+            max_thresh=10.0,
+            pct_below_1sigma=42,
+            pct_below_2sigma=86.0,
+            pct_below_3sigma=90.0,
+        ),
+        vel_err_limits=ErrorLimits(std_thresh=0.1, max_thresh=0.87),
+        tilt_err_limits=ErrorLimits(std_thresh=0.87, max_thresh=9.5),
         expected_start_time_offset=10.0,
     )
 
@@ -302,7 +308,7 @@ def test_standard_pos_bodyvel_ins_app() -> None:
         ),
         vel_err_limits=ErrorLimits(
             std_thresh=0.11,
-            max_thresh=0.82,
+            max_thresh=0.83,
             pct_below_1sigma=59,
             pct_below_2sigma=88,
             pct_below_3sigma=96,
@@ -311,7 +317,7 @@ def test_standard_pos_bodyvel_ins_app() -> None:
             std_thresh=1.7,
             max_thresh=12.0,
             pct_below_1sigma=53,
-            pct_below_2sigma=89,
+            pct_below_2sigma=88,
             pct_below_3sigma=97,
         ),
         expected_start_time_offset=10.0,
