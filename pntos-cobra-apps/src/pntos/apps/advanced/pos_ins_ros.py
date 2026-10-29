@@ -41,6 +41,9 @@ from pntos.cobra.config import (
     TimeBiasConfig,
 )
 
+EXPECTED_DT: float = 0.01
+"""The expected delta-time between inertial messages, in seconds."""
+
 
 def main() -> None:
     """Run the pos_ins_ros app."""
@@ -101,7 +104,7 @@ def main() -> None:
             ),
             inertial_config=InertialConfig(
                 group='config/inertial',
-                expected_dt=0.01,
+                expected_dt=EXPECTED_DT,
                 channels=('/sensor/vn_100/imu',),
                 C_imu_to_platform=C_imu_to_platform,
                 inertial_buffer_length=10.0,
@@ -123,7 +126,7 @@ def main() -> None:
                 TimeAdjusterConfig(
                     group='config/time_adjuster',
                     channels=('/sensor/vn_100/imu',),
-                    expected_dt_nsec=int(0.01 * 1e9),
+                    expected_dt_nsec=int(EXPECTED_DT * 1e9),
                 ),
                 TimeBiasConfig(
                     group='config/time_bias',

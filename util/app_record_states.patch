@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/standard/pos_ins_record_states.py
-index 2b94f698..9714f43b 100755
+index 2a7a2beb..4bd34eec 100755
 --- a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
 +++ b/pntos-cobra-apps/src/pntos/apps/standard/pos_ins_record_states.py
 @@ -1,5 +1,18 @@
@@ -37,7 +37,7 @@ index 2b94f698..9714f43b 100755
      FogmConfig,
      FogmStateBlockConfig,
      FusionEngineConfig,
-@@ -47,7 +62,7 @@ from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
+@@ -50,7 +65,7 @@ EXPECTED_DT: float = 0.01
  
  
  def main() -> None:
@@ -46,7 +46,7 @@ index 2b94f698..9714f43b 100755
      OUTPUT_LOG = sys.argv[1] if len(sys.argv) > 1 else 'pntos_output.log'
      LEVER_ARM = (-0.50, 0.38, -0.05)
  
-@@ -78,7 +93,9 @@ def main() -> None:
+@@ -81,7 +96,9 @@ def main() -> None:
              ),
          ),
          ControllerConfig(),
@@ -57,7 +57,7 @@ index 2b94f698..9714f43b 100755
          StandardOrchestrationConfig(
              best_sol_channel='/solution/pntos/pva',
              imu_sol_channel='/solution/pntos-imu/pva',
-@@ -120,6 +137,9 @@ def main() -> None:
+@@ -123,6 +140,9 @@ def main() -> None:
                  C_imu_to_platform=C_imu_to_platform,
                  inertial_buffer_length=10.0,
              ),
@@ -67,7 +67,7 @@ index 2b94f698..9714f43b 100755
              alignment_config=ManualHeadingAlignmentConfig(
                  group='config/default/alignment',
                  static_time=10.0,
-@@ -167,6 +187,7 @@ def main() -> None:
+@@ -170,6 +190,7 @@ def main() -> None:
          StandardRegistryPlugin('Cobra Standard Registry Plugin', config=my_config),
          StandardPreprocessorPlugin('Cobra Standard Preprocessor Plugin'),
          StandardOrchestrationPlugin('Cobra Standard Orchestration Plugin'),

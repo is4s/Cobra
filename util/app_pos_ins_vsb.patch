@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/standard/pos_ins_vsb.py
-index 2b94f698..ca38370c 100755
+index 2a7a2beb..f815f759 100755
 --- a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
 +++ b/pntos-cobra-apps/src/pntos/apps/standard/pos_ins_vsb.py
 @@ -37,8 +37,9 @@ from pntos.cobra.config import (
@@ -13,7 +13,7 @@ index 2b94f698..ca38370c 100755
      StandardOrchestrationConfig,
      TimeAdjusterConfig,
      TimeBiasConfig,
-@@ -47,7 +48,7 @@ from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
+@@ -50,7 +51,7 @@ EXPECTED_DT: float = 0.01
  
  
  def main() -> None:
@@ -22,7 +22,7 @@ index 2b94f698..ca38370c 100755
      OUTPUT_LOG = sys.argv[1] if len(sys.argv) > 1 else 'pntos_output.log'
      LEVER_ARM = (-0.50, 0.38, -0.05)
  
-@@ -95,24 +96,33 @@ def main() -> None:
+@@ -98,24 +99,33 @@ def main() -> None:
                      estimate_with_covariance=EstimateWithCovariance(
                          type=EstimateWithCovarianceType.EWC_GENERIC,
                          estimate=np.zeros((3,)),
@@ -60,4 +60,4 @@ index 2b94f698..ca38370c 100755
 +            ),
              inertial_config=InertialConfig(
                  group='config/inertial',
-                 expected_dt=0.01,
+                 expected_dt=EXPECTED_DT,

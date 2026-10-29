@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra-apps/src/pntos/apps/tutorial/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
-index 51831a8a..2b94f698 100755
+index f1535ab4..2a7a2beb 100755
 --- a/pntos-cobra-apps/src/pntos/apps/tutorial/pos_ins.py
 +++ b/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
 @@ -2,39 +2,46 @@
@@ -59,7 +59,7 @@ index 51831a8a..2b94f698 100755
  )
  from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
  
-@@ -42,6 +49,7 @@ from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
+@@ -45,6 +52,7 @@ EXPECTED_DT: float = 0.01
  def main() -> None:
      """Run the pos_ins app."""
      OUTPUT_LOG = sys.argv[1] if len(sys.argv) > 1 else 'pntos_output.log'
@@ -67,7 +67,7 @@ index 51831a8a..2b94f698 100755
  
      # Config setup
      C_imu_to_platform = (
-@@ -49,80 +57,94 @@ def main() -> None:
+@@ -52,80 +60,94 @@ def main() -> None:
          (-0.01742059, 0.99983262, -0.00559042),
          (-0.0603517, 0.00452957, 0.9981669),
      )
@@ -157,7 +157,7 @@ index 51831a8a..2b94f698 100755
 +            ),
 +            inertial_config=InertialConfig(
 +                group='config/inertial',
-+                expected_dt=0.01,
++                expected_dt=EXPECTED_DT,
 +                channels=('/sensor/vn-100/imu',),
 +                C_imu_to_platform=C_imu_to_platform,
 +                inertial_buffer_length=10.0,
@@ -179,7 +179,7 @@ index 51831a8a..2b94f698 100755
 +                TimeAdjusterConfig(
 +                    group='config/time_adjuster',
 +                    channels=('/sensor/vn-100/imu',),
-+                    expected_dt_nsec=int(0.01 * 1e9),
++                    expected_dt_nsec=int(EXPECTED_DT * 1e9),
 +                ),
 +                TimeBiasConfig(
 +                    group='config/time_bias',
@@ -197,7 +197,7 @@ index 51831a8a..2b94f698 100755
 -        ),
 -        InertialConfig(
 -            group='config/inertial',
--            expected_dt=0.01,
+-            expected_dt=EXPECTED_DT,
 -            channels=('/sensor/vn-100/imu',),
 -            C_imu_to_platform=C_imu_to_platform,
 -            inertial_buffer_length=10.0,
@@ -213,7 +213,7 @@ index 51831a8a..2b94f698 100755
 -        TimeAdjusterConfig(
 -            group='config/time_adjuster',
 -            channels=('/sensor/vn-100/imu',),
--            expected_dt_nsec=int(0.01 * 1e9),
+-            expected_dt_nsec=int(EXPECTED_DT * 1e9),
 -        ),
 -        UiLogPlottingConfig(
 -            logfile=OUTPUT_LOG,
@@ -232,7 +232,7 @@ index 51831a8a..2b94f698 100755
          ),
      ]
      # End Config
-@@ -130,20 +152,21 @@ def main() -> None:
+@@ -133,20 +155,21 @@ def main() -> None:
      # Instantiate all of our plugins
      controller = StandardControllerPlugin('Cobra Standard Controller Plugin')
      plugins: list[CommonPlugin] = [

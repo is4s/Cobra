@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra-apps/src/pntos/apps/tutorial/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/tutorial/pos_vel_ins.py
-index 51831a8a..f3c39618 100755
+index f1535ab4..d12e9197 100755
 --- a/pntos-cobra-apps/src/pntos/apps/tutorial/pos_ins.py
 +++ b/pntos-cobra-apps/src/pntos/apps/tutorial/pos_vel_ins.py
 @@ -17,7 +17,7 @@ from pntos.cobra import (
@@ -11,7 +11,7 @@ index 51831a8a..f3c39618 100755
      UiLogPlottingPlugin,
  )
  from pntos.cobra.config import (
-@@ -40,7 +40,7 @@ from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
+@@ -43,7 +43,7 @@ EXPECTED_DT: float = 0.01
  
  
  def main() -> None:
@@ -20,7 +20,7 @@ index 51831a8a..f3c39618 100755
      OUTPUT_LOG = sys.argv[1] if len(sys.argv) > 1 else 'pntos_output.log'
  
      # Config setup
-@@ -103,6 +103,7 @@ def main() -> None:
+@@ -106,6 +106,7 @@ def main() -> None:
          ),
          TutorialOrchestrationConfig(
              position_channel='/sensor/ublox-ZED-F9T/position',
@@ -28,7 +28,7 @@ index 51831a8a..f3c39618 100755
          ),
          TimeAdjusterConfig(
              group='config/time_adjuster',
-@@ -121,7 +122,10 @@ def main() -> None:
+@@ -124,7 +125,10 @@ def main() -> None:
          ),
          TimeBiasConfig(
              group='config/time_bias',
@@ -40,7 +40,7 @@ index 51831a8a..f3c39618 100755
              time_bias=int(0.15 * 1e9),
          ),
      ]
-@@ -143,7 +147,7 @@ def main() -> None:
+@@ -146,7 +150,7 @@ def main() -> None:
          StandardRegistryPlugin('Cobra Standard Registry Plugin', config=my_config),
          StandardPreprocessorPlugin('Cobra Standard Preprocessor Plugin'),
          UiLogPlottingPlugin('Cobra UI Logfile Plotting Plugin'),

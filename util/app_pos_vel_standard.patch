@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/standard/pos_vel_ins.py
-index 2b94f698..c3c257a1 100755
+index 2a7a2beb..57cce5d5 100755
 --- a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
 +++ b/pntos-cobra-apps/src/pntos/apps/standard/pos_vel_ins.py
 @@ -1,5 +1,12 @@
@@ -26,7 +26,7 @@ index 2b94f698..c3c257a1 100755
      StandardOrchestrationConfig,
      TimeAdjusterConfig,
      TimeBiasConfig,
-@@ -47,7 +55,7 @@ from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
+@@ -50,7 +58,7 @@ EXPECTED_DT: float = 0.01
  
  
  def main() -> None:
@@ -35,7 +35,7 @@ index 2b94f698..c3c257a1 100755
      OUTPUT_LOG = sys.argv[1] if len(sys.argv) > 1 else 'pntos_output.log'
      LEVER_ARM = (-0.50, 0.38, -0.05)
  
-@@ -75,6 +83,7 @@ def main() -> None:
+@@ -78,6 +86,7 @@ def main() -> None:
              channels_to_process=(
                  '/sensor/vn-100/imu',
                  '/sensor/ublox-ZED-F9T/position',
@@ -43,7 +43,7 @@ index 2b94f698..c3c257a1 100755
              ),
          ),
          ControllerConfig(),
-@@ -105,13 +114,19 @@ def main() -> None:
+@@ -108,13 +117,19 @@ def main() -> None:
                  ),
              ),
              mp_configs=(
@@ -65,7 +65,7 @@ index 2b94f698..c3c257a1 100755
              ),
              inertial_config=InertialConfig(
                  group='config/inertial',
-@@ -141,7 +156,10 @@ def main() -> None:
+@@ -144,7 +159,10 @@ def main() -> None:
                  ),
                  TimeBiasConfig(
                      group='config/time_bias',

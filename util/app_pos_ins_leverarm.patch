@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/standard/pos_ins_leverarm.py
-index 2b94f698..4dd13dac 100755
+index 2a7a2beb..187b799f 100755
 --- a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
 +++ b/pntos-cobra-apps/src/pntos/apps/standard/pos_ins_leverarm.py
 @@ -38,7 +38,7 @@ from pntos.cobra.config import (
@@ -11,7 +11,7 @@ index 2b94f698..4dd13dac 100755
      StandardOrchestrationConfig,
      TimeAdjusterConfig,
      TimeBiasConfig,
-@@ -47,9 +47,9 @@ from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
+@@ -50,9 +50,9 @@ EXPECTED_DT: float = 0.01
  
  
  def main() -> None:
@@ -23,7 +23,7 @@ index 2b94f698..4dd13dac 100755
  
      # Config setup
      C_imu_to_platform = (
-@@ -103,13 +103,32 @@ def main() -> None:
+@@ -106,13 +106,32 @@ def main() -> None:
                          tau=(300.0, 300.0, 200.0),
                      ),
                  ),

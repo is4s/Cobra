@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/standard/direction_to_points.py
-index 2b94f698..1dbbba6b 100755
+index 2a7a2beb..7b64bb6e 100755
 --- a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
 +++ b/pntos-cobra-apps/src/pntos/apps/standard/direction_to_points.py
 @@ -29,6 +29,7 @@ from pntos.cobra import (
@@ -18,7 +18,7 @@ index 2b94f698..1dbbba6b 100755
      StandardOrchestrationConfig,
      TimeAdjusterConfig,
      TimeBiasConfig,
-@@ -47,9 +47,9 @@ from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
+@@ -50,9 +50,9 @@ EXPECTED_DT: float = 0.01
  
  
  def main() -> None:
@@ -30,7 +30,7 @@ index 2b94f698..1dbbba6b 100755
  
      # Config setup
      C_imu_to_platform = (
-@@ -75,6 +75,7 @@ def main() -> None:
+@@ -78,6 +78,7 @@ def main() -> None:
              channels_to_process=(
                  '/sensor/vn-100/imu',
                  '/sensor/ublox-ZED-F9T/position',
@@ -38,7 +38,7 @@ index 2b94f698..1dbbba6b 100755
              ),
          ),
          ControllerConfig(),
-@@ -105,12 +106,13 @@ def main() -> None:
+@@ -108,12 +109,13 @@ def main() -> None:
                  ),
              ),
              mp_configs=(

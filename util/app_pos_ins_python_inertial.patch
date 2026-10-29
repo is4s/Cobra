@@ -1,5 +1,5 @@
 diff --git a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py b/pntos-cobra-apps/src/pntos/apps/extras/pos_ins_python_inertial.py
-index 2b94f698..9888a162 100755
+index 2a7a2beb..f7835041 100755
 --- a/pntos-cobra-apps/src/pntos/apps/standard/pos_ins.py
 +++ b/pntos-cobra-apps/src/pntos/apps/extras/pos_ins_python_inertial.py
 @@ -19,7 +19,6 @@ from pntos.cobra import (
@@ -17,8 +17,8 @@ index 2b94f698..9888a162 100755
 +from pntos.cobra.extras import ExtrasInertialPlugin
  from pntos_cobra_datasets_lcm import EXAMPLE_LCM_LOG
  
- 
-@@ -156,7 +156,7 @@ def main() -> None:
+ EXPECTED_DT: float = 0.01
+@@ -159,7 +159,7 @@ def main() -> None:
          EkfFusionStrategyPlugin('Cobra EKF Fusion Strategy Plugin'),
          StandardFusionPlugin('Cobra Standard Fusion Plugin'),
          StandardStateModelingPlugin('Cobra Standard State Modeling Plugin'),
