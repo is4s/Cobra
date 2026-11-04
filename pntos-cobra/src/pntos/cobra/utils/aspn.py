@@ -1,6 +1,5 @@
 import aspn23
-
-from pntos.cobra.config import AspnMessageType
+from aspn23_xtensor import AspnMessageType
 
 # Map AspnMessageType enum to type[AspnBase] class
 ASPN_MESSAGE_TYPE_MAP: dict[AspnMessageType, type[aspn23.AspnBase]] = {

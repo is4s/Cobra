@@ -42,8 +42,6 @@ from pntos.api import (
     UtilityPlugin,
 )
 
-from ..dummy_plugins.DummyMediator import DummyMediator  # noqa: TID252
-
 
 @dataclass
 class SortedPlugins:
@@ -413,6 +411,8 @@ def extend_state_modeling_plugins(
     """
     if not issubclass(plugin, StateModelingPlugin):
         return False
+
+    from ..dummy_plugins.DummyMediator import DummyMediator  # noqa: PLC0415, TID252
 
     # state modeling plugins have providers we want to view in their sub trees
     plugin_tree = plugin_type_tree.add_branch(
