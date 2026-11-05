@@ -141,7 +141,7 @@ class DummyFusionPlugin(FusionPlugin):
     def new_fusion_engine(
         self, fusion_type: type[FusionEngineType]
     ) -> FusionEngineType | None:
-        if issubclass(fusion_type, StandardFusionStrategy):
+        if issubclass(DummyStandardFusionEngine, fusion_type):
             return DummyStandardFusionEngine()
         return None
 
@@ -323,7 +323,9 @@ class DummyFusionStrategyPlugin(FusionStrategyPlugin):
     def new_fusion_strategy(
         self, fusion_type: type[FusionStrategyType]
     ) -> FusionStrategyType | None:
-        return DummyStandardFusionStrategy()
+        if issubclass(DummyStandardFusionStrategy, fusion_type):
+            return DummyStandardFusionStrategy()
+        return None
 
 
 class DummyStateModelingPlugin(StateModelingPlugin):

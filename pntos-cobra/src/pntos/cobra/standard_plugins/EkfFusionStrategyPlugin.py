@@ -287,13 +287,13 @@ class EkfFusionStrategyPlugin(FusionStrategyPlugin):
 
     @override
     def is_fusion_type_supported(self, fusion_type: type[FusionStrategyType]) -> bool:
-        return fusion_type == StandardFusionStrategy
+        return fusion_type is StandardFusionStrategy
 
     @override
     def new_fusion_strategy(
         self, fusion_type: type[FusionStrategyType]
     ) -> FusionStrategyType | None:
-        if self.is_fusion_type_supported(fusion_type):
+        if issubclass(EkfFusionStrategy, fusion_type):
             return EkfFusionStrategy(self._mediator)
         self._mediator.log_message(
             LoggingLevel.ERROR,
