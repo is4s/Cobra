@@ -973,13 +973,13 @@ class StandardFusionPlugin(FusionPlugin):
 
     @override
     def is_fusion_type_supported(self, fusion_type: type[FusionEngineType]) -> bool:
-        return fusion_type == api.StandardFusionEngine
+        return fusion_type is api.StandardFusionEngine
 
     @override
     def new_fusion_engine(
         self, fusion_type: type[FusionEngineType]
     ) -> FusionEngineType | None:
-        if self.is_fusion_type_supported(fusion_type):
+        if issubclass(StandardFusionEngine, fusion_type):
             config = config_from_registry(
                 FusionEngineConfig, self._mediator, FusionEngineConfig.group
             )

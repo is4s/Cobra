@@ -83,3 +83,10 @@ glossary
 autodocs/api
 cobra
 ```
+
+```{toctree}
+:caption: Cobra API Extensions
+:hidden:
+:maxdepth: 1
+autodocs/cobra_api_extensions
+```
