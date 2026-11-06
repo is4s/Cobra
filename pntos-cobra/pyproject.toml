@@ -43,7 +43,3 @@ dependencies = [
     "typing-extensions>=4.14.1",
 ]
 scripts.catalog = "pntos.cobra.utils.plugins:cobra_catalog"
-
-[tool.setuptools]
-include-package-data = true
-package-data.pntos-cobra = [ "extras/plugins/ui/_static/dist/**/*" ]

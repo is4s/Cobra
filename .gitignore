@@ -30,5 +30,4 @@ branding/
 *.ico
 # Build artifacts
 node_modules
-pntos-cobra/src/pntos/cobra/extras/plugins/ui/_static/dist/*
 pntos-cobra-frontend/dist
