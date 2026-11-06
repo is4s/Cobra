@@ -15,6 +15,8 @@ Plugins in this submodule are separated from the core components for one or more
 
 
 .. automodule:: pntos.cobra.extras
+   :private-members:
+   :undoc-members:
 
 Cobra Extras Config
 =====================
@@ -23,7 +25,8 @@ Cobra Extras Config
 ``pntos.cobra.config`` contains config for features in ``pntos.cobra``.
 
 .. automodule:: pntos.cobra.extras.config
-
+   :private-members:
+   :undoc-members:
 
 Cobra Extras Internal
 =====================
