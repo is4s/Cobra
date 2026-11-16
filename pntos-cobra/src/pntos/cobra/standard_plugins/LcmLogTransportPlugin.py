@@ -84,6 +84,7 @@ class LcmLogTransportPlugin(TransportPlugin):
             else None
         )
         self._record_input_channels = config.record_input_channels
+        self._channels_not_to_record = set(config.channels_not_to_record or ())
 
     @override
     def shutdown_plugin(self) -> None:
@@ -113,7 +114,11 @@ class LcmLogTransportPlugin(TransportPlugin):
         # Read until end of log or until pntOS is shut down
         msg: Event | None = self._input_log.read_next_event()
         while msg is not None and not self._shutdown_threads.is_set():  # ty: ignore[redundant-condition-strict]
-            if self._output_log and self._record_input_channels:
+            if (
+                self._output_log
+                and self._record_input_channels
+                and msg.channel not in self._channels_not_to_record
+            ):
                 # write input messages to output log so that they can be analyzed along with
                 # any messages that are output via broadcast_message
                 time_microsec = int(time() * 1e6)

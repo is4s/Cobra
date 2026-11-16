@@ -41,11 +41,24 @@ class LcmLogTransportConfig(BaseConfig):
     channels_to_process: tuple[str, ...] | None = None
     """
     List of channels to process. If None, will process all channels.
+
+    NOTE: This only selects the channels to pass to the Mediator for processing,
+    it does not control which channels are recorded to the output log
+    (see :attr:`record_input_channels` and :attr:`channels_not_to_record`).
     """
 
     record_input_channels: bool = True
     """
     Flag to control whether input channels are written to the output log.
 
-    NOTE: The default is set to True. When enabled, the output log will contain any sensor or truth channels from the input log that may be required for postprocessing.
+    Defaults to `True`. When enabled, the output log will contain all channels from input log, excluding those in :attr:`channels_not_to_record`.
+    This is useful if there are channels in the input log that do not need to be processed in the filter (e.g. a truth channel)
+    """
+
+    channels_not_to_record: tuple[str, ...] | None = None
+    """
+    If :attr:`record_input_channels` is `True`, list of channels in input log to avoid recording.
+
+    An example of a channel in the input log to exclude would be a live filter solution,
+    since this could conflict with the postprocessed solution that gets recorded to the output log.
     """
