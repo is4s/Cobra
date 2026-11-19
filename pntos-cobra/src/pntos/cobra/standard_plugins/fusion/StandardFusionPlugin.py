@@ -408,12 +408,12 @@ class StandardFusionEngine(api.StandardFusionEngine):
         # Get the desired stateblock descriptor
         this_sb = self._sb[block_label]
 
-        if this_sb.num_states != len(estimate):
+        if this_sb.num_states != estimate.size:
             self._mediator.log_message(
                 LoggingLevel.WARN,
                 'Size mismatch: The number of states in the stateblock with'
                 f' label ({block_label}) is {this_sb.num_states}, but the'
-                f' provided new estimate is of length {this_sb.num_states}. No'
+                f' provided new estimate is of length {estimate.size}. No'
                 ' action taken.',
             )
             return
