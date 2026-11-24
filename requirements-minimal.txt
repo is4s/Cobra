@@ -157,11 +157,9 @@ pillow==11.3.0
 platformdirs==4.11.2
     # via textual
 pntos-cobra-datasets-lcm==1.0.0
-    # via
-    #   cobra
-    #   pntos-cobra-apps
+    # via pntos-cobra-apps
 pntos-cobra-datasets-ros==0.1.0
-    # via cobra
+    # via pntos-cobra-apps
 pntos-cobra-frontend==0.1.0
     # via pntos-cobra
 pydantic==2.13.4

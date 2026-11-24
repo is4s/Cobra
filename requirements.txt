@@ -221,11 +221,9 @@ pluggy==1.6.0
     #   pytest
     #   pytest-cov
 pntos-cobra-datasets-lcm==1.0.0
-    # via
-    #   cobra
-    #   pntos-cobra-apps
+    # via pntos-cobra-apps
 pntos-cobra-datasets-ros==0.1.0
-    # via cobra
+    # via pntos-cobra-apps
 pntos-cobra-docs-data==1.1.0
 pntos-cobra-frontend==0.1.0
     # via pntos-cobra

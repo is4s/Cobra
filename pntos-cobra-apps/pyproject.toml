@@ -23,6 +23,7 @@ dependencies = [
     "pntos-cobra==2.0.0",
     "pntos-cobra-api>=2.0.0,<3.0.0",
     "pntos-cobra-datasets-lcm>=1.0.0",
+    "pntos-cobra-datasets-ros>=0.1.0",
 ]
 scripts.cobra_dummy_minimal_app = "pntos.apps.dummy.minimal:main"
 scripts.cobra_extras_buscat_app = "pntos.apps.extras.buscat:main"

@@ -246,8 +246,6 @@ dependencies = [
     { name = "pntos-cobra" },
     { name = "pntos-cobra-api" },
     { name = "pntos-cobra-apps" },
-    { name = "pntos-cobra-datasets-lcm" },
-    { name = "pntos-cobra-datasets-ros" },
     { name = "typing-extensions" },
 ]
 
@@ -282,8 +280,6 @@ requires-dist = [
     { name = "pntos-cobra", editable = "pntos-cobra" },
     { name = "pntos-cobra-api", editable = "pntos-cobra-api" },
     { name = "pntos-cobra-apps", editable = "pntos-cobra-apps" },
-    { name = "pntos-cobra-datasets-lcm", specifier = "==1.0.0" },
-    { name = "pntos-cobra-datasets-ros", specifier = "==0.1.0" },
     { name = "typing-extensions", specifier = ">=4.14.1" },
 ]
 
@@ -1719,6 +1715,7 @@ dependencies = [
     { name = "pntos-cobra" },
     { name = "pntos-cobra-api" },
     { name = "pntos-cobra-datasets-lcm" },
+    { name = "pntos-cobra-datasets-ros" },
 ]
 
 [package.metadata]
@@ -1726,6 +1723,7 @@ requires-dist = [
     { name = "pntos-cobra", editable = "pntos-cobra" },
     { name = "pntos-cobra-api", editable = "pntos-cobra-api" },
     { name = "pntos-cobra-datasets-lcm", specifier = ">=1.0.0" },
+    { name = "pntos-cobra-datasets-ros", specifier = ">=0.1.0" },
 ]
 
 [[package]]
