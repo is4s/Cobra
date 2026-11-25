@@ -113,10 +113,12 @@ def process_lcm_message(
         return
 
     if lcm_aspn_msg is None:
-        mediator.log_message(
-            LoggingLevel.WARN,
-            f'Cannot decode message on channel {channel}. Ignoring message.',
-        )
+        if channel not in channels:
+            channels.add(channel)
+            mediator.log_message(
+                LoggingLevel.WARN,
+                f'Undecodable message detected on `{channel}`. Ignoring subsequent faults.',
+            )
         return
 
     try:
