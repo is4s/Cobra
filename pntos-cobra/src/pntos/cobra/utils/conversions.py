@@ -395,13 +395,15 @@ def convert_alignment(
     )
 
 
-def convert_ndarray_to_tuple(arr: NDArray[np.number], target_type: type[Any]) -> tuple:
+def convert_ndarray_to_tuple(
+    arr: NDArray[np.number | np.bool_], target_type: type[Any]
+) -> tuple:
     """
     Convert from an NDArray with a numerical ``dtype`` to a tuple of ``target_type``. Multi-dimensional arrays
     will be converted and their structure will be preserved in the output tuple.
 
     Args:
-        arr (NDArray[int | float]): The array to convert.
+        arr (NDArray[int | float | bool]): The array to convert.
         target_type (type[Any]): The data type to convert to.
 
     Returns:

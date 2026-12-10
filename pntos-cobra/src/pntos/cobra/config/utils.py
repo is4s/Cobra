@@ -42,7 +42,7 @@ SUPPORTED_TYPES = {
     EstimateWithCovariance,
     np.ndarray,
 }
-SupportedSeriesTypes = (int, float, str, BaseConfig)
+SupportedSeriesTypes = (int, float, str, BaseConfig, bool)
 SupportedRegistryTypeUnion = (
     RegistryValueTypeUnion
     | tuple[Any, ...]
@@ -408,8 +408,10 @@ def config_to_registry(
 
         if isinstance(val_to_store, (tuple, list, np.ndarray)):
             if len(val_to_store) > 0:
-                if np.issubdtype(type(val_to_store[0]), np.number) or isinstance(
-                    val_to_store[0], (tuple, list, np.ndarray)
+                if (
+                    np.issubdtype(type(val_to_store[0]), np.number)
+                    or np.issubdtype(type(val_to_store[0]), np.bool_)
+                    or isinstance(val_to_store[0], (tuple, list, np.ndarray))
                 ):
                     # convert arrays of numbers to NDArray[float64]
                     val_to_store = np.array(val_to_store, dtype=np.float64)
@@ -680,7 +682,7 @@ def _validate_tuple_type(tuple_type: type[Any], rec_call: bool = False) -> bool:
                 return False
         elif arg_org is None:
             if rec_call:
-                if arg not in {int, float, Ellipsis}:
+                if arg not in {int, float, bool, Ellipsis}:
                     return False
             elif (
                 arg not in SupportedSeriesTypes
@@ -705,7 +707,9 @@ def _convert_numerical_series(
     - numpy array of ints
     - list of floats
     - tuple of floats
+    - tuple of bools
     - numpy array of floats (No conversion necessary)
+    - numpy array of bools
 
     Note that these could be multidimensional arrays.
     """
