@@ -496,7 +496,7 @@ class StandardKeyValueStore(KeyValueStore):
         if isinstance(value, list):
             return all(isinstance(i, str) for i in value)
         if isinstance(value, np.ndarray):
-            return bool(value.dtype == np.float64)
+            return bool(value.dtype == np.float64) or bool(value.dtype == bool)
         return isinstance(value, (int, bool, float, Message, str))
 
 

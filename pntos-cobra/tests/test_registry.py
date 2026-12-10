@@ -1,6 +1,7 @@
 import io
 import pickle
 import unittest
+from dataclasses import dataclass
 from unittest.mock import patch
 
 import numpy as np
@@ -31,6 +32,14 @@ from pntos.cobra.config import (
 )
 from pntos.cobra.internal import DummyMediator, StandardKeyValueStore
 from typing_extensions import override
+
+
+@dataclass
+class ConfigWithBools(BaseConfig):
+    group: str
+    fixed_size: tuple[bool, bool]
+    whatever_size: tuple[bool, ...]
+
 
 my_config: list[BaseConfig] = [
     ImuConfig(
@@ -64,6 +73,11 @@ my_config: list[BaseConfig] = [
         lever_arm=(0.0, 0.0, 0.0),
         orientation=(1.0, 0.0, 0.0, 0.0),
         group='config/default/test',
+    ),
+    ConfigWithBools(
+        group='config/config_with_bools',
+        fixed_size=(True, False),
+        whatever_size=(True, True, True, True, False),
     ),
 ]
 
@@ -966,6 +980,22 @@ class TestRegistry(unittest.TestCase):
                     return False
             return True
         return m1 == m2
+
+    def test_bool_tuple_registry(self) -> None:
+        key = 'bool_tup'
+        val = np.array((True, False, True))
+        kv: KeyValueStore = self.reg.batch_start(self.test_group)
+        kv.set_value(key, val)
+        kv.batch_end()
+        kv = self.reg.batch_start(self.test_group)
+        key_array = kv.keys()
+        assert key_array is not None, 'key_array is None...'
+        assert key in key_array, 'key not found'
+        out = kv.get_value(key, np.ndarray)
+        assert out is not None, 'no result returned'
+        for ex, ac in zip(val, out, strict=True):
+            assert ex == ac
+        kv.batch_end()
 
 
 def suite() -> unittest.TestSuite:
