@@ -90,7 +90,9 @@ class FogmBlock(StandardStateBlock):
         # Under most typical circumstances a first-order integration of Phi would be sufficient
         # but can be in serious error for dt >> tau; second order suffers from same problem
         # Q is constant over the interval
+        # perform full order discretization for Phi
         Phi: NDArray[float64] = expm(self._F * dt)
+        # perform second order discretization for Qd
         Qd = 0.5 * (Phi @ self._Q @ Phi.T + self._Q) * dt
 
         def g(x: NDArray[float64]) -> NDArray[float64]:
