@@ -310,6 +310,36 @@ jobs:
             set -xe
             docker exec cobra pytest pntos-cobra-apps -k test_ui_app -s
 
+    Build-And-Test-Wheels:
+        name: Build and Test Wheels
+        runs-on: ubuntu-24.04
+        steps:
+        - uses: actions/checkout@v4
+
+        - name: Set up
+          uses: ./.github/actions/setup
+
+        - name: Build wheels
+          run: docker exec cobra uv build --all --wheel
+
+        - name: Install wheels
+          run: |
+            set -xe
+            docker exec cobra uv pip uninstall pntos-cobra pntos-cobra-api pntos-cobra-apps -y
+            docker exec cobra uv pip install dist/pntos*.whl
+
+        - name: Run unit tests
+          run: docker exec cobra pytest pntos-cobra --cov
+
+        - name: Run baseline app
+          run: docker exec cobra pytest pntos-cobra-apps -k test_standard_pos_ins_app -s
+
+        - name: Save wheels
+          uses: actions/upload-artifact@v4
+          with:
+            name: wheels
+            path: dist/pntos*.whl
+
     pip-workflow:
         name: Test ${{ matrix.requirements }} pip workflow
         runs-on: ubuntu-24.04
