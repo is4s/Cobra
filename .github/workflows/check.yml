@@ -3,7 +3,7 @@ name: Check
 on: [push, pull_request]
 
 env:
-  FIREHOSE_OUTPUTS_VERSION: 56f06136cdc82002f444a6b895488dce50cb167a
+  ASPN_GENERATED_VERSION: 56f06136cdc82002f444a6b895488dce50cb167a
 
 jobs:
     ruff-check:
@@ -182,12 +182,12 @@ jobs:
         - name: Run tests
           run: |
             set -xe
-            docker exec cobra git clone --depth 1 https://github.com/Open-PNT/firehose-outputs.git
-            docker exec cobra bash -c "cd firehose-outputs &&
-                                            git fetch --depth 1 origin $FIREHOSE_OUTPUTS_VERSION &&
-                                            git checkout $FIREHOSE_OUTPUTS_VERSION"
-            docker exec cobra bash -c ". firehose-outputs/ros_devel/jazzy/setup.bash &&
-                                            pytest pntos-cobra/tests/test_aspn_ros.py"
+            docker exec cobra git clone --depth 1 https://github.com/is4s/aspn-generated.git
+            docker exec cobra bash -c "cd aspn-generated &&
+                                       git fetch --depth 1 origin $ASPN_GENERATED_VERSION &&
+                                       git checkout $ASPN_GENERATED_VERSION"
+            docker exec cobra bash -c ". aspn-generated/ros_devel/jazzy/setup.bash &&
+                                       pytest pntos-cobra/tests/test_aspn_ros.py"
 
     ty:
         runs-on: ubuntu-24.04
@@ -289,12 +289,12 @@ jobs:
         - name: Run app
           run: |
             set -xe
-            docker exec cobra git clone --depth 1 https://github.com/Open-PNT/firehose-outputs.git
-            docker exec cobra bash -c "cd firehose-outputs &&
-                                            git fetch --depth 1 origin $FIREHOSE_OUTPUTS_VERSION &&
-                                            git checkout $FIREHOSE_OUTPUTS_VERSION"
-            docker exec cobra bash -c ". firehose-outputs/ros_devel/jazzy/setup.bash &&
-                                            pytest pntos-cobra-apps -k test_extras_pos_ins_ros_app -s"
+            docker exec cobra git clone --depth 1 https://github.com/is4s/aspn-generated.git
+            docker exec cobra bash -c "cd aspn-generated &&
+                                       git fetch --depth 1 origin $ASPN_GENERATED_VERSION &&
+                                       git checkout $ASPN_GENERATED_VERSION"
+            docker exec cobra bash -c ". aspn-generated/ros_devel/jazzy/setup.bash &&
+                                       pytest pntos-cobra-apps -k test_extras_pos_ins_ros_app -s"
 
     Extras-UI-App:
         name: Extras UI App
