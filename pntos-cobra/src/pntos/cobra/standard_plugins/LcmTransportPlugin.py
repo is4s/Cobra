@@ -171,6 +171,7 @@ class LcmTransportPlugin(TransportPlugin):
             self._sender.join()
         if self.lcm is not None:
             self.lcm.unsubscribe(self.subscription)
+            self.lcm = None
 
         self.mediator.log_message(LoggingLevel.INFO, 'LCM transport stopped.')
 
