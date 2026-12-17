@@ -134,7 +134,6 @@ class TimingOrchestrationPlugin(OrchestrationPlugin):
             fusion_plugins=(1, 1),
             fusion_strategy_plugins=(1, 1),
             state_modeling_plugins=(1, 2),
-            preprocessor_plugins=(2, 2),
         ):
             return
 
