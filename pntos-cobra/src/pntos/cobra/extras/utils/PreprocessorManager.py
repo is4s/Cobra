@@ -1,7 +1,7 @@
 import re
 from typing import NamedTuple, TypeAlias
 
-from pntos.api import Mediator, Message, PreprocessorPlugin
+from pntos.api import LoggingLevel, Mediator, Message, PreprocessorPlugin
 from pntos.api.plugins.preprocessor import Preprocessor
 from pntos.cobra.config import PreprocessorConfig
 
@@ -46,6 +46,11 @@ class PreprocessorManager:
             if preprocessor is not None:
                 self._descriptors.append(
                     PreprocessorDescriptor(preprocessor, config.channels, config.regex)
+                )
+            else:
+                mediator.log_message(
+                    LoggingLevel.WARN,
+                    f'Could not find plugin providing preprocessor with identifier of "{config.identifier}.',
                 )
 
     @classmethod
